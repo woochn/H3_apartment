@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 10:08",
+  "updatedAt": "2026-12-10 13:29",
   "source": "국토교통부 실거래가 공개시스템(rt.molit.go.kr) & 네이버 부동산(m.land.naver.com)",
   "apartments": {
     "apt1": {
@@ -476,13 +476,22 @@
       "name": "e편한세상 반월나노시티역",
       "naverHscpNo": "109360",
       "targetPyeong": "24~30평 (전용 59·75㎡)",
-      "priceNum": 8.09,
-      "realPriceLatestEok": 8.68,
-      "realPriceLatestText": "8.68억 (26.10.17 · 17층)",
-      "realPriceAvgEok": 8.09,
-      "realPriceRangeText": "7.25억 ~ 8.68억",
-      "totalDealsYear": 79,
+      "priceNum": 8.2,
+      "realPriceLatestEok": 9.05,
+      "realPriceLatestText": "9.05억 (26.11.19 · 12층)",
+      "realPriceAvgEok": 8.2,
+      "realPriceRangeText": "7.25억 ~ 9.05억",
+      "totalDealsYear": 80,
       "recentDeals": [
+        {
+          "date": "2026.11.19",
+          "priceEok": 9.05,
+          "priceText": "9.05억",
+          "rawAmount": "90,500",
+          "areaM2": 75.4,
+          "floor": "12",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.10.17",
           "priceEok": 8.68,
@@ -517,15 +526,6 @@
           "rawAmount": "76,700",
           "areaM2": 58.2,
           "floor": "6",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.09.29",
-          "priceEok": 8.48,
-          "priceText": "8.48억",
-          "rawAmount": "84,800",
-          "areaM2": 75.9,
-          "floor": "16",
           "dealType": "중개거래"
         }
       ],
@@ -945,13 +945,22 @@
       "name": "신동탄포레자이",
       "naverHscpNo": "131197",
       "targetPyeong": "24평 (전용 59㎡)",
-      "priceNum": 9.39,
-      "realPriceLatestEok": 9.5,
-      "realPriceLatestText": "9.5억 (26.11.16 · 9층)",
-      "realPriceAvgEok": 9.39,
-      "realPriceRangeText": "8.98억 ~ 9.65억",
-      "totalDealsYear": 59,
+      "priceNum": 9.51,
+      "realPriceLatestEok": 9.8,
+      "realPriceLatestText": "9.8억 (26.12.04 · 12층)",
+      "realPriceAvgEok": 9.51,
+      "realPriceRangeText": "8.98억 ~ 9.8억",
+      "totalDealsYear": 28,
       "recentDeals": [
+        {
+          "date": "2026.12.04",
+          "priceEok": 9.8,
+          "priceText": "9.8억",
+          "rawAmount": "98,000",
+          "areaM2": 60.0,
+          "floor": "12",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.16",
           "priceEok": 9.5,
@@ -972,15 +981,6 @@
         },
         {
           "date": "2026.11.07",
-          "priceEok": 9.65,
-          "priceText": "9.65억",
-          "rawAmount": "96,500",
-          "areaM2": 60.0,
-          "floor": "16",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.07",
           "priceEok": 8.98,
           "priceText": "8.98억",
           "rawAmount": "89,800",
@@ -989,12 +989,12 @@
           "dealType": "중개거래"
         },
         {
-          "date": "2026.10.29",
-          "priceEok": 9.2,
-          "priceText": "9.2억",
-          "rawAmount": "92,000",
+          "date": "2026.11.07",
+          "priceEok": 9.65,
+          "priceText": "9.65억",
+          "rawAmount": "96,500",
           "areaM2": 60.0,
-          "floor": "12",
+          "floor": "16",
           "dealType": "중개거래"
         }
       ],
@@ -1012,13 +1012,22 @@
       "name": "반정아이파크캐슬 4단지",
       "naverHscpNo": "137330",
       "targetPyeong": "24평 (전용 59㎡)",
-      "priceNum": 8.23,
-      "realPriceLatestEok": 8.44,
-      "realPriceLatestText": "8.44억 (26.11.09 · 9층)",
-      "realPriceAvgEok": 8.23,
-      "realPriceRangeText": "7.65억 ~ 8.65억",
-      "totalDealsYear": 35,
+      "priceNum": 8.52,
+      "realPriceLatestEok": 8.7,
+      "realPriceLatestText": "8.7억 (26.11.21 · 7층)",
+      "realPriceAvgEok": 8.52,
+      "realPriceRangeText": "8.34억 ~ 8.7억",
+      "totalDealsYear": 18,
       "recentDeals": [
+        {
+          "date": "2026.11.21",
+          "priceEok": 8.7,
+          "priceText": "8.7억",
+          "rawAmount": "87,000",
+          "areaM2": 59.9,
+          "floor": "7",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.09",
           "priceEok": 8.44,
@@ -1048,20 +1057,11 @@
         },
         {
           "date": "2026.10.17",
-          "priceEok": 7.65,
-          "priceText": "7.65억",
-          "rawAmount": "76,500",
-          "areaM2": 59.8,
-          "floor": "2",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.08",
-          "priceEok": 8.08,
-          "priceText": "8.08억",
-          "rawAmount": "80,800",
+          "priceEok": 8.49,
+          "priceText": "8.49억",
+          "rawAmount": "84,900",
           "areaM2": 59.9,
-          "floor": "13",
+          "floor": "10",
           "dealType": "중개거래"
         }
       ],
@@ -1079,12 +1079,12 @@
       "name": "매탄위브하늘채",
       "naverHscpNo": "22911",
       "targetPyeong": "33평 (전용 84㎡)",
-      "priceNum": 8.85,
+      "priceNum": 8.81,
       "realPriceLatestEok": 8.6,
       "realPriceLatestText": "8.6억 (26.12.05 · 1층)",
-      "realPriceAvgEok": 8.85,
+      "realPriceAvgEok": 8.81,
       "realPriceRangeText": "8.3억 ~ 9.5억",
-      "totalDealsYear": 33,
+      "totalDealsYear": 34,
       "recentDeals": [
         {
           "date": "2026.12.05",
@@ -1093,6 +1093,15 @@
           "rawAmount": "86,000",
           "areaM2": 84.8,
           "floor": "1",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.12.02",
+          "priceEok": 8.7,
+          "priceText": "8.7억",
+          "rawAmount": "87,000",
+          "areaM2": 84.7,
+          "floor": "8",
           "dealType": "중개거래"
         },
         {
@@ -1120,15 +1129,6 @@
           "rawAmount": "83,000",
           "areaM2": 84.8,
           "floor": "13",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.31",
-          "priceEok": 8.9,
-          "priceText": "8.9억",
-          "rawAmount": "89,000",
-          "areaM2": 84.8,
-          "floor": "4",
           "dealType": "중개거래"
         }
       ],
@@ -1213,13 +1213,22 @@
       "name": "인계 선경3차",
       "naverHscpNo": "2494",
       "targetPyeong": "24평 (전용 59㎡)",
-      "priceNum": 3.3,
-      "realPriceLatestEok": 2.9,
-      "realPriceLatestText": "2.9억 (26.11.09 · 9층)",
-      "realPriceAvgEok": 3.3,
-      "realPriceRangeText": "2.9억 ~ 3.7억",
-      "totalDealsYear": 15,
+      "priceNum": 3.2,
+      "realPriceLatestEok": 3.2,
+      "realPriceLatestText": "3.2억 (26.12.04 · 2층)",
+      "realPriceAvgEok": 3.2,
+      "realPriceRangeText": "2.9억 ~ 3.5억",
+      "totalDealsYear": 16,
       "recentDeals": [
+        {
+          "date": "2026.12.04",
+          "priceEok": 3.2,
+          "priceText": "3.2억",
+          "rawAmount": "32,000",
+          "areaM2": 59.3,
+          "floor": "2",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.09",
           "priceEok": 2.9,
@@ -1254,15 +1263,6 @@
           "rawAmount": "30,000",
           "areaM2": 59.3,
           "floor": "1",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.21",
-          "priceEok": 3.7,
-          "priceText": "3.7억",
-          "rawAmount": "37,000",
-          "areaM2": 59.3,
-          "floor": "4",
           "dealType": "중개거래"
         }
       ],
@@ -2085,12 +2085,21 @@
       "naverHscpNo": "120759",
       "targetPyeong": "34~39평 (전용 84·100㎡)",
       "priceNum": 13.36,
-      "realPriceLatestEok": 12.4,
-      "realPriceLatestText": "12.4억 (26.11.14 · 3층)",
+      "realPriceLatestEok": 13.5,
+      "realPriceLatestText": "13.5억 (26.11.28 · 8층)",
       "realPriceAvgEok": 13.36,
       "realPriceRangeText": "12.4억 ~ 13.8억",
-      "totalDealsYear": 11,
+      "totalDealsYear": 12,
       "recentDeals": [
+        {
+          "date": "2026.11.28",
+          "priceEok": 13.5,
+          "priceText": "13.5억",
+          "rawAmount": "135,000",
+          "areaM2": 100.5,
+          "floor": "8",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.14",
           "priceEok": 12.4,
@@ -2125,15 +2134,6 @@
           "rawAmount": "138,000",
           "areaM2": 100.5,
           "floor": "14",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.09.18",
-          "priceEok": 13.5,
-          "priceText": "13.5억",
-          "rawAmount": "135,000",
-          "areaM2": 100.5,
-          "floor": "3",
           "dealType": "중개거래"
         }
       ],
@@ -2799,7 +2799,7 @@
       "realPriceLatestText": "7.15억 (26.11.18 · 13층)",
       "realPriceAvgEok": 6.88,
       "realPriceRangeText": "6억 ~ 7.3억",
-      "totalDealsYear": 44,
+      "totalDealsYear": 17,
       "recentDeals": [
         {
           "date": "2026.11.18",
@@ -2933,7 +2933,7 @@
       "realPriceLatestText": "6.85억 (26.11.13 · 8층)",
       "realPriceAvgEok": 6.43,
       "realPriceRangeText": "5.77억 ~ 6.87억",
-      "totalDealsYear": 9,
+      "totalDealsYear": 23,
       "recentDeals": [
         {
           "date": "2026.11.13",
@@ -2995,13 +2995,22 @@
       "name": "행림마을삼성래미안1차",
       "naverHscpNo": "9329",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 3.98,
-      "realPriceLatestEok": 4.1,
-      "realPriceLatestText": "4.1억 (26.12.03 · 4층)",
-      "realPriceAvgEok": 3.98,
-      "realPriceRangeText": "3.72억 ~ 4.25억",
-      "totalDealsYear": 29,
+      "priceNum": 4.05,
+      "realPriceLatestEok": 4.09,
+      "realPriceLatestText": "4.09억 (26.12.09 · 5층)",
+      "realPriceAvgEok": 4.05,
+      "realPriceRangeText": "3.75억 ~ 4.25억",
+      "totalDealsYear": 30,
       "recentDeals": [
+        {
+          "date": "2026.12.09",
+          "priceEok": 4.09,
+          "priceText": "4.09억",
+          "rawAmount": "40,900",
+          "areaM2": 85.0,
+          "floor": "5",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.12.03",
           "priceEok": 4.1,
@@ -3036,15 +3045,6 @@
           "rawAmount": "42,500",
           "areaM2": 85.0,
           "floor": "13",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.07",
-          "priceEok": 3.72,
-          "priceText": "3.72억",
-          "rawAmount": "37,200",
-          "areaM2": 85.0,
-          "floor": "15",
           "dealType": "중개거래"
         }
       ],
@@ -3134,7 +3134,7 @@
       "realPriceLatestText": "5.4억 (26.11.28 · 15층)",
       "realPriceAvgEok": 5.06,
       "realPriceRangeText": "4.4억 ~ 5.5억",
-      "totalDealsYear": 15,
+      "totalDealsYear": 23,
       "recentDeals": [
         {
           "date": "2026.11.28",
@@ -3335,7 +3335,7 @@
       "realPriceLatestText": "3.75억 (26.12.05 · 6층)",
       "realPriceAvgEok": 3.83,
       "realPriceRangeText": "3.75억 ~ 3.9억",
-      "totalDealsYear": 47,
+      "totalDealsYear": 30,
       "recentDeals": [
         {
           "date": "2026.12.05",
@@ -3402,7 +3402,7 @@
       "realPriceLatestText": "3.79억 (26.12.05 · 6층)",
       "realPriceAvgEok": 3.71,
       "realPriceRangeText": "3.18억 ~ 4억",
-      "totalDealsYear": 17,
+      "totalDealsYear": 11,
       "recentDeals": [
         {
           "date": "2026.12.05",
@@ -3598,12 +3598,12 @@
       "name": "현대홈타운",
       "naverHscpNo": "9243",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 5.34,
+      "priceNum": 6.12,
       "realPriceLatestEok": 6.12,
       "realPriceLatestText": "6.12억 (26.10.14 · 5층)",
-      "realPriceAvgEok": 5.34,
-      "realPriceRangeText": "4.97억 ~ 6.12억",
-      "totalDealsYear": 8,
+      "realPriceAvgEok": 6.12,
+      "realPriceRangeText": "6.12억",
+      "totalDealsYear": 1,
       "recentDeals": [
         {
           "date": "2026.10.14",
@@ -3612,42 +3612,6 @@
           "rawAmount": "61,200",
           "areaM2": 84.3,
           "floor": "5",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.20",
-          "priceEok": 5.39,
-          "priceText": "5.39억",
-          "rawAmount": "53,900",
-          "areaM2": 84.3,
-          "floor": "4",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.17",
-          "priceEok": 5.15,
-          "priceText": "5.15억",
-          "rawAmount": "51,500",
-          "areaM2": 84.3,
-          "floor": "13",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.05.22",
-          "priceEok": 5.07,
-          "priceText": "5.07억",
-          "rawAmount": "50,700",
-          "areaM2": 84.3,
-          "floor": "18",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.05.14",
-          "priceEok": 4.97,
-          "priceText": "4.97억",
-          "rawAmount": "49,700",
-          "areaM2": 84.3,
-          "floor": "10",
           "dealType": "중개거래"
         }
       ],
@@ -3874,7 +3838,7 @@
       "realPriceLatestText": "5.26억 (26.12.03 · 4층)",
       "realPriceAvgEok": 5.1,
       "realPriceRangeText": "4.68억 ~ 5.45억",
-      "totalDealsYear": 30,
+      "totalDealsYear": 20,
       "recentDeals": [
         {
           "date": "2026.12.03",
@@ -3905,20 +3869,20 @@
         },
         {
           "date": "2026.10.27",
-          "priceEok": 4.68,
-          "priceText": "4.68억",
-          "rawAmount": "46,800",
-          "areaM2": 74.9,
-          "floor": "4",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.27",
           "priceEok": 4.8,
           "priceText": "4.8억",
           "rawAmount": "48,000",
           "areaM2": 74.9,
           "floor": "5",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.10.27",
+          "priceEok": 4.68,
+          "priceText": "4.68억",
+          "rawAmount": "46,800",
+          "areaM2": 74.9,
+          "floor": "4",
           "dealType": "중개거래"
         }
       ],
@@ -4008,7 +3972,7 @@
       "realPriceLatestText": "6.7억 (26.12.01 · 22층)",
       "realPriceAvgEok": 6.63,
       "realPriceRangeText": "6.38억 ~ 6.8억",
-      "totalDealsYear": 113,
+      "totalDealsYear": 58,
       "recentDeals": [
         {
           "date": "2026.12.01",
@@ -4017,15 +3981,6 @@
           "rawAmount": "67,000",
           "areaM2": 74.7,
           "floor": "22",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.21",
-          "priceEok": 6.5,
-          "priceText": "6.5억",
-          "rawAmount": "65,000",
-          "areaM2": 74.7,
-          "floor": "17",
           "dealType": "중개거래"
         },
         {
@@ -4044,6 +3999,15 @@
           "rawAmount": "68,000",
           "areaM2": 74.7,
           "floor": "18",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.11.21",
+          "priceEok": 6.5,
+          "priceText": "6.5억",
+          "rawAmount": "65,000",
+          "areaM2": 74.7,
+          "floor": "17",
           "dealType": "중개거래"
         },
         {
@@ -4070,12 +4034,12 @@
       "name": "동탄시범다은마을우남퍼스트빌",
       "naverHscpNo": "19208",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 9.9,
+      "priceNum": 8.68,
       "realPriceLatestEok": 10.0,
       "realPriceLatestText": "10억 (26.11.10 · 11층)",
-      "realPriceAvgEok": 9.9,
-      "realPriceRangeText": "9.8억 ~ 10억",
-      "totalDealsYear": 2,
+      "realPriceAvgEok": 8.68,
+      "realPriceRangeText": "7.3억 ~ 10억",
+      "totalDealsYear": 24,
       "recentDeals": [
         {
           "date": "2026.11.10",
@@ -4093,6 +4057,33 @@
           "rawAmount": "98,000",
           "areaM2": 85.0,
           "floor": "27",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.06.30",
+          "priceEok": 7.59,
+          "priceText": "7.59억",
+          "rawAmount": "75,900",
+          "areaM2": 85.0,
+          "floor": "24",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.06.22",
+          "priceEok": 7.3,
+          "priceText": "7.3억",
+          "rawAmount": "73,000",
+          "areaM2": 84.4,
+          "floor": "9",
+          "dealType": "직거래"
+        },
+        {
+          "date": "2026.06.20",
+          "priceEok": 8.7,
+          "priceText": "8.7억",
+          "rawAmount": "87,000",
+          "areaM2": 84.4,
+          "floor": "22",
           "dealType": "중개거래"
         }
       ],
@@ -4182,7 +4173,7 @@
       "realPriceLatestText": "6억 (26.12.02 · 16층)",
       "realPriceAvgEok": 5.84,
       "realPriceRangeText": "5.59억 ~ 6억",
-      "totalDealsYear": 20,
+      "totalDealsYear": 73,
       "recentDeals": [
         {
           "date": "2026.12.02",
@@ -4378,47 +4369,20 @@
       "name": "우성",
       "naverHscpNo": "2584",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 2.67,
-      "realPriceLatestEok": 2.55,
-      "realPriceLatestText": "2.55억 (26.11.12 · 13층)",
-      "realPriceAvgEok": 2.67,
-      "realPriceRangeText": "2.55억 ~ 2.8억",
-      "totalDealsYear": 4,
+      "priceNum": 3.58,
+      "realPriceLatestEok": 3.58,
+      "realPriceLatestText": "3.58억 (26.01.24 · 15층)",
+      "realPriceAvgEok": 3.58,
+      "realPriceRangeText": "3.58억",
+      "totalDealsYear": 1,
       "recentDeals": [
         {
-          "date": "2026.11.12",
-          "priceEok": 2.55,
-          "priceText": "2.55억",
-          "rawAmount": "25,500",
-          "areaM2": 59.9,
-          "floor": "13",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.12",
-          "priceEok": 2.67,
-          "priceText": "2.67억",
-          "rawAmount": "26,700",
-          "areaM2": 59.9,
-          "floor": "7",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.09.30",
-          "priceEok": 2.8,
-          "priceText": "2.8억",
-          "rawAmount": "28,000",
-          "areaM2": 59.9,
-          "floor": "16",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.09.08",
-          "priceEok": 2.65,
-          "priceText": "2.65억",
-          "rawAmount": "26,500",
-          "areaM2": 59.9,
-          "floor": "10",
+          "date": "2026.01.24",
+          "priceEok": 3.58,
+          "priceText": "3.58억",
+          "rawAmount": "35,800",
+          "areaM2": 83.8,
+          "floor": "15",
           "dealType": "중개거래"
         }
       ],
@@ -4441,7 +4405,7 @@
       "realPriceLatestText": "6.93억 (26.10.14 · 14층)",
       "realPriceAvgEok": 7.64,
       "realPriceRangeText": "6.93억 ~ 8.3억",
-      "totalDealsYear": 8,
+      "totalDealsYear": 14,
       "recentDeals": [
         {
           "date": "2026.10.14",
@@ -4503,12 +4467,12 @@
       "name": "신안풍림",
       "naverHscpNo": "1763",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 5.21,
+      "priceNum": 5.24,
       "realPriceLatestEok": 4.95,
       "realPriceLatestText": "4.95억 (26.11.19 · 1층)",
-      "realPriceAvgEok": 5.21,
+      "realPriceAvgEok": 5.24,
       "realPriceRangeText": "4.95억 ~ 5.45억",
-      "totalDealsYear": 8,
+      "totalDealsYear": 19,
       "recentDeals": [
         {
           "date": "2026.11.19",
@@ -4548,11 +4512,11 @@
         },
         {
           "date": "2026.09.04",
-          "priceEok": 4.95,
-          "priceText": "4.95억",
-          "rawAmount": "49,500",
-          "areaM2": 101.9,
-          "floor": "2",
+          "priceEok": 5.1,
+          "priceText": "5.1억",
+          "rawAmount": "51,000",
+          "areaM2": 102.0,
+          "floor": "13",
           "dealType": "중개거래"
         }
       ],
@@ -4575,7 +4539,7 @@
       "realPriceLatestText": "7.2억 (26.11.25 · 25층)",
       "realPriceAvgEok": 7.3,
       "realPriceRangeText": "6.85억 ~ 7.9억",
-      "totalDealsYear": 27,
+      "totalDealsYear": 67,
       "recentDeals": [
         {
           "date": "2026.11.25",
@@ -4597,20 +4561,20 @@
         },
         {
           "date": "2026.11.06",
-          "priceEok": 7.5,
-          "priceText": "7.5억",
-          "rawAmount": "75,000",
-          "areaM2": 85.0,
-          "floor": "14",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.06",
           "priceEok": 6.85,
           "priceText": "6.85억",
           "rawAmount": "68,500",
           "areaM2": 75.8,
           "floor": "18",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.11.06",
+          "priceEok": 7.5,
+          "priceText": "7.5억",
+          "rawAmount": "75,000",
+          "areaM2": 85.0,
+          "floor": "14",
           "dealType": "중개거래"
         },
         {
@@ -5364,7 +5328,7 @@
       "realPriceLatestText": "3.18억 (26.12.03 · 9층)",
       "realPriceAvgEok": 3.23,
       "realPriceRangeText": "2.85억 ~ 3.81억",
-      "totalDealsYear": 15,
+      "totalDealsYear": 8,
       "recentDeals": [
         {
           "date": "2026.12.03",
@@ -5426,13 +5390,22 @@
       "name": "망포역아이파크",
       "naverHscpNo": "3628",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 8.19,
-      "realPriceLatestEok": 7.95,
-      "realPriceLatestText": "7.95억 (26.10.23 · 1층)",
-      "realPriceAvgEok": 8.19,
-      "realPriceRangeText": "7.8억 ~ 8.45억",
-      "totalDealsYear": 10,
+      "priceNum": 7.7,
+      "realPriceLatestEok": 6.0,
+      "realPriceLatestText": "6억 (26.11.21 · 18층)",
+      "realPriceAvgEok": 7.7,
+      "realPriceRangeText": "6억 ~ 8.45억",
+      "totalDealsYear": 11,
       "recentDeals": [
+        {
+          "date": "2026.11.21",
+          "priceEok": 6.0,
+          "priceText": "6억",
+          "rawAmount": "60,000",
+          "areaM2": 85.0,
+          "floor": "18",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.10.23",
           "priceEok": 7.95,
@@ -5467,15 +5440,6 @@
           "rawAmount": "83,000",
           "areaM2": 85.0,
           "floor": "8",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.07.11",
-          "priceEok": 8.45,
-          "priceText": "8.45억",
-          "rawAmount": "84,500",
-          "areaM2": 101.9,
-          "floor": "6",
           "dealType": "중개거래"
         }
       ],
@@ -5560,13 +5524,22 @@
       "name": "신영통현대1단지",
       "naverHscpNo": "3725",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 5.41,
-      "realPriceLatestEok": 5.5,
-      "realPriceLatestText": "5.5억 (26.11.23 · 5층)",
-      "realPriceAvgEok": 5.41,
-      "realPriceRangeText": "5억 ~ 5.7억",
-      "totalDealsYear": 27,
+      "priceNum": 5.51,
+      "realPriceLatestEok": 5.49,
+      "realPriceLatestText": "5.49억 (26.12.04 · 18층)",
+      "realPriceAvgEok": 5.51,
+      "realPriceRangeText": "5.26억 ~ 5.7억",
+      "totalDealsYear": 28,
       "recentDeals": [
+        {
+          "date": "2026.12.04",
+          "priceEok": 5.49,
+          "priceText": "5.49억",
+          "rawAmount": "54,900",
+          "areaM2": 85.0,
+          "floor": "18",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.23",
           "priceEok": 5.5,
@@ -5602,15 +5575,6 @@
           "areaM2": 85.0,
           "floor": "17",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.12",
-          "priceEok": 5.0,
-          "priceText": "5억",
-          "rawAmount": "50,000",
-          "areaM2": 85.0,
-          "floor": "4",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 5.0,
@@ -5632,7 +5596,7 @@
       "realPriceLatestText": "8.7억 (26.10.28 · 4층)",
       "realPriceAvgEok": 9.14,
       "realPriceRangeText": "8.3억 ~ 10.3억",
-      "totalDealsYear": 7,
+      "totalDealsYear": 5,
       "recentDeals": [
         {
           "date": "2026.10.28",
@@ -5828,12 +5792,12 @@
       "name": "수원성중흥S-클래스",
       "naverHscpNo": "155738",
       "targetPyeong": "24~25평 (전용 59㎡ 전후)",
-      "priceNum": 7.6,
+      "priceNum": 8.3,
       "realPriceLatestEok": 8.3,
       "realPriceLatestText": "8.3억 (26.10.27 · 10층)",
-      "realPriceAvgEok": 7.6,
-      "realPriceRangeText": "6.9억 ~ 8.3억",
-      "totalDealsYear": 2,
+      "realPriceAvgEok": 8.3,
+      "realPriceRangeText": "8.3억",
+      "totalDealsYear": 1,
       "recentDeals": [
         {
           "date": "2026.10.27",
@@ -5842,15 +5806,6 @@
           "rawAmount": "83,000",
           "areaM2": 84.9,
           "floor": "10",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.05.27",
-          "priceEok": 6.9,
-          "priceText": "6.9억",
-          "rawAmount": "69,000",
-          "areaM2": 84.7,
-          "floor": "7",
           "dealType": "중개거래"
         }
       ],
@@ -5868,20 +5823,38 @@
       "name": "신명",
       "naverHscpNo": "1760",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 3.58,
-      "realPriceLatestEok": 3.58,
-      "realPriceLatestText": "3.58억 (26.01.25 · 7층)",
-      "realPriceAvgEok": 3.58,
-      "realPriceRangeText": "3.58억",
-      "totalDealsYear": 1,
+      "priceNum": 2.68,
+      "realPriceLatestEok": 2.69,
+      "realPriceLatestText": "2.69억 (26.11.13 · 12층)",
+      "realPriceAvgEok": 2.68,
+      "realPriceRangeText": "2.6억 ~ 2.75억",
+      "totalDealsYear": 3,
       "recentDeals": [
         {
-          "date": "2026.01.25",
-          "priceEok": 3.58,
-          "priceText": "3.58억",
-          "rawAmount": "35,800",
-          "areaM2": 81.7,
-          "floor": "7",
+          "date": "2026.11.13",
+          "priceEok": 2.69,
+          "priceText": "2.69억",
+          "rawAmount": "26,900",
+          "areaM2": 61.9,
+          "floor": "12",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.10.31",
+          "priceEok": 2.6,
+          "priceText": "2.6억",
+          "rawAmount": "26,000",
+          "areaM2": 61.9,
+          "floor": "10",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.08.30",
+          "priceEok": 2.75,
+          "priceText": "2.75억",
+          "rawAmount": "27,500",
+          "areaM2": 61.9,
+          "floor": "12",
           "dealType": "중개거래"
         }
       ],
@@ -6033,12 +6006,12 @@
       "name": "인계극동스타클래스",
       "naverHscpNo": "27120",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 4.39,
+      "priceNum": 4.37,
       "realPriceLatestEok": 4.3,
       "realPriceLatestText": "4.3억 (26.09.08 · 8층)",
-      "realPriceAvgEok": 4.39,
-      "realPriceRangeText": "4.3억 ~ 4.45억",
-      "totalDealsYear": 3,
+      "realPriceAvgEok": 4.37,
+      "realPriceRangeText": "4.3억 ~ 4.43억",
+      "totalDealsYear": 2,
       "recentDeals": [
         {
           "date": "2026.09.08",
@@ -6056,15 +6029,6 @@
           "rawAmount": "44,300",
           "areaM2": 85.0,
           "floor": "5",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.20",
-          "priceEok": 4.45,
-          "priceText": "4.45억",
-          "rawAmount": "44,500",
-          "areaM2": 84.9,
-          "floor": "9",
           "dealType": "중개거래"
         }
       ],
@@ -6084,10 +6048,10 @@
       "targetPyeong": "24~25평 (전용 59㎡ 전후)",
       "priceNum": 2.7,
       "realPriceLatestEok": 2.35,
-      "realPriceLatestText": "2.35억 (26.11.21 · 4층)",
+      "realPriceLatestText": "2.35억 (26.11.21 · 8층)",
       "realPriceAvgEok": 2.7,
       "realPriceRangeText": "2.3억 ~ 4.15억",
-      "totalDealsYear": 10,
+      "totalDealsYear": 21,
       "recentDeals": [
         {
           "date": "2026.11.21",
@@ -6095,7 +6059,7 @@
           "priceText": "2.35억",
           "rawAmount": "23,500",
           "areaM2": 40.4,
-          "floor": "4",
+          "floor": "8",
           "dealType": "중개거래"
         },
         {
@@ -6104,7 +6068,7 @@
           "priceText": "2.35억",
           "rawAmount": "23,500",
           "areaM2": 40.4,
-          "floor": "8",
+          "floor": "4",
           "dealType": "중개거래"
         },
         {
@@ -6221,7 +6185,7 @@
       "realPriceLatestText": "5억 (26.11.04 · 5층)",
       "realPriceAvgEok": 4.87,
       "realPriceRangeText": "4.5억 ~ 5억",
-      "totalDealsYear": 14,
+      "totalDealsYear": 26,
       "recentDeals": [
         {
           "date": "2026.11.04",
@@ -6288,7 +6252,7 @@
       "realPriceLatestText": "6.18억 (26.11.21 · 5층)",
       "realPriceAvgEok": 4.91,
       "realPriceRangeText": "3.65억 ~ 6.18억",
-      "totalDealsYear": 34,
+      "totalDealsYear": 89,
       "recentDeals": [
         {
           "date": "2026.11.21",
@@ -6350,12 +6314,12 @@
       "name": "매탄e-편한세상",
       "naverHscpNo": "100273",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 8.36,
+      "priceNum": 8.17,
       "realPriceLatestEok": 8.1,
       "realPriceLatestText": "8.1억 (26.09.22 · 18층)",
-      "realPriceAvgEok": 8.36,
-      "realPriceRangeText": "8억 ~ 8.95억",
-      "totalDealsYear": 4,
+      "realPriceAvgEok": 8.17,
+      "realPriceRangeText": "7.4억 ~ 8.95억",
+      "totalDealsYear": 12,
       "recentDeals": [
         {
           "date": "2026.09.22",
@@ -6391,6 +6355,15 @@
           "rawAmount": "84,000",
           "areaM2": 101.7,
           "floor": "11",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.06.06",
+          "priceEok": 7.4,
+          "priceText": "7.4억",
+          "rawAmount": "74,000",
+          "areaM2": 85.0,
+          "floor": "3",
           "dealType": "중개거래"
         }
       ],
@@ -6743,12 +6716,12 @@
       "name": "광교더힐",
       "naverHscpNo": "137232",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 12.84,
+      "priceNum": 13.24,
       "realPriceLatestEok": 12.0,
       "realPriceLatestText": "12억 (26.12.07 · 4층)",
-      "realPriceAvgEok": 12.84,
-      "realPriceRangeText": "11.95억 ~ 14.8억",
-      "totalDealsYear": 23,
+      "realPriceAvgEok": 13.24,
+      "realPriceRangeText": "11.95억 ~ 14.88억",
+      "totalDealsYear": 24,
       "recentDeals": [
         {
           "date": "2026.12.07",
@@ -6758,6 +6731,15 @@
           "areaM2": 85.0,
           "floor": "4",
           "dealType": "직거래"
+        },
+        {
+          "date": "2026.11.28",
+          "priceEok": 14.88,
+          "priceText": "14.88억",
+          "rawAmount": "148,800",
+          "areaM2": 85.0,
+          "floor": "15",
+          "dealType": "중개거래"
         },
         {
           "date": "2026.11.20",
@@ -6784,15 +6766,6 @@
           "rawAmount": "119,500",
           "areaM2": 74.5,
           "floor": "8",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.07.30",
-          "priceEok": 12.9,
-          "priceText": "12.9억",
-          "rawAmount": "129,000",
-          "areaM2": 85.0,
-          "floor": "21",
           "dealType": "중개거래"
         }
       ],
@@ -7150,7 +7123,7 @@
       "realPriceLatestText": "6.6억 (26.11.20 · 15층)",
       "realPriceAvgEok": 6.33,
       "realPriceRangeText": "5.1억 ~ 6.7억",
-      "totalDealsYear": 19,
+      "totalDealsYear": 9,
       "recentDeals": [
         {
           "date": "2026.11.20",
@@ -7212,12 +7185,12 @@
       "name": "우남2차",
       "naverHscpNo": "9676",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 5.93,
+      "priceNum": 6.4,
       "realPriceLatestEok": 6.4,
       "realPriceLatestText": "6.4억 (26.10.01 · 6층)",
-      "realPriceAvgEok": 5.93,
-      "realPriceRangeText": "5.69억 ~ 6.4억",
-      "totalDealsYear": 3,
+      "realPriceAvgEok": 6.4,
+      "realPriceRangeText": "6.4억",
+      "totalDealsYear": 1,
       "recentDeals": [
         {
           "date": "2026.10.01",
@@ -7226,24 +7199,6 @@
           "rawAmount": "64,000",
           "areaM2": 106.0,
           "floor": "6",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.04.18",
-          "priceEok": 5.7,
-          "priceText": "5.7억",
-          "rawAmount": "57,000",
-          "areaM2": 106.0,
-          "floor": "14",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.04.17",
-          "priceEok": 5.69,
-          "priceText": "5.69억",
-          "rawAmount": "56,900",
-          "areaM2": 106.0,
-          "floor": "3",
           "dealType": "중개거래"
         }
       ],
@@ -7266,7 +7221,7 @@
       "realPriceLatestText": "5.97억 (26.10.16 · 11층)",
       "realPriceAvgEok": 5.88,
       "realPriceRangeText": "5.2억 ~ 6.8억",
-      "totalDealsYear": 14,
+      "totalDealsYear": 5,
       "recentDeals": [
         {
           "date": "2026.10.16",
@@ -7467,7 +7422,7 @@
       "realPriceLatestText": "4.85억 (26.11.21 · 10층)",
       "realPriceAvgEok": 4.38,
       "realPriceRangeText": "3.58억 ~ 4.85억",
-      "totalDealsYear": 17,
+      "totalDealsYear": 12,
       "recentDeals": [
         {
           "date": "2026.11.21",
@@ -7534,7 +7489,7 @@
       "realPriceLatestText": "6.32억 (26.11.12 · 18층)",
       "realPriceAvgEok": 6.06,
       "realPriceRangeText": "5.6억 ~ 6.45억",
-      "totalDealsYear": 49,
+      "totalDealsYear": 21,
       "recentDeals": [
         {
           "date": "2026.11.12",
@@ -7601,7 +7556,7 @@
       "realPriceLatestText": "6.15억 (26.11.24 · 4층)",
       "realPriceAvgEok": 6.08,
       "realPriceRangeText": "5.75억 ~ 6.4억",
-      "totalDealsYear": 65,
+      "totalDealsYear": 25,
       "recentDeals": [
         {
           "date": "2026.11.24",
@@ -7668,7 +7623,7 @@
       "realPriceLatestText": "5억 (26.10.30 · 2층)",
       "realPriceAvgEok": 5.12,
       "realPriceRangeText": "4.88억 ~ 5.45억",
-      "totalDealsYear": 9,
+      "totalDealsYear": 6,
       "recentDeals": [
         {
           "date": "2026.10.30",
@@ -7802,7 +7757,7 @@
       "realPriceLatestText": "4.45억 (26.11.27 · 8층)",
       "realPriceAvgEok": 4.33,
       "realPriceRangeText": "3.7억 ~ 4.65억",
-      "totalDealsYear": 76,
+      "totalDealsYear": 41,
       "recentDeals": [
         {
           "date": "2026.11.27",
@@ -7931,13 +7886,22 @@
       "name": "권선신일유토빌",
       "naverHscpNo": "103565",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 3.88,
-      "realPriceLatestEok": 3.9,
-      "realPriceLatestText": "3.9억 (26.11.07 · 7층)",
-      "realPriceAvgEok": 3.88,
+      "priceNum": 3.84,
+      "realPriceLatestEok": 3.6,
+      "realPriceLatestText": "3.6억 (26.11.19 · 8층)",
+      "realPriceAvgEok": 3.84,
       "realPriceRangeText": "3.6억 ~ 4.1억",
-      "totalDealsYear": 29,
+      "totalDealsYear": 30,
       "recentDeals": [
+        {
+          "date": "2026.11.19",
+          "priceEok": 3.6,
+          "priceText": "3.6억",
+          "rawAmount": "36,000",
+          "areaM2": 60.0,
+          "floor": "8",
+          "dealType": "직거래"
+        },
         {
           "date": "2026.11.07",
           "priceEok": 3.9,
@@ -7972,15 +7936,6 @@
           "rawAmount": "36,000",
           "areaM2": 60.0,
           "floor": "6",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.12",
-          "priceEok": 3.8,
-          "priceText": "3.8억",
-          "rawAmount": "38,000",
-          "areaM2": 60.0,
-          "floor": "4",
           "dealType": "중개거래"
         }
       ],
@@ -8199,13 +8154,22 @@
       "name": "청명마을주공",
       "naverHscpNo": "1809",
       "targetPyeong": "24~25평 (전용 59㎡ 전후)",
-      "priceNum": 7.06,
-      "realPriceLatestEok": 7.1,
-      "realPriceLatestText": "7.1억 (26.11.24 · 18층)",
-      "realPriceAvgEok": 7.06,
-      "realPriceRangeText": "6.8억 ~ 7.3억",
-      "totalDealsYear": 24,
+      "priceNum": 6.76,
+      "realPriceLatestEok": 5.7,
+      "realPriceLatestText": "5.7억 (26.12.09 · 17층)",
+      "realPriceAvgEok": 6.76,
+      "realPriceRangeText": "5.7억 ~ 7.3억",
+      "totalDealsYear": 25,
       "recentDeals": [
+        {
+          "date": "2026.12.09",
+          "priceEok": 5.7,
+          "priceText": "5.7억",
+          "rawAmount": "57,000",
+          "areaM2": 49.8,
+          "floor": "17",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.24",
           "priceEok": 7.1,
@@ -8241,15 +8205,6 @@
           "areaM2": 60.0,
           "floor": "11",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.13",
-          "priceEok": 7.2,
-          "priceText": "7.2억",
-          "rawAmount": "72,000",
-          "areaM2": 60.0,
-          "floor": "8",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 6.0,
@@ -8271,7 +8226,7 @@
       "realPriceLatestText": "8.5억 (26.10.27 · 8층)",
       "realPriceAvgEok": 9.79,
       "realPriceRangeText": "8.5억 ~ 10.7억",
-      "totalDealsYear": 11,
+      "totalDealsYear": 35,
       "recentDeals": [
         {
           "date": "2026.10.27",
@@ -8333,12 +8288,12 @@
       "name": "영통로효성해링턴플레이스",
       "naverHscpNo": "109883",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 7.39,
+      "priceNum": 7.9,
       "realPriceLatestEok": 7.9,
       "realPriceLatestText": "7.9억 (26.11.12 · 22층)",
-      "realPriceAvgEok": 7.39,
-      "realPriceRangeText": "7.1억 ~ 7.9억",
-      "totalDealsYear": 15,
+      "realPriceAvgEok": 7.9,
+      "realPriceRangeText": "7.9억",
+      "totalDealsYear": 1,
       "recentDeals": [
         {
           "date": "2026.11.12",
@@ -8347,42 +8302,6 @@
           "rawAmount": "79,000",
           "areaM2": 73.2,
           "floor": "22",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.30",
-          "priceEok": 7.27,
-          "priceText": "7.27억",
-          "rawAmount": "72,700",
-          "areaM2": 73.2,
-          "floor": "16",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.26",
-          "priceEok": 7.38,
-          "priceText": "7.38억",
-          "rawAmount": "73,800",
-          "areaM2": 73.2,
-          "floor": "12",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.20",
-          "priceEok": 7.29,
-          "priceText": "7.29억",
-          "rawAmount": "72,900",
-          "areaM2": 73.2,
-          "floor": "8",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.20",
-          "priceEok": 7.1,
-          "priceText": "7.1억",
-          "rawAmount": "71,000",
-          "areaM2": 73.2,
-          "floor": "3",
           "dealType": "중개거래"
         }
       ],
@@ -8400,12 +8319,12 @@
       "name": "현대",
       "naverHscpNo": "1802",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 10.01,
+      "priceNum": 10.65,
       "realPriceLatestEok": 10.6,
       "realPriceLatestText": "10.6억 (26.11.02 · 9층)",
-      "realPriceAvgEok": 10.01,
-      "realPriceRangeText": "9.45억 ~ 10.7억",
-      "totalDealsYear": 10,
+      "realPriceAvgEok": 10.65,
+      "realPriceRangeText": "10.6억 ~ 10.7억",
+      "totalDealsYear": 2,
       "recentDeals": [
         {
           "date": "2026.11.02",
@@ -8424,33 +8343,6 @@
           "areaM2": 99.6,
           "floor": "8",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.09",
-          "priceEok": 9.5,
-          "priceText": "9.5억",
-          "rawAmount": "95,000",
-          "areaM2": 99.6,
-          "floor": "18",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.05.20",
-          "priceEok": 9.45,
-          "priceText": "9.45억",
-          "rawAmount": "94,500",
-          "areaM2": 99.6,
-          "floor": "17",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.05.12",
-          "priceEok": 9.78,
-          "priceText": "9.78억",
-          "rawAmount": "97,800",
-          "areaM2": 99.6,
-          "floor": "11",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 13.0,
@@ -8467,12 +8359,12 @@
       "name": "건영1차",
       "naverHscpNo": "2490",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 7.76,
+      "priceNum": 8.0,
       "realPriceLatestEok": 8.0,
       "realPriceLatestText": "8억 (26.08.19 · 3층)",
-      "realPriceAvgEok": 7.76,
-      "realPriceRangeText": "7.5억 ~ 8억",
-      "totalDealsYear": 5,
+      "realPriceAvgEok": 8.0,
+      "realPriceRangeText": "8억",
+      "totalDealsYear": 1,
       "recentDeals": [
         {
           "date": "2026.08.19",
@@ -8481,42 +8373,6 @@
           "rawAmount": "80,000",
           "areaM2": 85.0,
           "floor": "3",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.05.05",
-          "priceEok": 7.8,
-          "priceText": "7.8억",
-          "rawAmount": "78,000",
-          "areaM2": 85.0,
-          "floor": "5",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.03.20",
-          "priceEok": 7.8,
-          "priceText": "7.8억",
-          "rawAmount": "78,000",
-          "areaM2": 85.0,
-          "floor": "15",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.02.27",
-          "priceEok": 7.7,
-          "priceText": "7.7억",
-          "rawAmount": "77,000",
-          "areaM2": 85.0,
-          "floor": "13",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.02.13",
-          "priceEok": 7.5,
-          "priceText": "7.5억",
-          "rawAmount": "75,000",
-          "areaM2": 100.0,
-          "floor": "19",
           "dealType": "중개거래"
         }
       ],
@@ -8637,7 +8493,7 @@
       "realPriceLatestText": "8.25억 (26.12.01 · 3층)",
       "realPriceAvgEok": 8.07,
       "realPriceRangeText": "7.5억 ~ 9억",
-      "totalDealsYear": 24,
+      "totalDealsYear": 9,
       "recentDeals": [
         {
           "date": "2026.12.01",
@@ -8771,7 +8627,7 @@
       "realPriceLatestText": "6억 (26.12.03 · 4층)",
       "realPriceAvgEok": 5.82,
       "realPriceRangeText": "5.2억 ~ 6.43억",
-      "totalDealsYear": 11,
+      "totalDealsYear": 23,
       "recentDeals": [
         {
           "date": "2026.12.03",
@@ -8833,13 +8689,31 @@
       "name": "화서주공4단지",
       "naverHscpNo": "2728",
       "targetPyeong": "24~25평 (전용 59㎡ 전후)",
-      "priceNum": 9.07,
-      "realPriceLatestEok": 8.8,
-      "realPriceLatestText": "8.8억 (26.11.20 · 16층)",
-      "realPriceAvgEok": 9.07,
-      "realPriceRangeText": "8.55억 ~ 9.37억",
-      "totalDealsYear": 36,
+      "priceNum": 8.8,
+      "realPriceLatestEok": 7.98,
+      "realPriceLatestText": "7.98억 (26.12.02 · 14층)",
+      "realPriceAvgEok": 8.8,
+      "realPriceRangeText": "7.98억 ~ 9.37억",
+      "totalDealsYear": 86,
       "recentDeals": [
+        {
+          "date": "2026.12.02",
+          "priceEok": 7.98,
+          "priceText": "7.98억",
+          "rawAmount": "79,800",
+          "areaM2": 50.0,
+          "floor": "14",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.11.25",
+          "priceEok": 9.3,
+          "priceText": "9.3억",
+          "rawAmount": "93,000",
+          "areaM2": 60.0,
+          "floor": "17",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.20",
           "priceEok": 8.8,
@@ -8866,24 +8740,6 @@
           "areaM2": 60.0,
           "floor": "18",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.27",
-          "priceEok": 9.35,
-          "priceText": "9.35억",
-          "rawAmount": "93,500",
-          "areaM2": 60.0,
-          "floor": "14",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.22",
-          "priceEok": 9.3,
-          "priceText": "9.3억",
-          "rawAmount": "93,000",
-          "areaM2": 60.0,
-          "floor": "10",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 8.0,
@@ -8905,7 +8761,7 @@
       "realPriceLatestText": "7.5억 (26.11.11 · 4층)",
       "realPriceAvgEok": 7.47,
       "realPriceRangeText": "7.05억 ~ 8억",
-      "totalDealsYear": 11,
+      "totalDealsYear": 21,
       "recentDeals": [
         {
           "date": "2026.11.11",
@@ -9074,12 +8930,12 @@
       "name": "신미주",
       "naverHscpNo": "2707",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 3.43,
+      "priceNum": 3.17,
       "realPriceLatestEok": 3.4,
       "realPriceLatestText": "3.4억 (26.11.17 · 15층)",
-      "realPriceAvgEok": 3.43,
-      "realPriceRangeText": "3.4억 ~ 3.5억",
-      "totalDealsYear": 3,
+      "realPriceAvgEok": 3.17,
+      "realPriceRangeText": "2.75억 ~ 3.5억",
+      "totalDealsYear": 8,
       "recentDeals": [
         {
           "date": "2026.11.17",
@@ -9107,6 +8963,24 @@
           "areaM2": 76.4,
           "floor": "6",
           "dealType": "중개거래"
+        },
+        {
+          "date": "2026.06.29",
+          "priceEok": 2.75,
+          "priceText": "2.75억",
+          "rawAmount": "27,500",
+          "areaM2": 72.6,
+          "floor": "11",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.03.02",
+          "priceEok": 2.8,
+          "priceText": "2.8억",
+          "rawAmount": "28,000",
+          "areaM2": 72.6,
+          "floor": "12",
+          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 3.6,
@@ -9123,38 +8997,29 @@
       "name": "정자KTe-편한세상",
       "naverHscpNo": "25066",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 8.3,
-      "realPriceLatestEok": 9.0,
-      "realPriceLatestText": "9억 (26.11.07 · 7층)",
-      "realPriceAvgEok": 8.3,
-      "realPriceRangeText": "7.9억 ~ 9억",
-      "totalDealsYear": 3,
+      "priceNum": 7.1,
+      "realPriceLatestEok": 7.2,
+      "realPriceLatestText": "7.2억 (26.05.08 · 5층)",
+      "realPriceAvgEok": 7.1,
+      "realPriceRangeText": "7억 ~ 7.2억",
+      "totalDealsYear": 2,
       "recentDeals": [
         {
-          "date": "2026.11.07",
-          "priceEok": 9.0,
-          "priceText": "9억",
-          "rawAmount": "90,000",
-          "areaM2": 128.9,
-          "floor": "7",
+          "date": "2026.05.08",
+          "priceEok": 7.2,
+          "priceText": "7.2억",
+          "rawAmount": "72,000",
+          "areaM2": 84.8,
+          "floor": "5",
           "dealType": "중개거래"
         },
         {
-          "date": "2026.10.31",
-          "priceEok": 7.9,
-          "priceText": "7.9억",
-          "rawAmount": "79,000",
-          "areaM2": 143.4,
-          "floor": "4",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.07.03",
-          "priceEok": 8.0,
-          "priceText": "8억",
-          "rawAmount": "80,000",
-          "areaM2": 140.7,
-          "floor": "4",
+          "date": "2026.05.07",
+          "priceEok": 7.0,
+          "priceText": "7억",
+          "rawAmount": "70,000",
+          "areaM2": 84.8,
+          "floor": "3",
           "dealType": "중개거래"
         }
       ],
@@ -9378,7 +9243,7 @@
       "realPriceLatestText": "5.9억 (26.11.13 · 10층)",
       "realPriceAvgEok": 6.32,
       "realPriceRangeText": "5.7억 ~ 7.1억",
-      "totalDealsYear": 78,
+      "totalDealsYear": 28,
       "recentDeals": [
         {
           "date": "2026.11.13",
@@ -9507,12 +9372,12 @@
       "name": "수원정자금강에스쁘아",
       "naverHscpNo": "17451",
       "targetPyeong": "24~25평 (전용 59㎡ 전후)",
-      "priceNum": 3.36,
+      "priceNum": 4.0,
       "realPriceLatestEok": 4.0,
       "realPriceLatestText": "4억 (26.11.06 · 6층)",
-      "realPriceAvgEok": 3.36,
-      "realPriceRangeText": "3억 ~ 4억",
-      "totalDealsYear": 5,
+      "realPriceAvgEok": 4.0,
+      "realPriceRangeText": "4억",
+      "totalDealsYear": 1,
       "recentDeals": [
         {
           "date": "2026.11.06",
@@ -9521,42 +9386,6 @@
           "rawAmount": "40,000",
           "areaM2": 59.9,
           "floor": "6",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.20",
-          "priceEok": 3.0,
-          "priceText": "3억",
-          "rawAmount": "30,000",
-          "areaM2": 59.9,
-          "floor": "11",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.19",
-          "priceEok": 3.5,
-          "priceText": "3.5억",
-          "rawAmount": "35,000",
-          "areaM2": 59.9,
-          "floor": "18",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.03.16",
-          "priceEok": 3.2,
-          "priceText": "3.2억",
-          "rawAmount": "32,000",
-          "areaM2": 59.9,
-          "floor": "7",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.02.25",
-          "priceEok": 3.1,
-          "priceText": "3.1억",
-          "rawAmount": "31,000",
-          "areaM2": 59.9,
-          "floor": "9",
           "dealType": "중개거래"
         }
       ],
@@ -9579,7 +9408,7 @@
       "realPriceLatestText": "7.8억 (26.11.27 · 18층)",
       "realPriceAvgEok": 6.83,
       "realPriceRangeText": "6.28억 ~ 7.8억",
-      "totalDealsYear": 18,
+      "totalDealsYear": 5,
       "recentDeals": [
         {
           "date": "2026.11.27",
@@ -9641,12 +9470,12 @@
       "name": "비단마을영풍마드레빌",
       "naverHscpNo": "3648",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 7.71,
+      "priceNum": 8.03,
       "realPriceLatestEok": 8.6,
       "realPriceLatestText": "8.6억 (26.11.20 · 10층)",
-      "realPriceAvgEok": 7.71,
-      "realPriceRangeText": "6.78억 ~ 8.6억",
-      "totalDealsYear": 10,
+      "realPriceAvgEok": 8.03,
+      "realPriceRangeText": "7.1억 ~ 8.6억",
+      "totalDealsYear": 3,
       "recentDeals": [
         {
           "date": "2026.11.20",
@@ -9674,24 +9503,6 @@
           "areaM2": 122.8,
           "floor": "11",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.26",
-          "priceEok": 6.78,
-          "priceText": "6.78억",
-          "rawAmount": "67,800",
-          "areaM2": 122.8,
-          "floor": "2",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.24",
-          "priceEok": 7.7,
-          "priceText": "7.7억",
-          "rawAmount": "77,000",
-          "areaM2": 122.8,
-          "floor": "8",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 7.4,
@@ -9708,13 +9519,22 @@
       "name": "꽃뫼노을마을한마루",
       "naverHscpNo": "13369",
       "targetPyeong": "24~25평 (전용 59㎡ 전후)",
-      "priceNum": 6.35,
-      "realPriceLatestEok": 6.6,
-      "realPriceLatestText": "6.6억 (26.10.26 · 10층)",
-      "realPriceAvgEok": 6.35,
-      "realPriceRangeText": "5.9억 ~ 6.9억",
-      "totalDealsYear": 21,
+      "priceNum": 6.58,
+      "realPriceLatestEok": 7.03,
+      "realPriceLatestText": "7.03억 (26.11.24 · 20층)",
+      "realPriceAvgEok": 6.58,
+      "realPriceRangeText": "5.9억 ~ 7.03억",
+      "totalDealsYear": 8,
       "recentDeals": [
+        {
+          "date": "2026.11.24",
+          "priceEok": 7.03,
+          "priceText": "7.03억",
+          "rawAmount": "70,300",
+          "areaM2": 60.0,
+          "floor": "20",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.10.26",
           "priceEok": 6.6,
@@ -9750,15 +9570,6 @@
           "areaM2": 60.0,
           "floor": "24",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.08.10",
-          "priceEok": 5.9,
-          "priceText": "5.9억",
-          "rawAmount": "59,000",
-          "areaM2": 60.0,
-          "floor": "7",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 5.43,
@@ -9780,7 +9591,7 @@
       "realPriceLatestText": "8.15억 (26.11.01 · 21층)",
       "realPriceAvgEok": 7.76,
       "realPriceRangeText": "7.5억 ~ 8.15억",
-      "totalDealsYear": 18,
+      "totalDealsYear": 8,
       "recentDeals": [
         {
           "date": "2026.11.01",
@@ -9909,13 +9720,31 @@
       "name": "북수원자이렉스비아",
       "naverHscpNo": "141607",
       "targetPyeong": "24~25평 (전용 59㎡ 전후)",
-      "priceNum": 8.23,
-      "realPriceLatestEok": 8.3,
-      "realPriceLatestText": "8.3억 (26.11.25 · 11층)",
-      "realPriceAvgEok": 8.23,
-      "realPriceRangeText": "8.08억 ~ 8.3억",
-      "totalDealsYear": 44,
+      "priceNum": 8.32,
+      "realPriceLatestEok": 8.35,
+      "realPriceLatestText": "8.35억 (26.12.05 · 12층)",
+      "realPriceAvgEok": 8.32,
+      "realPriceRangeText": "8.2억 ~ 8.49억",
+      "totalDealsYear": 46,
       "recentDeals": [
+        {
+          "date": "2026.12.05",
+          "priceEok": 8.35,
+          "priceText": "8.35억",
+          "rawAmount": "83,500",
+          "areaM2": 59.9,
+          "floor": "12",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.12.05",
+          "priceEok": 8.49,
+          "priceText": "8.49억",
+          "rawAmount": "84,900",
+          "areaM2": 59.9,
+          "floor": "9",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.25",
           "priceEok": 8.3,
@@ -9941,24 +9770,6 @@
           "rawAmount": "82,500",
           "areaM2": 59.9,
           "floor": "17",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.18",
-          "priceEok": 8.3,
-          "priceText": "8.3억",
-          "rawAmount": "83,000",
-          "areaM2": 59.9,
-          "floor": "11",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.13",
-          "priceEok": 8.08,
-          "priceText": "8.08억",
-          "rawAmount": "80,800",
-          "areaM2": 59.8,
-          "floor": "21",
           "dealType": "중개거래"
         }
       ],
