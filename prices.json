@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 09:00",
+  "updatedAt": "2026-12-16 11:19",
   "source": "국토교통부 실거래가 공개시스템(rt.molit.go.kr) & 네이버 부동산(m.land.naver.com)",
   "apartments": {
     "apt1": {
@@ -2866,7 +2866,7 @@
       "realPriceLatestText": "8.95억 (26.11.27 · 26층)",
       "realPriceAvgEok": 8.91,
       "realPriceRangeText": "8.6억 ~ 9.15억",
-      "totalDealsYear": 36,
+      "totalDealsYear": 18,
       "recentDeals": [
         {
           "date": "2026.11.27",
@@ -2933,7 +2933,7 @@
       "realPriceLatestText": "6.85억 (26.11.13 · 8층)",
       "realPriceAvgEok": 6.43,
       "realPriceRangeText": "5.77억 ~ 6.87억",
-      "totalDealsYear": 9,
+      "totalDealsYear": 23,
       "recentDeals": [
         {
           "date": "2026.11.13",
@@ -3000,7 +3000,7 @@
       "realPriceLatestText": "4.09억 (26.12.09 · 5층)",
       "realPriceAvgEok": 4.05,
       "realPriceRangeText": "3.75억 ~ 4.25억",
-      "totalDealsYear": 18,
+      "totalDealsYear": 30,
       "recentDeals": [
         {
           "date": "2026.12.09",
@@ -3134,7 +3134,7 @@
       "realPriceLatestText": "5.4억 (26.11.28 · 15층)",
       "realPriceAvgEok": 5.06,
       "realPriceRangeText": "4.4억 ~ 5.5억",
-      "totalDealsYear": 15,
+      "totalDealsYear": 23,
       "recentDeals": [
         {
           "date": "2026.11.28",
@@ -3859,9 +3859,9 @@
       "askingMaxEok": null,
       "askingPriceText": "매물 없음",
       "dealArticleCount": 0,
-      "leaseMinEok": 8.0,
-      "leaseMinText": "8억",
-      "leaseArticleCount": 1,
+      "leaseMinEok": null,
+      "leaseMinText": "-",
+      "leaseArticleCount": 0,
       "gapMinEok": null
     },
     "apt60": {
@@ -4008,7 +4008,7 @@
       "realPriceLatestText": "8.42억 (26.12.05 · 10층)",
       "realPriceAvgEok": 6.96,
       "realPriceRangeText": "6.38억 ~ 8.42억",
-      "totalDealsYear": 114,
+      "totalDealsYear": 60,
       "recentDeals": [
         {
           "date": "2026.12.05",
@@ -4035,6 +4035,15 @@
           "rawAmount": "63,800",
           "areaM2": 74.7,
           "floor": "15",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.11.21",
+          "priceEok": 6.8,
+          "priceText": "6.8억",
+          "rawAmount": "68,000",
+          "areaM2": 74.7,
+          "floor": "18",
           "dealType": "중개거래"
         },
         {
@@ -4133,7 +4142,7 @@
       "realPriceLatestText": "9.5억 (26.12.09 · 2층)",
       "realPriceAvgEok": 10.12,
       "realPriceRangeText": "9.25억 ~ 10.85억",
-      "totalDealsYear": 37,
+      "totalDealsYear": 11,
       "recentDeals": [
         {
           "date": "2026.12.09",
@@ -4200,7 +4209,7 @@
       "realPriceLatestText": "6.15억 (26.12.10 · 6층)",
       "realPriceAvgEok": 5.92,
       "realPriceRangeText": "5.59억 ~ 6.15억",
-      "totalDealsYear": 74,
+      "totalDealsYear": 21,
       "recentDeals": [
         {
           "date": "2026.12.10",
@@ -5623,7 +5632,7 @@
       "realPriceLatestText": "8.7억 (26.10.28 · 4층)",
       "realPriceAvgEok": 9.14,
       "realPriceRangeText": "8.3억 ~ 10.3억",
-      "totalDealsYear": 5,
+      "totalDealsYear": 7,
       "recentDeals": [
         {
           "date": "2026.10.28",
@@ -5859,8 +5868,8 @@
         }
       ],
       "askingMinEok": 2.9,
-      "askingMaxEok": 4.0,
-      "askingPriceText": "최저 2.9억 ~ 4억",
+      "askingMaxEok": 3.24,
+      "askingPriceText": "최저 2.9억 ~ 3.24억",
       "dealArticleCount": 3,
       "leaseMinEok": null,
       "leaseMinText": "-",
@@ -5944,7 +5953,7 @@
       "realPriceLatestText": "2.57억 (26.12.12 · 5층)",
       "realPriceAvgEok": 2.56,
       "realPriceRangeText": "2.43억 ~ 2.7억",
-      "totalDealsYear": 46,
+      "totalDealsYear": 24,
       "recentDeals": [
         {
           "date": "2026.12.12",
@@ -6006,12 +6015,12 @@
       "name": "인계극동스타클래스",
       "naverHscpNo": "27120",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 4.39,
+      "priceNum": 4.37,
       "realPriceLatestEok": 4.3,
       "realPriceLatestText": "4.3억 (26.09.08 · 8층)",
-      "realPriceAvgEok": 4.39,
-      "realPriceRangeText": "4.3억 ~ 4.45억",
-      "totalDealsYear": 3,
+      "realPriceAvgEok": 4.37,
+      "realPriceRangeText": "4.3억 ~ 4.43억",
+      "totalDealsYear": 2,
       "recentDeals": [
         {
           "date": "2026.09.08",
@@ -6029,15 +6038,6 @@
           "rawAmount": "44,300",
           "areaM2": 85.0,
           "floor": "5",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.06.20",
-          "priceEok": 4.45,
-          "priceText": "4.45억",
-          "rawAmount": "44,500",
-          "areaM2": 84.9,
-          "floor": "9",
           "dealType": "중개거래"
         }
       ],
@@ -6127,7 +6127,7 @@
       "realPriceLatestText": "15.5억 (26.12.06 · 19층)",
       "realPriceAvgEok": 15.88,
       "realPriceRangeText": "15.5억 ~ 16.3억",
-      "totalDealsYear": 33,
+      "totalDealsYear": 12,
       "recentDeals": [
         {
           "date": "2026.12.06",
@@ -6158,20 +6158,20 @@
         },
         {
           "date": "2026.10.17",
-          "priceEok": 15.6,
-          "priceText": "15.6억",
-          "rawAmount": "156,000",
-          "areaM2": 84.3,
-          "floor": "28",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.17",
           "priceEok": 16.3,
           "priceText": "16.3억",
           "rawAmount": "163,000",
           "areaM2": 91.3,
           "floor": "33",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.10.17",
+          "priceEok": 15.6,
+          "priceText": "15.6억",
+          "rawAmount": "156,000",
+          "areaM2": 84.3,
+          "floor": "28",
           "dealType": "중개거래"
         }
       ],
@@ -6194,7 +6194,7 @@
       "realPriceLatestText": "4.75억 (26.12.02 · 6층)",
       "realPriceAvgEok": 4.92,
       "realPriceRangeText": "4.75억 ~ 5억",
-      "totalDealsYear": 27,
+      "totalDealsYear": 15,
       "recentDeals": [
         {
           "date": "2026.12.02",
@@ -6261,7 +6261,7 @@
       "realPriceLatestText": "6억 (26.11.27 · 13층)",
       "realPriceAvgEok": 5.28,
       "realPriceRangeText": "3.65억 ~ 6.18억",
-      "totalDealsYear": 91,
+      "totalDealsYear": 36,
       "recentDeals": [
         {
           "date": "2026.11.27",
@@ -6864,7 +6864,7 @@
       "realPriceLatestText": "13.85억 (26.11.18 · 4층)",
       "realPriceAvgEok": 14.97,
       "realPriceRangeText": "13.85억 ~ 16억",
-      "totalDealsYear": 22,
+      "totalDealsYear": 65,
       "recentDeals": [
         {
           "date": "2026.11.18",
@@ -7065,7 +7065,7 @@
       "realPriceLatestText": "3.5억 (26.11.27 · 13층)",
       "realPriceAvgEok": 3.42,
       "realPriceRangeText": "3.25억 ~ 3.5억",
-      "totalDealsYear": 15,
+      "totalDealsYear": 24,
       "recentDeals": [
         {
           "date": "2026.11.27",
@@ -7132,7 +7132,7 @@
       "realPriceLatestText": "6.6억 (26.11.20 · 15층)",
       "realPriceAvgEok": 6.33,
       "realPriceRangeText": "5.1억 ~ 6.7억",
-      "totalDealsYear": 9,
+      "totalDealsYear": 19,
       "recentDeals": [
         {
           "date": "2026.11.20",
@@ -7194,12 +7194,12 @@
       "name": "우남2차",
       "naverHscpNo": "9676",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 6.4,
+      "priceNum": 5.93,
       "realPriceLatestEok": 6.4,
       "realPriceLatestText": "6.4억 (26.10.01 · 6층)",
-      "realPriceAvgEok": 6.4,
-      "realPriceRangeText": "6.4억",
-      "totalDealsYear": 1,
+      "realPriceAvgEok": 5.93,
+      "realPriceRangeText": "5.69억 ~ 6.4억",
+      "totalDealsYear": 3,
       "recentDeals": [
         {
           "date": "2026.10.01",
@@ -7208,6 +7208,24 @@
           "rawAmount": "64,000",
           "areaM2": 106.0,
           "floor": "6",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.04.18",
+          "priceEok": 5.7,
+          "priceText": "5.7억",
+          "rawAmount": "57,000",
+          "areaM2": 106.0,
+          "floor": "14",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.04.17",
+          "priceEok": 5.69,
+          "priceText": "5.69억",
+          "rawAmount": "56,900",
+          "areaM2": 106.0,
+          "floor": "3",
           "dealType": "중개거래"
         }
       ],
@@ -7230,7 +7248,7 @@
       "realPriceLatestText": "5.97억 (26.10.16 · 11층)",
       "realPriceAvgEok": 5.88,
       "realPriceRangeText": "5.2억 ~ 6.8억",
-      "totalDealsYear": 5,
+      "totalDealsYear": 14,
       "recentDeals": [
         {
           "date": "2026.10.16",
@@ -7359,12 +7377,12 @@
       "name": "권선3지구상록5단지",
       "naverHscpNo": "3624",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 5.17,
+      "priceNum": 5.0,
       "realPriceLatestEok": 6.0,
       "realPriceLatestText": "6억 (26.11.03 · 3층)",
-      "realPriceAvgEok": 5.17,
+      "realPriceAvgEok": 5.0,
       "realPriceRangeText": "4.35억 ~ 6억",
-      "totalDealsYear": 2,
+      "totalDealsYear": 9,
       "recentDeals": [
         {
           "date": "2026.11.03",
@@ -7380,6 +7398,33 @@
           "priceEok": 4.35,
           "priceText": "4.35억",
           "rawAmount": "43,500",
+          "areaM2": 84.6,
+          "floor": "1",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.06.02",
+          "priceEok": 5.05,
+          "priceText": "5.05억",
+          "rawAmount": "50,500",
+          "areaM2": 84.6,
+          "floor": "9",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.05.31",
+          "priceEok": 4.87,
+          "priceText": "4.87억",
+          "rawAmount": "48,700",
+          "areaM2": 84.6,
+          "floor": "13",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.05.29",
+          "priceEok": 4.75,
+          "priceText": "4.75억",
+          "rawAmount": "47,500",
           "areaM2": 84.6,
           "floor": "1",
           "dealType": "중개거래"
@@ -7404,7 +7449,7 @@
       "realPriceLatestText": "4.85억 (26.11.21 · 10층)",
       "realPriceAvgEok": 4.38,
       "realPriceRangeText": "3.58억 ~ 4.85억",
-      "totalDealsYear": 12,
+      "totalDealsYear": 17,
       "recentDeals": [
         {
           "date": "2026.11.21",
@@ -7739,7 +7784,7 @@
       "realPriceLatestText": "4.45억 (26.11.27 · 8층)",
       "realPriceAvgEok": 4.33,
       "realPriceRangeText": "3.7억 ~ 4.65억",
-      "totalDealsYear": 76,
+      "totalDealsYear": 41,
       "recentDeals": [
         {
           "date": "2026.11.27",
@@ -7806,7 +7851,7 @@
       "realPriceLatestText": "5.15억 (26.11.23 · 10층)",
       "realPriceAvgEok": 4.71,
       "realPriceRangeText": "4.15억 ~ 5.15억",
-      "totalDealsYear": 31,
+      "totalDealsYear": 15,
       "recentDeals": [
         {
           "date": "2026.11.23",
@@ -7873,7 +7918,7 @@
       "realPriceLatestText": "4.07억 (26.12.14 · 4층)",
       "realPriceAvgEok": 3.93,
       "realPriceRangeText": "3.6억 ~ 4.1억",
-      "totalDealsYear": 31,
+      "totalDealsYear": 21,
       "recentDeals": [
         {
           "date": "2026.12.14",
@@ -7940,7 +7985,7 @@
       "realPriceLatestText": "4.6억 (26.10.29 · 9층)",
       "realPriceAvgEok": 4.2,
       "realPriceRangeText": "4억 ~ 4.6억",
-      "totalDealsYear": 16,
+      "totalDealsYear": 9,
       "recentDeals": [
         {
           "date": "2026.10.29",
@@ -7953,20 +7998,20 @@
         },
         {
           "date": "2026.10.09",
-          "priceEok": 4.0,
-          "priceText": "4억",
-          "rawAmount": "40,000",
-          "areaM2": 85.0,
-          "floor": "3",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.09",
           "priceEok": 4.37,
           "priceText": "4.37억",
           "rawAmount": "43,700",
           "areaM2": 99.9,
           "floor": "7",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.10.09",
+          "priceEok": 4.0,
+          "priceText": "4억",
+          "rawAmount": "40,000",
+          "areaM2": 85.0,
+          "floor": "3",
           "dealType": "중개거래"
         },
         {
@@ -8007,7 +8052,7 @@
       "realPriceLatestText": "8.15억 (26.11.21 · 8층)",
       "realPriceAvgEok": 7.45,
       "realPriceRangeText": "6.9억 ~ 8.15억",
-      "totalDealsYear": 30,
+      "totalDealsYear": 12,
       "recentDeals": [
         {
           "date": "2026.11.21",
@@ -8574,7 +8619,7 @@
       "realPriceLatestText": "8.25억 (26.12.01 · 3층)",
       "realPriceAvgEok": 8.07,
       "realPriceRangeText": "7.5억 ~ 9억",
-      "totalDealsYear": 9,
+      "totalDealsYear": 24,
       "recentDeals": [
         {
           "date": "2026.12.01",
@@ -8641,7 +8686,7 @@
       "realPriceLatestText": "11.5억 (26.11.25 · 13층)",
       "realPriceAvgEok": 10.08,
       "realPriceRangeText": "5.82억 ~ 11.5억",
-      "totalDealsYear": 5,
+      "totalDealsYear": 17,
       "recentDeals": [
         {
           "date": "2026.11.25",
@@ -8708,7 +8753,7 @@
       "realPriceLatestText": "6억 (26.12.03 · 4층)",
       "realPriceAvgEok": 5.82,
       "realPriceRangeText": "5.2억 ~ 6.43억",
-      "totalDealsYear": 11,
+      "totalDealsYear": 23,
       "recentDeals": [
         {
           "date": "2026.12.03",
@@ -8775,7 +8820,7 @@
       "realPriceLatestText": "7.98억 (26.12.02 · 14층)",
       "realPriceAvgEok": 8.8,
       "realPriceRangeText": "7.98억 ~ 9.37억",
-      "totalDealsYear": 38,
+      "totalDealsYear": 86,
       "recentDeals": [
         {
           "date": "2026.12.02",
@@ -8842,7 +8887,7 @@
       "realPriceLatestText": "7.5억 (26.11.11 · 4층)",
       "realPriceAvgEok": 7.47,
       "realPriceRangeText": "7.05억 ~ 8억",
-      "totalDealsYear": 11,
+      "totalDealsYear": 21,
       "recentDeals": [
         {
           "date": "2026.11.11",
@@ -8909,7 +8954,7 @@
       "realPriceLatestText": "9억 (26.10.28 · 28층)",
       "realPriceAvgEok": 8.73,
       "realPriceRangeText": "7.5억 ~ 9.2억",
-      "totalDealsYear": 5,
+      "totalDealsYear": 19,
       "recentDeals": [
         {
           "date": "2026.10.28",
@@ -9659,7 +9704,7 @@
       "realPriceLatestText": "7.03억 (26.11.24 · 20층)",
       "realPriceAvgEok": 6.58,
       "realPriceRangeText": "5.9억 ~ 7.03억",
-      "totalDealsYear": 8,
+      "totalDealsYear": 22,
       "recentDeals": [
         {
           "date": "2026.11.24",
@@ -9793,7 +9838,7 @@
       "realPriceLatestText": "7.62억 (26.11.17 · 14층)",
       "realPriceAvgEok": 7.49,
       "realPriceRangeText": "6.6억 ~ 8.27억",
-      "totalDealsYear": 14,
+      "totalDealsYear": 48,
       "recentDeals": [
         {
           "date": "2026.11.17",
@@ -9989,12 +10034,12 @@
       "name": "동신3차",
       "naverHscpNo": "17269",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 4.84,
+      "priceNum": 4.73,
       "realPriceLatestEok": 4.68,
       "realPriceLatestText": "4.68억 (26.11.24 · 4층)",
-      "realPriceAvgEok": 4.84,
-      "realPriceRangeText": "4.68억 ~ 5억",
-      "totalDealsYear": 4,
+      "realPriceAvgEok": 4.73,
+      "realPriceRangeText": "4.3억 ~ 5억",
+      "totalDealsYear": 6,
       "recentDeals": [
         {
           "date": "2026.11.24",
@@ -10030,6 +10075,15 @@
           "rawAmount": "47,300",
           "areaM2": 84.9,
           "floor": "14",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.06.29",
+          "priceEok": 4.3,
+          "priceText": "4.3억",
+          "rawAmount": "43,000",
+          "areaM2": 84.9,
+          "floor": "2",
           "dealType": "중개거래"
         }
       ],
