@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 05:08",
+  "updatedAt": "2026-12-24 09:00",
   "source": "국토교통부 실거래가 공개시스템(rt.molit.go.kr) & 네이버 부동산(m.land.naver.com)",
   "apartments": {
     "apt1": {
@@ -61,9 +61,9 @@
         }
       ],
       "askingMinEok": 5.2,
-      "askingMaxEok": 5.85,
-      "askingPriceText": "최저 5.2억 ~ 5.85억",
-      "dealArticleCount": 9,
+      "askingMaxEok": 5.8,
+      "askingPriceText": "최저 5.2억 ~ 5.8억",
+      "dealArticleCount": 8,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -130,7 +130,7 @@
       "askingMinEok": 6.0,
       "askingMaxEok": 8.0,
       "askingPriceText": "최저 6억 ~ 8억",
-      "dealArticleCount": 45,
+      "dealArticleCount": 43,
       "leaseMinEok": 5.0,
       "leaseMinText": "5억",
       "leaseArticleCount": 2,
@@ -264,7 +264,7 @@
       "askingMinEok": 6.5,
       "askingMaxEok": 8.5,
       "askingPriceText": "최저 6.5억 ~ 8.5억",
-      "dealArticleCount": 18,
+      "dealArticleCount": 17,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -331,7 +331,7 @@
       "askingMinEok": 7.35,
       "askingMaxEok": 9.8,
       "askingPriceText": "최저 7.35억 ~ 9.8억",
-      "dealArticleCount": 31,
+      "dealArticleCount": 30,
       "leaseMinEok": 4.0,
       "leaseMinText": "4억",
       "leaseArticleCount": 3,
@@ -398,7 +398,7 @@
       "askingMinEok": 6.3,
       "askingMaxEok": 8.26,
       "askingPriceText": "최저 6.3억 ~ 8.26억",
-      "dealArticleCount": 57,
+      "dealArticleCount": 58,
       "leaseMinEok": 4.2,
       "leaseMinText": "4.2억",
       "leaseArticleCount": 3,
@@ -532,7 +532,7 @@
       "askingMinEok": 7.0,
       "askingMaxEok": 10.5,
       "askingPriceText": "최저 7억 ~ 10.5억",
-      "dealArticleCount": 56,
+      "dealArticleCount": 55,
       "leaseMinEok": 4.5,
       "leaseMinText": "4.5억",
       "leaseArticleCount": 4,
@@ -600,10 +600,10 @@
       "askingMaxEok": 6.5,
       "askingPriceText": "최저 4.9억 ~ 6.5억",
       "dealArticleCount": 12,
-      "leaseMinEok": 3.7,
-      "leaseMinText": "3.7억",
-      "leaseArticleCount": 3,
-      "gapMinEok": 1.2
+      "leaseMinEok": 4.5,
+      "leaseMinText": "4.5억",
+      "leaseArticleCount": 2,
+      "gapMinEok": 0.4
     },
     "apt10": {
       "id": "apt10",
@@ -666,7 +666,7 @@
       "askingMinEok": 7.3,
       "askingMaxEok": 9.0,
       "askingPriceText": "최저 7.3억 ~ 9억",
-      "dealArticleCount": 17,
+      "dealArticleCount": 18,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -800,7 +800,7 @@
       "askingMinEok": 6.0,
       "askingMaxEok": 8.0,
       "askingPriceText": "최저 6억 ~ 8억",
-      "dealArticleCount": 70,
+      "dealArticleCount": 71,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -878,13 +878,22 @@
       "name": "영통아이파크캐슬 2단지",
       "naverHscpNo": "115709",
       "targetPyeong": "24평 (전용 59㎡)",
-      "priceNum": 9.66,
-      "realPriceLatestEok": 11.35,
-      "realPriceLatestText": "11.35억 (26.10.15 · 6층)",
-      "realPriceAvgEok": 9.66,
+      "priceNum": 9.57,
+      "realPriceLatestEok": 9.0,
+      "realPriceLatestText": "9억 (26.12.21 · 6층)",
+      "realPriceAvgEok": 9.57,
       "realPriceRangeText": "8.25억 ~ 11.35억",
-      "totalDealsYear": 24,
+      "totalDealsYear": 25,
       "recentDeals": [
+        {
+          "date": "2026.12.21",
+          "priceEok": 9.0,
+          "priceText": "9억",
+          "rawAmount": "90,000",
+          "areaM2": 59.8,
+          "floor": "6",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.10.15",
           "priceEok": 11.35,
@@ -920,15 +929,6 @@
           "areaM2": 59.8,
           "floor": "4",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.07.13",
-          "priceEok": 9.45,
-          "priceText": "9.45억",
-          "rawAmount": "94,500",
-          "areaM2": 59.8,
-          "floor": "19",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 10.7,
@@ -937,7 +937,7 @@
       "dealArticleCount": 57,
       "leaseMinEok": 6.0,
       "leaseMinText": "6억",
-      "leaseArticleCount": 5,
+      "leaseArticleCount": 6,
       "gapMinEok": 4.7
     },
     "apt15": {
@@ -1068,7 +1068,7 @@
       "askingMinEok": 8.2,
       "askingMaxEok": 10.21,
       "askingPriceText": "최저 8.2억 ~ 10.21억",
-      "dealArticleCount": 54,
+      "dealArticleCount": 53,
       "leaseMinEok": 5.0,
       "leaseMinText": "5억",
       "leaseArticleCount": 7,
@@ -1135,11 +1135,11 @@
       "askingMinEok": 8.0,
       "askingMaxEok": 12.0,
       "askingPriceText": "최저 8억 ~ 12억",
-      "dealArticleCount": 36,
-      "leaseMinEok": 5.7,
-      "leaseMinText": "5.7억",
-      "leaseArticleCount": 6,
-      "gapMinEok": 2.3
+      "dealArticleCount": 32,
+      "leaseMinEok": 5.5,
+      "leaseMinText": "5.5억",
+      "leaseArticleCount": 7,
+      "gapMinEok": 2.5
     },
     "apt18": {
       "id": "apt18",
@@ -1269,7 +1269,7 @@
       "askingMinEok": 3.5,
       "askingMaxEok": 4.13,
       "askingPriceText": "최저 3.5억 ~ 4.13억",
-      "dealArticleCount": 10,
+      "dealArticleCount": 9,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -1403,10 +1403,10 @@
       "askingMinEok": 21.0,
       "askingMaxEok": 30.0,
       "askingPriceText": "최저 21억 ~ 30억",
-      "dealArticleCount": 63,
+      "dealArticleCount": 62,
       "leaseMinEok": 11.0,
       "leaseMinText": "11억",
-      "leaseArticleCount": 14,
+      "leaseArticleCount": 13,
       "gapMinEok": 10.0
     },
     "apt22": {
@@ -1470,7 +1470,7 @@
       "askingMinEok": 20.0,
       "askingMaxEok": 25.0,
       "askingPriceText": "최저 20억 ~ 25억",
-      "dealArticleCount": 65,
+      "dealArticleCount": 66,
       "leaseMinEok": 10.5,
       "leaseMinText": "10.5억",
       "leaseArticleCount": 2,
@@ -1615,13 +1615,22 @@
       "name": "수원센트럴아이파크자이",
       "naverHscpNo": "133091",
       "targetPyeong": "25평 (전용 59㎡)",
-      "priceNum": 8.61,
-      "realPriceLatestEok": 8.6,
-      "realPriceLatestText": "8.6억 (26.11.28 · 10층)",
-      "realPriceAvgEok": 8.61,
-      "realPriceRangeText": "8.45억 ~ 8.81억",
-      "totalDealsYear": 45,
+      "priceNum": 8.62,
+      "realPriceLatestEok": 8.5,
+      "realPriceLatestText": "8.5억 (26.12.19 · 3층)",
+      "realPriceAvgEok": 8.62,
+      "realPriceRangeText": "8.5억 ~ 8.81억",
+      "totalDealsYear": 46,
       "recentDeals": [
+        {
+          "date": "2026.12.19",
+          "priceEok": 8.5,
+          "priceText": "8.5억",
+          "rawAmount": "85,000",
+          "areaM2": 60.0,
+          "floor": "3",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.28",
           "priceEok": 8.6,
@@ -1657,25 +1666,16 @@
           "areaM2": 60.0,
           "floor": "11",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.17",
-          "priceEok": 8.45,
-          "priceText": "8.45억",
-          "rawAmount": "84,500",
-          "areaM2": 60.0,
-          "floor": "9",
-          "dealType": "중개거래"
         }
       ],
-      "askingMinEok": 7.77,
+      "askingMinEok": 7.82,
       "askingMaxEok": 10.4,
-      "askingPriceText": "최저 7.77억 ~ 10.4억",
-      "dealArticleCount": 178,
+      "askingPriceText": "최저 7.82억 ~ 10.4억",
+      "dealArticleCount": 174,
       "leaseMinEok": 3.22,
       "leaseMinText": "3.22억",
       "leaseArticleCount": 25,
-      "gapMinEok": 4.55
+      "gapMinEok": 4.6
     },
     "apt26": {
       "id": "apt26",
@@ -1805,7 +1805,7 @@
       "askingMinEok": 11.5,
       "askingMaxEok": 17.0,
       "askingPriceText": "최저 11.5억 ~ 17억",
-      "dealArticleCount": 24,
+      "dealArticleCount": 25,
       "leaseMinEok": 7.5,
       "leaseMinText": "7.5억",
       "leaseArticleCount": 2,
@@ -1872,10 +1872,10 @@
       "askingMinEok": 20.8,
       "askingMaxEok": 26.49,
       "askingPriceText": "최저 20.8억 ~ 26.49억",
-      "dealArticleCount": 156,
+      "dealArticleCount": 155,
       "leaseMinEok": 10.0,
       "leaseMinText": "10억",
-      "leaseArticleCount": 12,
+      "leaseArticleCount": 15,
       "gapMinEok": 10.8
     },
     "apt29": {
@@ -1939,10 +1939,10 @@
       "askingMinEok": 12.3,
       "askingMaxEok": 17.7,
       "askingPriceText": "최저 12.3억 ~ 17.7억",
-      "dealArticleCount": 60,
+      "dealArticleCount": 59,
       "leaseMinEok": 6.0,
       "leaseMinText": "6억",
-      "leaseArticleCount": 9,
+      "leaseArticleCount": 8,
       "gapMinEok": 6.3
     },
     "apt30": {
@@ -1950,13 +1950,22 @@
       "name": "광교 아이파크",
       "naverHscpNo": "110746",
       "targetPyeong": "34~35평 (전용 84·90㎡)",
-      "priceNum": 16.41,
-      "realPriceLatestEok": 16.8,
-      "realPriceLatestText": "16.8억 (26.11.21 · 44층)",
-      "realPriceAvgEok": 16.41,
-      "realPriceRangeText": "14.8억 ~ 17.85억",
-      "totalDealsYear": 13,
+      "priceNum": 16.38,
+      "realPriceLatestEok": 17.7,
+      "realPriceLatestText": "17.7억 (26.12.11 · 29층)",
+      "realPriceAvgEok": 16.38,
+      "realPriceRangeText": "14.8억 ~ 17.7억",
+      "totalDealsYear": 14,
       "recentDeals": [
+        {
+          "date": "2026.12.11",
+          "priceEok": 17.7,
+          "priceText": "17.7억",
+          "rawAmount": "177,000",
+          "areaM2": 90.9,
+          "floor": "29",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.21",
           "priceEok": 16.8,
@@ -1991,15 +2000,6 @@
           "rawAmount": "168,000",
           "areaM2": 91.0,
           "floor": "30",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.08.06",
-          "priceEok": 17.85,
-          "priceText": "17.85억",
-          "rawAmount": "178,500",
-          "areaM2": 90.9,
-          "floor": "28",
           "dealType": "중개거래"
         }
       ],
@@ -2073,7 +2073,7 @@
       "askingMinEok": 14.8,
       "askingMaxEok": 20.3,
       "askingPriceText": "최저 14.8억 ~ 20.3억",
-      "dealArticleCount": 59,
+      "dealArticleCount": 57,
       "leaseMinEok": 7.0,
       "leaseMinText": "7억",
       "leaseArticleCount": 8,
@@ -2151,13 +2151,22 @@
       "name": "매교역 푸르지오 SK VIEW",
       "naverHscpNo": "129264",
       "targetPyeong": "25평 (전용 59㎡)",
-      "priceNum": 9.16,
-      "realPriceLatestEok": 8.7,
-      "realPriceLatestText": "8.7억 (26.12.17 · 1층)",
-      "realPriceAvgEok": 9.16,
+      "priceNum": 9.09,
+      "realPriceLatestEok": 9.27,
+      "realPriceLatestText": "9.27억 (26.12.22 · 5층)",
+      "realPriceAvgEok": 9.09,
       "realPriceRangeText": "8.6억 ~ 9.62억",
-      "totalDealsYear": 59,
+      "totalDealsYear": 60,
       "recentDeals": [
+        {
+          "date": "2026.12.22",
+          "priceEok": 9.27,
+          "priceText": "9.27억",
+          "rawAmount": "92,700",
+          "areaM2": 59.9,
+          "floor": "5",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.12.17",
           "priceEok": 8.7,
@@ -2193,25 +2202,16 @@
           "areaM2": 59.9,
           "floor": "11",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.21",
-          "priceEok": 9.6,
-          "priceText": "9.6억",
-          "rawAmount": "96,000",
-          "areaM2": 59.9,
-          "floor": "10",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 8.7,
       "askingMaxEok": 11.35,
       "askingPriceText": "최저 8.7억 ~ 11.35억",
-      "dealArticleCount": 171,
-      "leaseMinEok": 4.4,
-      "leaseMinText": "4.4억",
-      "leaseArticleCount": 17,
-      "gapMinEok": 4.3
+      "dealArticleCount": 173,
+      "leaseMinEok": 4.7,
+      "leaseMinText": "4.7억",
+      "leaseArticleCount": 16,
+      "gapMinEok": 4.0
     },
     "apt34": {
       "id": "apt34",
@@ -2274,10 +2274,10 @@
       "askingMinEok": 6.3,
       "askingMaxEok": 8.0,
       "askingPriceText": "최저 6.3억 ~ 8억",
-      "dealArticleCount": 59,
+      "dealArticleCount": 60,
       "leaseMinEok": 4.8,
       "leaseMinText": "4.8억",
-      "leaseArticleCount": 6,
+      "leaseArticleCount": 5,
       "gapMinEok": 1.5
     },
     "apt35": {
@@ -2342,10 +2342,10 @@
       "askingMaxEok": 9.44,
       "askingPriceText": "최저 7.8억 ~ 9.44억",
       "dealArticleCount": 41,
-      "leaseMinEok": 4.8,
-      "leaseMinText": "4.8억",
+      "leaseMinEok": 4.5,
+      "leaseMinText": "4.5억",
       "leaseArticleCount": 3,
-      "gapMinEok": 3.0
+      "gapMinEok": 3.3
     },
     "apt36": {
       "id": "apt36",
@@ -2408,7 +2408,7 @@
       "askingMinEok": 6.8,
       "askingMaxEok": 8.7,
       "askingPriceText": "최저 6.8억 ~ 8.7억",
-      "dealArticleCount": 10,
+      "dealArticleCount": 11,
       "leaseMinEok": 4.9,
       "leaseMinText": "4.9억",
       "leaseArticleCount": 3,
@@ -2475,7 +2475,7 @@
       "askingMinEok": 4.88,
       "askingMaxEok": 6.7,
       "askingPriceText": "최저 4.88억 ~ 6.7억",
-      "dealArticleCount": 83,
+      "dealArticleCount": 79,
       "leaseMinEok": 3.0,
       "leaseMinText": "3억",
       "leaseArticleCount": 3,
@@ -2542,7 +2542,7 @@
       "askingMinEok": 12.0,
       "askingMaxEok": 18.29,
       "askingPriceText": "최저 12억 ~ 18.29억",
-      "dealArticleCount": 75,
+      "dealArticleCount": 74,
       "leaseMinEok": 5.5,
       "leaseMinText": "5.5억",
       "leaseArticleCount": 11,
@@ -2609,10 +2609,10 @@
       "askingMinEok": 6.3,
       "askingMaxEok": 9.1,
       "askingPriceText": "최저 6.3억 ~ 9.1억",
-      "dealArticleCount": 51,
+      "dealArticleCount": 52,
       "leaseMinEok": 3.95,
       "leaseMinText": "3.95억",
-      "leaseArticleCount": 10,
+      "leaseArticleCount": 9,
       "gapMinEok": 2.35
     },
     "apt40": {
@@ -2676,10 +2676,10 @@
       "askingMinEok": 7.7,
       "askingMaxEok": 11.21,
       "askingPriceText": "최저 7.7억 ~ 11.21억",
-      "dealArticleCount": 147,
+      "dealArticleCount": 145,
       "leaseMinEok": 5.7,
       "leaseMinText": "5.7억",
-      "leaseArticleCount": 8,
+      "leaseArticleCount": 9,
       "gapMinEok": 2.0
     },
     "apt41": {
@@ -2866,7 +2866,7 @@
       "realPriceLatestText": "8.95억 (26.11.27 · 26층)",
       "realPriceAvgEok": 8.91,
       "realPriceRangeText": "8.6억 ~ 9.15억",
-      "totalDealsYear": 18,
+      "totalDealsYear": 36,
       "recentDeals": [
         {
           "date": "2026.11.27",
@@ -3000,7 +3000,7 @@
       "realPriceLatestText": "4.09억 (26.12.09 · 5층)",
       "realPriceAvgEok": 4.05,
       "realPriceRangeText": "3.75억 ~ 4.25억",
-      "totalDealsYear": 18,
+      "totalDealsYear": 30,
       "recentDeals": [
         {
           "date": "2026.12.09",
@@ -3268,7 +3268,7 @@
       "realPriceLatestText": "7.33억 (26.11.11 · 2층)",
       "realPriceAvgEok": 7.32,
       "realPriceRangeText": "6.79억 ~ 7.9억",
-      "totalDealsYear": 22,
+      "totalDealsYear": 48,
       "recentDeals": [
         {
           "date": "2026.11.11",
@@ -3320,22 +3320,22 @@
       "askingMaxEok": 9.0,
       "askingPriceText": "최저 7.5억 ~ 9억",
       "dealArticleCount": 19,
-      "leaseMinEok": 4.7,
-      "leaseMinText": "4.7억",
+      "leaseMinEok": 4.5,
+      "leaseMinText": "4.5억",
       "leaseArticleCount": 2,
-      "gapMinEok": 2.8
+      "gapMinEok": 3.0
     },
     "apt51": {
       "id": "apt51",
       "name": "신동탄푸르지오",
       "naverHscpNo": "12681",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 4.11,
+      "priceNum": 4.19,
       "realPriceLatestEok": 4.7,
       "realPriceLatestText": "4.7억 (26.12.16 · 8층)",
-      "realPriceAvgEok": 4.11,
+      "realPriceAvgEok": 4.19,
       "realPriceRangeText": "3.75억 ~ 4.7억",
-      "totalDealsYear": 32,
+      "totalDealsYear": 50,
       "recentDeals": [
         {
           "date": "2026.12.16",
@@ -3356,6 +3356,15 @@
           "dealType": "중개거래"
         },
         {
+          "date": "2026.12.07",
+          "priceEok": 4.3,
+          "priceText": "4.3억",
+          "rawAmount": "43,000",
+          "areaM2": 84.9,
+          "floor": "6",
+          "dealType": "중개거래"
+        },
+        {
           "date": "2026.12.05",
           "priceEok": 3.75,
           "priceText": "3.75억",
@@ -3372,25 +3381,16 @@
           "areaM2": 72.3,
           "floor": "5",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.25",
-          "priceEok": 3.9,
-          "priceText": "3.9억",
-          "rawAmount": "39,000",
-          "areaM2": 84.9,
-          "floor": "9",
-          "dealType": "중개거래"
         }
       ],
-      "askingMinEok": 4.2,
+      "askingMinEok": 4.3,
       "askingMaxEok": 4.7,
-      "askingPriceText": "최저 4.2억 ~ 4.7억",
-      "dealArticleCount": 9,
+      "askingPriceText": "최저 4.3억 ~ 4.7억",
+      "dealArticleCount": 8,
       "leaseMinEok": 2.9,
       "leaseMinText": "2.9억",
       "leaseArticleCount": 1,
-      "gapMinEok": 1.3
+      "gapMinEok": 1.4
     },
     "apt52": {
       "id": "apt52",
@@ -3520,10 +3520,10 @@
       "askingMinEok": 8.9,
       "askingMaxEok": 12.0,
       "askingPriceText": "최저 8.9억 ~ 12억",
-      "dealArticleCount": 17,
+      "dealArticleCount": 15,
       "leaseMinEok": 5.5,
       "leaseMinText": "5.5억",
-      "leaseArticleCount": 7,
+      "leaseArticleCount": 6,
       "gapMinEok": 3.4
     },
     "apt54": {
@@ -3618,7 +3618,7 @@
       "askingMinEok": 6.1,
       "askingMaxEok": 7.22,
       "askingPriceText": "최저 6.1억 ~ 7.22억",
-      "dealArticleCount": 13,
+      "dealArticleCount": 12,
       "leaseMinEok": 4.8,
       "leaseMinText": "4.8억",
       "leaseArticleCount": 2,
@@ -3629,13 +3629,22 @@
       "name": "래미안영통마크원2단지",
       "naverHscpNo": "103518",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 11.02,
-      "realPriceLatestEok": 11.4,
-      "realPriceLatestText": "11.4억 (26.11.14 · 25층)",
-      "realPriceAvgEok": 11.02,
-      "realPriceRangeText": "10.3억 ~ 11.7억",
-      "totalDealsYear": 20,
+      "priceNum": 11.01,
+      "realPriceLatestEok": 11.65,
+      "realPriceLatestText": "11.65억 (26.11.27 · 24층)",
+      "realPriceAvgEok": 11.01,
+      "realPriceRangeText": "10.3억 ~ 11.65억",
+      "totalDealsYear": 21,
       "recentDeals": [
+        {
+          "date": "2026.11.27",
+          "priceEok": 11.65,
+          "priceText": "11.65억",
+          "rawAmount": "116,500",
+          "areaM2": 97.9,
+          "floor": "24",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.14",
           "priceEok": 11.4,
@@ -3670,15 +3679,6 @@
           "rawAmount": "108,000",
           "areaM2": 98.0,
           "floor": "2",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.16",
-          "priceEok": 11.7,
-          "priceText": "11.7억",
-          "rawAmount": "117,000",
-          "areaM2": 84.9,
-          "floor": "10",
           "dealType": "중개거래"
         }
       ],
@@ -3752,7 +3752,7 @@
       "askingMinEok": 10.5,
       "askingMaxEok": 13.0,
       "askingPriceText": "최저 10.5억 ~ 13억",
-      "dealArticleCount": 50,
+      "dealArticleCount": 51,
       "leaseMinEok": 7.8,
       "leaseMinText": "7.8억",
       "leaseArticleCount": 1,
@@ -3801,7 +3801,7 @@
       "askingMinEok": 8.9,
       "askingMaxEok": 10.27,
       "askingPriceText": "최저 8.9억 ~ 10.27억",
-      "dealArticleCount": 110,
+      "dealArticleCount": 111,
       "leaseMinEok": 5.5,
       "leaseMinText": "5.5억",
       "leaseArticleCount": 7,
@@ -3823,9 +3823,9 @@
       "askingMaxEok": null,
       "askingPriceText": "매물 없음",
       "dealArticleCount": 0,
-      "leaseMinEok": null,
-      "leaseMinText": "-",
-      "leaseArticleCount": 0,
+      "leaseMinEok": 8.0,
+      "leaseMinText": "8억",
+      "leaseArticleCount": 1,
       "gapMinEok": null
     },
     "apt60": {
@@ -3956,7 +3956,7 @@
       "askingMinEok": 9.2,
       "askingMaxEok": 13.5,
       "askingPriceText": "최저 9.2억 ~ 13.5억",
-      "dealArticleCount": 56,
+      "dealArticleCount": 55,
       "leaseMinEok": 5.5,
       "leaseMinText": "5.5억",
       "leaseArticleCount": 2,
@@ -4023,10 +4023,10 @@
       "askingMinEok": 5.3,
       "askingMaxEok": 9.5,
       "askingPriceText": "최저 5.3억 ~ 9.5억",
-      "dealArticleCount": 108,
+      "dealArticleCount": 107,
       "leaseMinEok": 4.6,
       "leaseMinText": "4.6억",
-      "leaseArticleCount": 1,
+      "leaseArticleCount": 2,
       "gapMinEok": 0.7
     },
     "apt63": {
@@ -4168,13 +4168,22 @@
       "name": "동탄푸른마을모아미래도",
       "naverHscpNo": "26219",
       "targetPyeong": "24~25평 (전용 59㎡ 전후)",
-      "priceNum": 5.92,
-      "realPriceLatestEok": 6.15,
-      "realPriceLatestText": "6.15억 (26.12.10 · 6층)",
-      "realPriceAvgEok": 5.92,
-      "realPriceRangeText": "5.59억 ~ 6.15억",
-      "totalDealsYear": 74,
+      "priceNum": 5.99,
+      "realPriceLatestEok": 5.95,
+      "realPriceLatestText": "5.95억 (26.12.19 · 14층)",
+      "realPriceAvgEok": 5.99,
+      "realPriceRangeText": "5.85억 ~ 6.15억",
+      "totalDealsYear": 75,
       "recentDeals": [
+        {
+          "date": "2026.12.19",
+          "priceEok": 5.95,
+          "priceText": "5.95억",
+          "rawAmount": "59,500",
+          "areaM2": 59.2,
+          "floor": "14",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.12.10",
           "priceEok": 6.15,
@@ -4209,15 +4218,6 @@
           "rawAmount": "58,500",
           "areaM2": 59.2,
           "floor": "10",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.17",
-          "priceEok": 5.59,
-          "priceText": "5.59억",
-          "rawAmount": "55,900",
-          "areaM2": 59.2,
-          "floor": "5",
           "dealType": "중개거래"
         }
       ],
@@ -4389,7 +4389,7 @@
       "askingMinEok": 2.9,
       "askingMaxEok": 3.8,
       "askingPriceText": "최저 2.9억 ~ 3.8억",
-      "dealArticleCount": 7,
+      "dealArticleCount": 8,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -4590,7 +4590,7 @@
       "askingMinEok": 6.1,
       "askingMaxEok": 10.0,
       "askingPriceText": "최저 6.1억 ~ 10억",
-      "dealArticleCount": 48,
+      "dealArticleCount": 49,
       "leaseMinEok": 4.5,
       "leaseMinText": "4.5억",
       "leaseArticleCount": 3,
@@ -4657,11 +4657,11 @@
       "askingMinEok": 3.8,
       "askingMaxEok": 4.13,
       "askingPriceText": "최저 3.8억 ~ 4.13억",
-      "dealArticleCount": 9,
-      "leaseMinEok": null,
-      "leaseMinText": "-",
-      "leaseArticleCount": 0,
-      "gapMinEok": null
+      "dealArticleCount": 8,
+      "leaseMinEok": 3.1,
+      "leaseMinText": "3.1억",
+      "leaseArticleCount": 1,
+      "gapMinEok": 0.7
     },
     "apt73": {
       "id": "apt73",
@@ -4956,7 +4956,7 @@
       "askingMinEok": 17.0,
       "askingMaxEok": 19.5,
       "askingPriceText": "최저 17억 ~ 19.5억",
-      "dealArticleCount": 10,
+      "dealArticleCount": 11,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -5034,13 +5034,22 @@
       "name": "광교센트럴뷰",
       "naverHscpNo": "138183",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 17.66,
-      "realPriceLatestEok": 17.5,
-      "realPriceLatestText": "17.5억 (26.09.14 · 7층)",
-      "realPriceAvgEok": 17.66,
+      "priceNum": 17.49,
+      "realPriceLatestEok": 16.95,
+      "realPriceLatestText": "16.95억 (26.12.15 · 8층)",
+      "realPriceAvgEok": 17.49,
       "realPriceRangeText": "16.9억 ~ 19억",
-      "totalDealsYear": 7,
+      "totalDealsYear": 34,
       "recentDeals": [
+        {
+          "date": "2026.12.15",
+          "priceEok": 16.95,
+          "priceText": "16.95억",
+          "rawAmount": "169,500",
+          "areaM2": 74.7,
+          "floor": "8",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.09.14",
           "priceEok": 17.5,
@@ -5076,21 +5085,12 @@
           "areaM2": 84.8,
           "floor": "9",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.07.11",
-          "priceEok": 17.8,
-          "priceText": "17.8억",
-          "rawAmount": "178,000",
-          "areaM2": 84.8,
-          "floor": "23",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 17.1,
       "askingMaxEok": 20.0,
       "askingPriceText": "최저 17.1억 ~ 20억",
-      "dealArticleCount": 25,
+      "dealArticleCount": 24,
       "leaseMinEok": 8.5,
       "leaseMinText": "8.5억",
       "leaseArticleCount": 4,
@@ -5168,12 +5168,12 @@
       "name": "광교더포레스트",
       "naverHscpNo": "137233",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 10.28,
+      "priceNum": 10.16,
       "realPriceLatestEok": 9.8,
       "realPriceLatestText": "9.8억 (26.12.05 · 9층)",
-      "realPriceAvgEok": 10.28,
+      "realPriceAvgEok": 10.16,
       "realPriceRangeText": "9.8억 ~ 10.8억",
-      "totalDealsYear": 38,
+      "totalDealsYear": 39,
       "recentDeals": [
         {
           "date": "2026.12.05",
@@ -5194,6 +5194,15 @@
           "dealType": "중개거래"
         },
         {
+          "date": "2026.12.03",
+          "priceEok": 9.88,
+          "priceText": "9.88억",
+          "rawAmount": "98,800",
+          "areaM2": 84.8,
+          "floor": "4",
+          "dealType": "중개거래"
+        },
+        {
           "date": "2026.11.24",
           "priceEok": 10.8,
           "priceText": "10.8억",
@@ -5209,15 +5218,6 @@
           "rawAmount": "99,000",
           "areaM2": 84.8,
           "floor": "15",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.14",
-          "priceEok": 10.5,
-          "priceText": "10.5억",
-          "rawAmount": "105,000",
-          "areaM2": 84.8,
-          "floor": "14",
           "dealType": "중개거래"
         }
       ],
@@ -5462,7 +5462,7 @@
       "realPriceLatestText": "5.35억 (26.11.16 · 5층)",
       "realPriceAvgEok": 5.47,
       "realPriceRangeText": "5.35억 ~ 5.63억",
-      "totalDealsYear": 6,
+      "totalDealsYear": 12,
       "recentDeals": [
         {
           "date": "2026.11.16",
@@ -5513,7 +5513,7 @@
       "askingMinEok": 4.7,
       "askingMaxEok": 6.2,
       "askingPriceText": "최저 4.7억 ~ 6.2억",
-      "dealArticleCount": 12,
+      "dealArticleCount": 13,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -5581,10 +5581,10 @@
       "askingMaxEok": 7.0,
       "askingPriceText": "최저 5억 ~ 7억",
       "dealArticleCount": 28,
-      "leaseMinEok": null,
-      "leaseMinText": "-",
-      "leaseArticleCount": 0,
-      "gapMinEok": null
+      "leaseMinEok": 3.5,
+      "leaseMinText": "3.5억",
+      "leaseArticleCount": 1,
+      "gapMinEok": 1.5
     },
     "apt88": {
       "id": "apt88",
@@ -5647,7 +5647,7 @@
       "askingMinEok": 10.0,
       "askingMaxEok": 11.5,
       "askingPriceText": "최저 10억 ~ 11.5억",
-      "dealArticleCount": 11,
+      "dealArticleCount": 10,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -5658,12 +5658,12 @@
       "name": "삼정라츠",
       "naverHscpNo": "26625",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 4.82,
+      "priceNum": 4.77,
       "realPriceLatestEok": 4.85,
       "realPriceLatestText": "4.85억 (26.09.04 · 12층)",
-      "realPriceAvgEok": 4.82,
-      "realPriceRangeText": "4.8억 ~ 4.85억",
-      "totalDealsYear": 2,
+      "realPriceAvgEok": 4.77,
+      "realPriceRangeText": "4.6억 ~ 4.85억",
+      "totalDealsYear": 14,
       "recentDeals": [
         {
           "date": "2026.09.04",
@@ -5681,6 +5681,33 @@
           "rawAmount": "48,000",
           "areaM2": 84.9,
           "floor": "3",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.06.22",
+          "priceEok": 4.8,
+          "priceText": "4.8억",
+          "rawAmount": "48,000",
+          "areaM2": 84.9,
+          "floor": "14",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.06.02",
+          "priceEok": 4.8,
+          "priceText": "4.8억",
+          "rawAmount": "48,000",
+          "areaM2": 84.9,
+          "floor": "10",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.05.30",
+          "priceEok": 4.6,
+          "priceText": "4.6억",
+          "rawAmount": "46,000",
+          "areaM2": 84.9,
+          "floor": "15",
           "dealType": "중개거래"
         }
       ],
@@ -5754,10 +5781,10 @@
       "askingMinEok": 12.0,
       "askingMaxEok": 18.15,
       "askingPriceText": "최저 12억 ~ 18.15억",
-      "dealArticleCount": 72,
+      "dealArticleCount": 74,
       "leaseMinEok": 7.0,
       "leaseMinText": "7억",
-      "leaseArticleCount": 9,
+      "leaseArticleCount": 10,
       "gapMinEok": 5.0
     },
     "apt91": {
@@ -5950,7 +5977,7 @@
       "askingMinEok": 2.5,
       "askingMaxEok": 3.5,
       "askingPriceText": "최저 2.5억 ~ 3.5억",
-      "dealArticleCount": 6,
+      "dealArticleCount": 7,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -5988,9 +6015,9 @@
         }
       ],
       "askingMinEok": 4.5,
-      "askingMaxEok": 5.0,
-      "askingPriceText": "최저 4.5억 ~ 5억",
-      "dealArticleCount": 6,
+      "askingMaxEok": 4.8,
+      "askingPriceText": "최저 4.5억 ~ 4.8억",
+      "dealArticleCount": 5,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -6124,7 +6151,7 @@
       "askingMinEok": 15.0,
       "askingMaxEok": 20.0,
       "askingPriceText": "최저 15억 ~ 20억",
-      "dealArticleCount": 50,
+      "dealArticleCount": 51,
       "leaseMinEok": 7.5,
       "leaseMinText": "7.5억",
       "leaseArticleCount": 6,
@@ -6191,7 +6218,7 @@
       "askingMinEok": 4.0,
       "askingMaxEok": 5.5,
       "askingPriceText": "최저 4억 ~ 5.5억",
-      "dealArticleCount": 22,
+      "dealArticleCount": 23,
       "leaseMinEok": 2.3,
       "leaseMinText": "2.3억",
       "leaseArticleCount": 2,
@@ -6258,7 +6285,7 @@
       "askingMinEok": 4.5,
       "askingMaxEok": 8.0,
       "askingPriceText": "최저 4.5억 ~ 8억",
-      "dealArticleCount": 30,
+      "dealArticleCount": 28,
       "leaseMinEok": 1.88,
       "leaseMinText": "1.88억",
       "leaseArticleCount": 1,
@@ -6593,10 +6620,10 @@
       "askingMinEok": 15.0,
       "askingMaxEok": 17.2,
       "askingPriceText": "최저 15억 ~ 17.2억",
-      "dealArticleCount": 33,
+      "dealArticleCount": 32,
       "leaseMinEok": 7.6,
       "leaseMinText": "7.6억",
-      "leaseArticleCount": 7,
+      "leaseArticleCount": 6,
       "gapMinEok": 7.4
     },
     "apt105": {
@@ -6727,7 +6754,7 @@
       "askingMinEok": 14.5,
       "askingMaxEok": 18.0,
       "askingPriceText": "최저 14.5억 ~ 18억",
-      "dealArticleCount": 48,
+      "dealArticleCount": 47,
       "leaseMinEok": 7.3,
       "leaseMinText": "7.3억",
       "leaseArticleCount": 2,
@@ -7062,7 +7089,7 @@
       "askingMinEok": 3.4,
       "askingMaxEok": 4.13,
       "askingPriceText": "최저 3.4억 ~ 4.13억",
-      "dealArticleCount": 14,
+      "dealArticleCount": 13,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -7129,7 +7156,7 @@
       "askingMinEok": 6.3,
       "askingMaxEok": 8.5,
       "askingPriceText": "최저 6.3억 ~ 8.5억",
-      "dealArticleCount": 12,
+      "dealArticleCount": 11,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -7140,12 +7167,12 @@
       "name": "우남2차",
       "naverHscpNo": "9676",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 6.4,
+      "priceNum": 5.93,
       "realPriceLatestEok": 6.4,
       "realPriceLatestText": "6.4억 (26.10.01 · 6층)",
-      "realPriceAvgEok": 6.4,
-      "realPriceRangeText": "6.4억",
-      "totalDealsYear": 1,
+      "realPriceAvgEok": 5.93,
+      "realPriceRangeText": "5.69억 ~ 6.4억",
+      "totalDealsYear": 3,
       "recentDeals": [
         {
           "date": "2026.10.01",
@@ -7154,6 +7181,24 @@
           "rawAmount": "64,000",
           "areaM2": 106.0,
           "floor": "6",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.04.18",
+          "priceEok": 5.7,
+          "priceText": "5.7억",
+          "rawAmount": "57,000",
+          "areaM2": 106.0,
+          "floor": "14",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.04.17",
+          "priceEok": 5.69,
+          "priceText": "5.69억",
+          "rawAmount": "56,900",
+          "areaM2": 106.0,
+          "floor": "3",
           "dealType": "중개거래"
         }
       ],
@@ -7243,7 +7288,7 @@
       "realPriceLatestText": "4.97억 (26.12.08 · 4층)",
       "realPriceAvgEok": 4.83,
       "realPriceRangeText": "4.6억 ~ 5억",
-      "totalDealsYear": 11,
+      "totalDealsYear": 25,
       "recentDeals": [
         {
           "date": "2026.12.08",
@@ -7305,12 +7350,12 @@
       "name": "권선3지구상록5단지",
       "naverHscpNo": "3624",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 5.17,
+      "priceNum": 5.0,
       "realPriceLatestEok": 6.0,
       "realPriceLatestText": "6억 (26.11.03 · 3층)",
-      "realPriceAvgEok": 5.17,
+      "realPriceAvgEok": 5.0,
       "realPriceRangeText": "4.35억 ~ 6억",
-      "totalDealsYear": 2,
+      "totalDealsYear": 9,
       "recentDeals": [
         {
           "date": "2026.11.03",
@@ -7326,6 +7371,33 @@
           "priceEok": 4.35,
           "priceText": "4.35억",
           "rawAmount": "43,500",
+          "areaM2": 84.6,
+          "floor": "1",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.06.02",
+          "priceEok": 5.05,
+          "priceText": "5.05억",
+          "rawAmount": "50,500",
+          "areaM2": 84.6,
+          "floor": "9",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.05.31",
+          "priceEok": 4.87,
+          "priceText": "4.87억",
+          "rawAmount": "48,700",
+          "areaM2": 84.6,
+          "floor": "13",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.05.29",
+          "priceEok": 4.75,
+          "priceText": "4.75억",
+          "rawAmount": "47,500",
           "areaM2": 84.6,
           "floor": "1",
           "dealType": "중개거래"
@@ -7669,7 +7741,7 @@
       "askingMinEok": 6.2,
       "askingMaxEok": 9.5,
       "askingPriceText": "최저 6.2억 ~ 9.5억",
-      "dealArticleCount": 62,
+      "dealArticleCount": 60,
       "leaseMinEok": 4.6,
       "leaseMinText": "4.6억",
       "leaseArticleCount": 2,
@@ -7739,7 +7811,7 @@
       "dealArticleCount": 25,
       "leaseMinEok": 2.8,
       "leaseMinText": "2.8억",
-      "leaseArticleCount": 3,
+      "leaseArticleCount": 4,
       "gapMinEok": 0.5
     },
     "apt123": {
@@ -7747,12 +7819,12 @@
       "name": "신우",
       "naverHscpNo": "1764",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 4.74,
+      "priceNum": 4.9,
       "realPriceLatestEok": 5.15,
       "realPriceLatestText": "5.15억 (26.12.19 · 8층)",
-      "realPriceAvgEok": 4.74,
-      "realPriceRangeText": "4.15억 ~ 5.15억",
-      "totalDealsYear": 32,
+      "realPriceAvgEok": 4.9,
+      "realPriceRangeText": "4.38억 ~ 5.15억",
+      "totalDealsYear": 33,
       "recentDeals": [
         {
           "date": "2026.12.19",
@@ -7761,6 +7833,15 @@
           "rawAmount": "51,500",
           "areaM2": 84.9,
           "floor": "8",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.12.15",
+          "priceEok": 4.95,
+          "priceText": "4.95억",
+          "rawAmount": "49,500",
+          "areaM2": 84.9,
+          "floor": "9",
           "dealType": "중개거래"
         },
         {
@@ -7789,21 +7870,12 @@
           "areaM2": 74.6,
           "floor": "1",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.10.17",
-          "priceEok": 4.15,
-          "priceText": "4.15억",
-          "rawAmount": "41,500",
-          "areaM2": 74.6,
-          "floor": "3",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 4.4,
       "askingMaxEok": 5.5,
       "askingPriceText": "최저 4.4억 ~ 5.5억",
-      "dealArticleCount": 12,
+      "dealArticleCount": 13,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -7870,7 +7942,7 @@
       "askingMinEok": 3.3,
       "askingMaxEok": 4.1,
       "askingPriceText": "최저 3.3억 ~ 4.1억",
-      "dealArticleCount": 5,
+      "dealArticleCount": 4,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -8138,7 +8210,7 @@
       "askingMinEok": 6.0,
       "askingMaxEok": 7.65,
       "askingPriceText": "최저 6억 ~ 7.65억",
-      "dealArticleCount": 23,
+      "dealArticleCount": 22,
       "leaseMinEok": 4.0,
       "leaseMinText": "4억",
       "leaseArticleCount": 1,
@@ -8321,7 +8393,7 @@
       "askingMinEok": 13.0,
       "askingMaxEok": 13.0,
       "askingPriceText": "최저 13억",
-      "dealArticleCount": 5,
+      "dealArticleCount": 6,
       "leaseMinEok": 6.5,
       "leaseMinText": "6.5억",
       "leaseArticleCount": 1,
@@ -8486,7 +8558,7 @@
       "askingMinEok": 6.0,
       "askingMaxEok": 8.7,
       "askingPriceText": "최저 6억 ~ 8.7억",
-      "dealArticleCount": 35,
+      "dealArticleCount": 33,
       "leaseMinEok": 4.0,
       "leaseMinText": "4억",
       "leaseArticleCount": 6,
@@ -8553,7 +8625,7 @@
       "askingMinEok": 8.0,
       "askingMaxEok": 10.5,
       "askingPriceText": "최저 8억 ~ 10.5억",
-      "dealArticleCount": 33,
+      "dealArticleCount": 32,
       "leaseMinEok": 5.5,
       "leaseMinText": "5.5억",
       "leaseArticleCount": 5,
@@ -8564,13 +8636,22 @@
       "name": "화서주공3단지",
       "naverHscpNo": "2727",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 10.08,
-      "realPriceLatestEok": 11.5,
-      "realPriceLatestText": "11.5억 (26.11.25 · 13층)",
-      "realPriceAvgEok": 10.08,
-      "realPriceRangeText": "5.82억 ~ 11.5억",
-      "totalDealsYear": 17,
+      "priceNum": 11.07,
+      "realPriceLatestEok": 10.75,
+      "realPriceLatestText": "10.75억 (26.12.03 · 6층)",
+      "realPriceAvgEok": 11.07,
+      "realPriceRangeText": "10.5억 ~ 11.5억",
+      "totalDealsYear": 18,
       "recentDeals": [
+        {
+          "date": "2026.12.03",
+          "priceEok": 10.75,
+          "priceText": "10.75억",
+          "rawAmount": "107,500",
+          "areaM2": 84.9,
+          "floor": "6",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.25",
           "priceEok": 11.5,
@@ -8606,15 +8687,6 @@
           "areaM2": 84.8,
           "floor": "11",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.09.02",
-          "priceEok": 5.82,
-          "priceText": "5.82억",
-          "rawAmount": "58,200",
-          "areaM2": 84.8,
-          "floor": "6",
-          "dealType": "직거래"
         }
       ],
       "askingMinEok": 10.0,
@@ -8929,22 +9001,22 @@
       "askingMaxEok": 9.5,
       "askingPriceText": "최저 8.9억 ~ 9.5억",
       "dealArticleCount": 3,
-      "leaseMinEok": 4.9,
-      "leaseMinText": "4.9억",
-      "leaseArticleCount": 1,
-      "gapMinEok": 4.0
+      "leaseMinEok": null,
+      "leaseMinText": "-",
+      "leaseArticleCount": 0,
+      "gapMinEok": null
     },
     "apt142": {
       "id": "apt142",
       "name": "신미주",
       "naverHscpNo": "2707",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 3.43,
+      "priceNum": 3.17,
       "realPriceLatestEok": 3.4,
       "realPriceLatestText": "3.4억 (26.11.17 · 15층)",
-      "realPriceAvgEok": 3.43,
-      "realPriceRangeText": "3.4억 ~ 3.5억",
-      "totalDealsYear": 3,
+      "realPriceAvgEok": 3.17,
+      "realPriceRangeText": "2.75억 ~ 3.5억",
+      "totalDealsYear": 8,
       "recentDeals": [
         {
           "date": "2026.11.17",
@@ -8972,6 +9044,24 @@
           "areaM2": 76.4,
           "floor": "6",
           "dealType": "중개거래"
+        },
+        {
+          "date": "2026.06.29",
+          "priceEok": 2.75,
+          "priceText": "2.75억",
+          "rawAmount": "27,500",
+          "areaM2": 72.6,
+          "floor": "11",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.03.02",
+          "priceEok": 2.8,
+          "priceText": "2.8억",
+          "rawAmount": "28,000",
+          "areaM2": 72.6,
+          "floor": "12",
+          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 3.8,
@@ -8988,38 +9078,29 @@
       "name": "정자KTe-편한세상",
       "naverHscpNo": "25066",
       "targetPyeong": "33~34평 (전용 84㎡ 전후)",
-      "priceNum": 8.3,
-      "realPriceLatestEok": 9.0,
-      "realPriceLatestText": "9억 (26.11.07 · 7층)",
-      "realPriceAvgEok": 8.3,
-      "realPriceRangeText": "7.9억 ~ 9억",
-      "totalDealsYear": 3,
+      "priceNum": 7.1,
+      "realPriceLatestEok": 7.2,
+      "realPriceLatestText": "7.2억 (26.05.08 · 5층)",
+      "realPriceAvgEok": 7.1,
+      "realPriceRangeText": "7억 ~ 7.2억",
+      "totalDealsYear": 2,
       "recentDeals": [
         {
-          "date": "2026.11.07",
-          "priceEok": 9.0,
-          "priceText": "9억",
-          "rawAmount": "90,000",
-          "areaM2": 128.9,
-          "floor": "7",
+          "date": "2026.05.08",
+          "priceEok": 7.2,
+          "priceText": "7.2억",
+          "rawAmount": "72,000",
+          "areaM2": 84.8,
+          "floor": "5",
           "dealType": "중개거래"
         },
         {
-          "date": "2026.10.31",
-          "priceEok": 7.9,
-          "priceText": "7.9억",
-          "rawAmount": "79,000",
-          "areaM2": 143.4,
-          "floor": "4",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.07.03",
-          "priceEok": 8.0,
-          "priceText": "8억",
-          "rawAmount": "80,000",
-          "areaM2": 140.7,
-          "floor": "4",
+          "date": "2026.05.07",
+          "priceEok": 7.0,
+          "priceText": "7억",
+          "rawAmount": "70,000",
+          "areaM2": 84.8,
+          "floor": "3",
           "dealType": "중개거래"
         }
       ],
@@ -9037,13 +9118,31 @@
       "name": "현대",
       "naverHscpNo": "8209",
       "targetPyeong": "24~25평 (전용 59㎡ 전후)",
-      "priceNum": 5.4,
-      "realPriceLatestEok": 5.44,
-      "realPriceLatestText": "5.44억 (26.11.27 · 1층)",
-      "realPriceAvgEok": 5.4,
+      "priceNum": 5.61,
+      "realPriceLatestEok": 5.9,
+      "realPriceLatestText": "5.9억 (26.12.05 · 10층)",
+      "realPriceAvgEok": 5.61,
       "realPriceRangeText": "4.8억 ~ 6억",
-      "totalDealsYear": 20,
+      "totalDealsYear": 54,
       "recentDeals": [
+        {
+          "date": "2026.12.05",
+          "priceEok": 5.9,
+          "priceText": "5.9억",
+          "rawAmount": "59,000",
+          "areaM2": 59.8,
+          "floor": "10",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.12.01",
+          "priceEok": 5.9,
+          "priceText": "5.9억",
+          "rawAmount": "59,000",
+          "areaM2": 59.8,
+          "floor": "10",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.11.27",
           "priceEok": 5.44,
@@ -9070,24 +9169,6 @@
           "areaM2": 59.8,
           "floor": "1",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.06",
-          "priceEok": 5.18,
-          "priceText": "5.18억",
-          "rawAmount": "51,800",
-          "areaM2": 59.8,
-          "floor": "1",
-          "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.05",
-          "priceEok": 5.6,
-          "priceText": "5.6억",
-          "rawAmount": "56,000",
-          "areaM2": 59.8,
-          "floor": "11",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 4.5,
@@ -9109,7 +9190,7 @@
       "realPriceLatestText": "6.3억 (26.10.03 · 12층)",
       "realPriceAvgEok": 6.14,
       "realPriceRangeText": "5.93억 ~ 6.47억",
-      "totalDealsYear": 6,
+      "totalDealsYear": 27,
       "recentDeals": [
         {
           "date": "2026.10.03",
@@ -9157,10 +9238,10 @@
           "dealType": "중개거래"
         }
       ],
-      "askingMinEok": 5.8,
+      "askingMinEok": 6.0,
       "askingMaxEok": 7.6,
-      "askingPriceText": "최저 5.8억 ~ 7.6억",
-      "dealArticleCount": 8,
+      "askingPriceText": "최저 6억 ~ 7.6억",
+      "dealArticleCount": 7,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -9176,7 +9257,7 @@
       "realPriceLatestText": "6.4억 (26.12.18 · 8층)",
       "realPriceAvgEok": 6.06,
       "realPriceRangeText": "5.95억 ~ 6.4억",
-      "totalDealsYear": 24,
+      "totalDealsYear": 25,
       "recentDeals": [
         {
           "date": "2026.12.18",
@@ -9185,6 +9266,15 @@
           "rawAmount": "64,000",
           "areaM2": 60.0,
           "floor": "8",
+          "dealType": "중개거래"
+        },
+        {
+          "date": "2026.12.14",
+          "priceEok": 6.0,
+          "priceText": "6억",
+          "rawAmount": "60,000",
+          "areaM2": 59.9,
+          "floor": "12",
           "dealType": "중개거래"
         },
         {
@@ -9213,21 +9303,12 @@
           "areaM2": 59.9,
           "floor": "11",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.16",
-          "priceEok": 6.0,
-          "priceText": "6억",
-          "rawAmount": "60,000",
-          "areaM2": 60.0,
-          "floor": "9",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 5.5,
       "askingMaxEok": 8.0,
       "askingPriceText": "최저 5.5억 ~ 8억",
-      "dealArticleCount": 31,
+      "dealArticleCount": 30,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -9294,7 +9375,7 @@
       "askingMinEok": 5.8,
       "askingMaxEok": 7.8,
       "askingPriceText": "최저 5.8억 ~ 7.8억",
-      "dealArticleCount": 26,
+      "dealArticleCount": 27,
       "leaseMinEok": 4.0,
       "leaseMinText": "4억",
       "leaseArticleCount": 2,
@@ -9392,7 +9473,7 @@
       "askingMinEok": 3.3,
       "askingMaxEok": 4.2,
       "askingPriceText": "최저 3.3억 ~ 4.2억",
-      "dealArticleCount": 4,
+      "dealArticleCount": 3,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -9459,7 +9540,7 @@
       "askingMinEok": 6.2,
       "askingMaxEok": 9.5,
       "askingPriceText": "최저 6.2억 ~ 9.5억",
-      "dealArticleCount": 13,
+      "dealArticleCount": 14,
       "leaseMinEok": 5.5,
       "leaseMinText": "5.5억",
       "leaseArticleCount": 3,
@@ -9575,7 +9656,7 @@
       "askingMinEok": 5.43,
       "askingMaxEok": 7.2,
       "askingPriceText": "최저 5.43억 ~ 7.2억",
-      "dealArticleCount": 18,
+      "dealArticleCount": 17,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -9642,7 +9723,7 @@
       "askingMinEok": 7.6,
       "askingMaxEok": 10.5,
       "askingPriceText": "최저 7.6억 ~ 10.5억",
-      "dealArticleCount": 18,
+      "dealArticleCount": 21,
       "leaseMinEok": null,
       "leaseMinText": "-",
       "leaseArticleCount": 0,
@@ -9720,13 +9801,22 @@
       "name": "북수원자이렉스비아",
       "naverHscpNo": "141607",
       "targetPyeong": "24~25평 (전용 59㎡ 전후)",
-      "priceNum": 8.13,
-      "realPriceLatestEok": 6.97,
-      "realPriceLatestText": "6.97억 (26.12.14 · 8층)",
-      "realPriceAvgEok": 8.13,
-      "realPriceRangeText": "6.97억 ~ 8.65억",
-      "totalDealsYear": 50,
+      "priceNum": 8.23,
+      "realPriceLatestEok": 8.7,
+      "realPriceLatestText": "8.7억 (26.12.22 · 10층)",
+      "realPriceAvgEok": 8.23,
+      "realPriceRangeText": "6.97억 ~ 8.7억",
+      "totalDealsYear": 51,
       "recentDeals": [
+        {
+          "date": "2026.12.22",
+          "priceEok": 8.7,
+          "priceText": "8.7억",
+          "rawAmount": "87,000",
+          "areaM2": 59.8,
+          "floor": "10",
+          "dealType": "중개거래"
+        },
         {
           "date": "2026.12.14",
           "priceEok": 6.97,
@@ -9762,20 +9852,11 @@
           "areaM2": 59.8,
           "floor": "21",
           "dealType": "중개거래"
-        },
-        {
-          "date": "2026.11.30",
-          "priceEok": 8.2,
-          "priceText": "8.2억",
-          "rawAmount": "82,000",
-          "areaM2": 59.9,
-          "floor": "27",
-          "dealType": "중개거래"
         }
       ],
       "askingMinEok": 6.9,
-      "askingMaxEok": 10.21,
-      "askingPriceText": "최저 6.9억 ~ 10.21억",
+      "askingMaxEok": 10.27,
+      "askingPriceText": "최저 6.9억 ~ 10.27억",
       "dealArticleCount": 108,
       "leaseMinEok": 4.7,
       "leaseMinText": "4.7억",
@@ -9792,7 +9873,7 @@
       "realPriceLatestText": "3.85억 (26.12.09 · 10층)",
       "realPriceAvgEok": 3.81,
       "realPriceRangeText": "3.37억 ~ 4.35억",
-      "totalDealsYear": 23,
+      "totalDealsYear": 45,
       "recentDeals": [
         {
           "date": "2026.12.09",
