@@ -6,6 +6,10 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch: # GitHub 웹 화면에서 수동으로 'Run workflow' 버튼 클릭 가능
 
+concurrency:
+  group: apartment-price-publish
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -22,11 +26,29 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Node.js 설정 (JS 회귀 테스트용)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: 실거래가 및 네이버 호가 데이터 수집
         env:
           MOLIT_SERVICE_KEY: ${{ secrets.MOLIT_SERVICE_KEY }}
+          TZ: Asia/Seoul
         run: |
           python3 update_prices.py --no-push
+
+      - name: 단일 배포 index.html 재조립
+        env:
+          TZ: Asia/Seoul
+        run: |
+          python3 build_html.py
+
+      - name: 가격 데이터 및 HTML·JS 무결성 검증
+        run: |
+          python3 validate_snapshot.py
+          python3 -m unittest discover -s tests -p "test_*.py" -v
+          node tests/test_search.js
 
       - name: 최신 데이터 커밋 및 푸시
         run: |

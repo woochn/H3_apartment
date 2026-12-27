@@ -1,0 +1,147 @@
+/* Design Tokens — Light-first PropTech Palette (WCAG AA Contrast) */
+:root {
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+
+  /* Surfaces */
+  --bg-app: #F5F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --bg-hover: #F1F5F9;
+  --bg-active: #EFF6FF;
+  --bg-muted: #EEF2F6;
+
+  /* Text */
+  --text-primary: #172033;
+  --text-secondary: #4B5B70;
+  --text-muted: #66768C;
+  --text-inverse: #FFFFFF;
+
+  /* Borders */
+  --border-default: #E2E7EF;
+  --border-strong: #CBD5E1;
+  --border-focus: #2563EB;
+
+  /* Brand & Semantic */
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+
+  --teal-bg: #E7F3F1;
+  --teal-border: #6C9D97;
+  --teal-text: #185E57;
+
+  --slate-pin-bg: #E7EBF2;
+  --slate-pin-border: #79869B;
+  --slate-pin-text: #303E54;
+
+  --neutral-pin-bg: #F4F5F7;
+  --neutral-pin-border: #C6CBD3;
+  --neutral-pin-text: #657184;
+
+  --warn-bg: #FEF7EC;
+  --warn-border: #E5B974;
+  --warn-text: #9A5B06;
+
+  --danger-bg: #FEF2F2;
+  --danger-border: #F5B5B5;
+  --danger-text: #B91C1C;
+
+  --fav-color: #D97706;
+  --fav-bg: #FFFBEB;
+
+  /* Layout metrics */
+  --header-row1-h: 56px;
+  --header-row2-h: 44px;
+  --left-panel-w: clamp(440px, 36vw, 520px);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.18);
+
+  /* Z-index scale */
+  --z-map: 10;
+  --z-map-overlay: 420;
+  --z-header: 600;
+  --z-popover: 720;
+  --z-tray: 740;
+  --z-modal: 900;
+  --z-toast: 980;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.numeric, .price-val, .commute-val {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.icon-sm {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.caret {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+}

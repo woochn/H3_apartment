@@ -1,0 +1,277 @@
+/* Narrow Desktop, Mobile (360px+) & Embedded Iframe Height Breakpoints */
+
+/* Medium-narrow desktop (1024px - 1180px): keep comfortable map width */
+@media (max-width: 1180px) {
+  :root {
+    --left-panel-w: clamp(390px, 38vw, 450px);
+  }
+  .brand-title {
+    display: none;
+  }
+  .header-sync-pill {
+    display: none;
+  }
+}
+
+/* Tablet & Mobile (< 960px): Stacked explicit Map / Split / List switcher */
+@media (max-width: 960px) {
+  :root {
+    --header-row1-h: 52px;
+    --header-row2-h: 42px;
+  }
+
+  .header-row {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .view-switcher,
+  #openTimetableBtn,
+  .search-kbd,
+  .header-btn .btn-label {
+    display: none;
+  }
+
+  .search-shell {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .search-input {
+    height: 36px;
+    padding: 0 30px 0 32px;
+    font-size: 13px;
+  }
+
+  .list-count-group strong {
+    display: none;
+  }
+
+  .search-clear {
+    right: 6px;
+  }
+
+  .workspace {
+    display: flex;
+    flex-direction: column-reverse;
+    grid-template-columns: none;
+  }
+
+  .map-pane {
+    flex: 1 1 54%;
+    min-height: 0;
+  }
+
+  .left-panel {
+    flex: 0 0 46%;
+    width: 100%;
+    border-right: none;
+    border-top: 1px solid var(--border-strong);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+  }
+
+  .mobile-sheet-bar {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 12px 6px;
+    border-bottom: 1px solid var(--border-default);
+    background: var(--bg-surface);
+    flex-shrink: 0;
+  }
+
+  .sheet-drag-handle {
+    display: flex;
+    justify-content: center;
+    padding: 2px 0 6px;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .sheet-drag-handle span {
+    width: 36px;
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--border-strong);
+  }
+
+  .mobile-bar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mobile-result-count {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+
+  /* Explicit Mobile Modes */
+  .app[data-mobile-mode="map"] .map-pane {
+    flex: 1 1 auto;
+  }
+
+  .app[data-mobile-mode="map"] .left-panel {
+    flex: 0 0 auto;
+    height: auto;
+  }
+
+  .app[data-mobile-mode="map"] .list-pane,
+  .app[data-mobile-mode="map"] .detail-pane {
+    display: none !important;
+  }
+
+  .app[data-mobile-mode="list"] .map-pane {
+    display: none;
+  }
+
+  .app[data-mobile-mode="list"] .left-panel {
+    flex: 1 1 100%;
+    border-radius: 0;
+    border-top: none;
+  }
+
+  .app[data-left-mode="detail"] .map-pane {
+    display: none;
+  }
+
+  .app[data-left-mode="detail"] .left-panel {
+    flex: 1 1 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .app[data-left-mode="detail"] .detail-pane {
+    display: flex !important;
+  }
+
+  .map-top-left {
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 140px);
+  }
+
+  .map-top-right {
+    top: 8px;
+    right: 8px;
+  }
+
+  .map-tile-switch,
+  .map-bottom-right {
+    display: none;
+  }
+
+  .map-top-center {
+    top: 50px;
+  }
+
+  .mobile-map-card {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: var(--z-map-overlay);
+    padding: 12px 14px;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+
+  .filter-popover {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-height: 70vh;
+  }
+
+  .apt-row {
+    padding: 11px 12px;
+  }
+
+  .apt-row-top {
+    grid-template-columns: minmax(0, 1fr) 72px 48px;
+    gap: 6px;
+  }
+
+  .row-icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .compare-tray {
+    padding: 8px 10px;
+  }
+}
+
+/* Short iframe containers (e.g. Google Sites 560-660px height) */
+@media (max-height: 680px) {
+  :root {
+    --header-row1-h: 48px;
+    --header-row2-h: 40px;
+  }
+
+  .area-bar {
+    min-height: 34px;
+    padding: 4px 10px;
+  }
+
+  .list-toolbar {
+    padding: 6px 12px;
+  }
+
+  .apt-row {
+    padding: 9px 12px;
+  }
+}
+
+/* Very small mobile (360px): prevent any horizontal overflow or map overlay overlap */
+@media (max-width: 480px) {
+  .map-metric-switch .seg-btn {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+  .map-control-btn {
+    height: 30px;
+    padding: 0 7px;
+    font-size: 11.5px;
+    gap: 4px;
+  }
+  #mapFitAllBtn {
+    display: none;
+  }
+  .map-top-left {
+    max-width: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-btn {
+    padding: 2px;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  .header-btn {
+    padding: 0 7px;
+    height: 32px;
+  }
+  .filter-pill {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  .apt-row-name {
+    font-size: 14.5px;
+  }
+  .apt-row-price {
+    font-size: 15.5px;
+  }
+  .apt-row-commute {
+    font-size: 14px;
+  }
+}

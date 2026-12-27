@@ -1,0 +1,5783 @@
+[
+  {
+    "id": "apt1",
+    "name": "망포쌍용에듀파크",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "11503",
+    "lat": 37.2427,
+    "lng": 127.0628,
+    "sizeGroup": "20",
+    "sizeText": "24평 (전용 59㎡)",
+    "year": 2004,
+    "households": 287,
+    "parking": 1.0,
+    "routeId": "R1",
+    "stopName": "3. 현대타운 / 4. 대선초교",
+    "walkMin": 4,
+    "walkDist": 280,
+    "subwayText": "망포역 도보 8분",
+    "comment": "망포역 도보권 + 세대당 주차 1.0대로 영통 주공의 주차난을 피하면서 4~5억대에 매수 가능한 알짜 가성비 단지.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "253177",
+      "molit_kw": "",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "24평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt2",
+    "name": "늘푸른벽산",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "7965",
+    "lat": 37.241,
+    "lng": 127.0575,
+    "sizeGroup": "30",
+    "sizeText": "33평 (전용 84㎡)",
+    "year": 2001,
+    "households": 1380,
+    "parking": 1.24,
+    "routeId": "R1",
+    "stopName": "1. 영통SK뷰 단지입구",
+    "walkMin": 3,
+    "walkDist": 210,
+    "subwayText": "망포역 도보 8분",
+    "comment": "30평대 + 넉넉한 주차(1.24대) 1순위! 밤늦게 퇴근해도 주차 스트레스가 없으며, 동문 건너편 영통SK뷰 정류장에서 H3 셔틀을 바로 탑승합니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "6146",
+      "molit_kw": "",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "33평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt3",
+    "name": "망포현대아이파크2차",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3629",
+    "lat": 37.2435,
+    "lng": 127.0645,
+    "sizeGroup": "30",
+    "sizeText": "33평 (전용 84㎡)",
+    "year": 2002,
+    "households": 489,
+    "parking": 1.15,
+    "routeId": "R1",
+    "stopName": "3. 현대타운(버스정류장)",
+    "walkMin": 1,
+    "walkDist": 80,
+    "subwayText": "망포역 도보 9분",
+    "comment": "3번 현대타운 셔틀 정류장이 단지 바로 앞(도보 1분)이며 전용 84㎡ 실거래가 6.2~6.4억대로 가성비가 뛰어납니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "6150",
+      "molit_kw": "",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "33평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt4",
+    "name": "반달마을1단지 두산위브",
+    "dong": "화성시 반월동(서천인접)",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [
+      "SEOCHEON"
+    ],
+    "aliases": [],
+    "naverHscpNo": "22521",
+    "lat": 37.2378,
+    "lng": 127.0718,
+    "sizeGroup": "30",
+    "sizeText": "33평 (전용 84㎡)",
+    "year": 2007,
+    "households": 690,
+    "parking": 1.18,
+    "routeId": "R3",
+    "stopName": "2. 두산위브1단지(109동)",
+    "walkMin": 1,
+    "walkDist": 70,
+    "subwayText": "망포역 마을버스 7분",
+    "comment": "2007년식 깔끔한 조경과 지하주차장! 단지 바로 앞 셔틀로 H3까지 7분 만에 도착합니다.",
+    "collector": {
+      "molit_led": "4159510500",
+      "molit_code": "20073178",
+      "molit_kw": "",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "33평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt5",
+    "name": "동수원자이 1차",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3632",
+    "lat": 37.2392,
+    "lng": 127.0588,
+    "sizeGroup": "30",
+    "sizeText": "34평 (전용 84㎡)",
+    "year": 2001,
+    "households": 1829,
+    "parking": 1.2,
+    "routeId": "R1",
+    "stopName": "1. 영통SK뷰 단지입구 / 4. 대선초교",
+    "walkMin": 4,
+    "walkDist": 310,
+    "subwayText": "망포역 도보 11분",
+    "comment": "1,829세대 메가 단지이며 주차대수 1.2대로 널널합니다. H1/H3까지 자차 및 셔틀 모두 매우 가깝습니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "6147",
+      "molit_kw": "",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "34평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt6",
+    "name": "신동탄 SK뷰파크 2차",
+    "dong": "화성시 기산동",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [
+      "신동탄",
+      "신동탄 에스케이뷰파크 2차"
+    ],
+    "naverHscpNo": "110459",
+    "lat": 37.2245,
+    "lng": 127.0468,
+    "sizeGroup": "20",
+    "sizeText": "24평 (전용 59㎡)",
+    "year": 2017,
+    "households": 1196,
+    "parking": 1.25,
+    "routeId": "R2",
+    "stopName": "1. SK뷰2차(201동 정류장)",
+    "walkMin": 1,
+    "walkDist": 60,
+    "subwayText": "망포역 버스 10분",
+    "comment": "2017년식 지상에 차 없는 공원형 준신축! 단지 앞 셔틀로 H3까지 6분이면 도착하며 현재 최저호가 6.1억부터 시작합니다.",
+    "collector": {
+      "molit_led": "4159510400",
+      "molit_code": "20355949",
+      "molit_kw": "",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "24평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt7",
+    "name": "신동탄 SK뷰파크 1차",
+    "dong": "화성시 반월동",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [
+      "신동탄",
+      "신동탄 에스케이뷰파크 1차"
+    ],
+    "naverHscpNo": "105746",
+    "lat": 37.2275,
+    "lng": 127.0505,
+    "sizeGroup": "20",
+    "sizeText": "25평 (전용 59㎡)",
+    "year": 2015,
+    "households": 1967,
+    "parking": 1.28,
+    "routeId": "R2",
+    "stopName": "2. SK뷰1차 정문맞은편",
+    "walkMin": 2,
+    "walkDist": 120,
+    "subwayText": "망포역 버스 10분 (인덕원선 예정)",
+    "comment": "1,967세대 대단지 커뮤니티(수영장 등)와 쾌적한 지하주차장 완비. 직전 실거래 6.5억, 최근 5건 평균 7.19억.",
+    "collector": {
+      "molit_led": "4159510500",
+      "molit_code": "20312599",
+      "molit_kw": "",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "25평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt8",
+    "name": "e편한세상 반월나노시티역",
+    "dong": "화성시 반월동",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [
+      "이편한세상 반월나노시티역"
+    ],
+    "naverHscpNo": "109360",
+    "lat": 37.2318,
+    "lng": 127.0538,
+    "sizeGroup": "30",
+    "sizeText": "24~30평 (전용 59·75㎡)",
+    "year": 2017,
+    "households": 1387,
+    "parking": 1.23,
+    "routeId": "R2",
+    "stopName": "3. 이편한세상 112동",
+    "walkMin": 1,
+    "walkDist": 70,
+    "subwayText": "인덕원동탄선 반월나노시티역 예정",
+    "comment": "2017년식 준신축에 인덕원선 역세권 호재로 최근 실거래가가 59㎡ 7.25억, 75㎡ 8.68억까지 상승했습니다.",
+    "collector": {
+      "molit_led": "4159510500",
+      "molit_code": "20348352",
+      "molit_kw": "",
+      "area_min": 55.0,
+      "area_max": 78.0,
+      "target_pyeong": "24~30평 (전용 59·75㎡)"
+    },
+    "pyeongGroups": [
+      "20",
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      59,
+      75
+    ]
+  },
+  {
+    "id": "apt9",
+    "name": "신영통 현대타운 4단지",
+    "dong": "화성시 반월동",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3728",
+    "lat": 37.2365,
+    "lng": 127.0628,
+    "sizeGroup": "30",
+    "sizeText": "33평 (전용 84㎡)",
+    "year": 2001,
+    "households": 576,
+    "parking": 1.15,
+    "routeId": "R1",
+    "stopName": "4. 대선초교 정류장",
+    "walkMin": 5,
+    "walkDist": 380,
+    "subwayText": "망포역 도보 14분",
+    "comment": "4억 중후반~5억에 전용 84㎡(33평)를 매수할 수 있는 최고 가성비 단지. H1 도보 출근 및 H3 셔틀 이용이 편리합니다.",
+    "collector": {
+      "molit_led": "4159510500",
+      "molit_code": "7421",
+      "molit_kw": "",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "33평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt10",
+    "name": "동탄센트럴포레스트 (구 새강5단지)",
+    "dong": "화성시 반송동 (동탄1)",
+    "primaryArea": "DONGTAN",
+    "secondaryAreas": [],
+    "aliases": [
+      "새강5단지"
+    ],
+    "naverHscpNo": "127686",
+    "lat": 37.1985,
+    "lng": 127.062,
+    "sizeGroup": "30",
+    "sizeText": "30평 (전용 74㎡)",
+    "year": 2007,
+    "households": 503,
+    "parking": 1.22,
+    "routeId": "R6",
+    "stopName": "3. 새강마을5단지(517동)",
+    "walkMin": 1,
+    "walkDist": 80,
+    "subwayText": "동탄센트럴파크 인접",
+    "comment": "동탄1신도시 인프라를 누리면서 단지 앞 나루마을 셔틀로 화성캠퍼스까지 직행할 수 있는 단지.",
+    "collector": {
+      "molit_led": "4159710200",
+      "molit_code": "20123531",
+      "molit_kw": "",
+      "area_min": 70.0,
+      "area_max": 86.0,
+      "target_pyeong": "30~33평 (전용 74·84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      74
+    ]
+  },
+  {
+    "id": "apt11",
+    "name": "벽적골 9단지 롯데",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [
+      "MANGPO"
+    ],
+    "aliases": [],
+    "naverHscpNo": "3638",
+    "lat": 37.245,
+    "lng": 127.0622,
+    "sizeGroup": "20",
+    "sizeText": "24평 (전용 59㎡)",
+    "year": 1997,
+    "households": 1040,
+    "parking": 0.85,
+    "routeId": "R1",
+    "stopName": "3. 현대타운(버스정류장)",
+    "walkMin": 3,
+    "walkDist": 220,
+    "subwayText": "망포역 도보 6분 (초역세권)",
+    "comment": "망포역 초역세권에 셔틀 도보 3분이나, 세대당 주차 0.85대로 야간 주차가 혼잡합니다.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "6130",
+      "molit_kw": "",
+      "area_min": 55.0,
+      "area_max": 62.0,
+      "target_pyeong": "24평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt12",
+    "name": "벽적골 8단지 주공(두산우성한신)",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [
+      "MANGPO"
+    ],
+    "aliases": [],
+    "naverHscpNo": "12045",
+    "lat": 37.2468,
+    "lng": 127.063,
+    "sizeGroup": "20",
+    "sizeText": "24평 (전용 59㎡)",
+    "year": 1997,
+    "households": 1842,
+    "parking": 0.72,
+    "routeId": "R1",
+    "stopName": "3. 현대타운(버스정류장)",
+    "walkMin": 5,
+    "walkDist": 360,
+    "subwayText": "망포역 도보 5분",
+    "comment": "환금성과 역세권 입지는 최고(26년 124건 활발 거래)이나 세대당 주차 0.72대로 야간 이중주차 스트레스 주의.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "6110",
+      "molit_kw": "",
+      "area_min": 55.0,
+      "area_max": 62.0,
+      "target_pyeong": "24평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt13",
+    "name": "영통 SK뷰",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [
+      "영통 에스케이뷰"
+    ],
+    "naverHscpNo": "107825",
+    "lat": 37.2428,
+    "lng": 127.0595,
+    "sizeGroup": "20",
+    "sizeText": "25평 (전용 59㎡)",
+    "year": 2016,
+    "households": 710,
+    "parking": 1.3,
+    "routeId": "R1",
+    "stopName": "1. 영통SK뷰 단지입구",
+    "walkMin": 1,
+    "walkDist": 50,
+    "subwayText": "망포역 도보 6분",
+    "comment": "1·2번 정류장 바로 앞 대장급 준신축이나 최근 실거래 9.7억, 최저호가 9.5억으로 예산을 초과합니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "20332556",
+      "molit_kw": "",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "25평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt14",
+    "name": "영통아이파크캐슬 2단지",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [],
+    "naverHscpNo": "115709",
+    "lat": 37.2405,
+    "lng": 127.0425,
+    "sizeGroup": "20",
+    "sizeText": "24평 (전용 59㎡)",
+    "year": 2019,
+    "households": 1162,
+    "parking": 1.29,
+    "routeId": "R4",
+    "stopName": "3. 영통아이파크캐슬 2단지",
+    "walkMin": 1,
+    "walkDist": 60,
+    "subwayText": "망포역 도보 13분",
+    "comment": "망포동_H3 셔틀이 단지 앞에 서는 신축이나 최근 59㎡ 실거래가 9.6~11.3억에 형성되어 있습니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "20383742",
+      "molit_kw": "",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "24평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt15",
+    "name": "신동탄포레자이",
+    "dong": "화성시 반월동",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [
+      "신동탄"
+    ],
+    "naverHscpNo": "131197",
+    "lat": 37.2395,
+    "lng": 127.0668,
+    "sizeGroup": "20",
+    "sizeText": "24평 (전용 59㎡)",
+    "year": 2023,
+    "households": 1297,
+    "parking": 1.38,
+    "routeId": "R3",
+    "stopName": "1. 신동탄포레자이(102동 맞은편)",
+    "walkMin": 1,
+    "walkDist": 50,
+    "subwayText": "망포역 도보 12분",
+    "comment": "신동탄/서천 노선 1번 정류장 바로 앞 2023년 신축이나 24평 실거래 8.55~9.0억대로 예산을 초과합니다.",
+    "collector": {
+      "molit_led": "4159510500",
+      "molit_code": "20442918",
+      "molit_kw": "",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "24평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt16",
+    "name": "반정아이파크캐슬 4단지",
+    "dong": "화성시 반정동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "SHINYEONGTONG"
+    ],
+    "aliases": [
+      "반정",
+      "반정아이파크"
+    ],
+    "naverHscpNo": "137330",
+    "lat": 37.2365,
+    "lng": 127.0402,
+    "sizeGroup": "20",
+    "sizeText": "24평 (전용 59㎡)",
+    "year": 2022,
+    "households": 986,
+    "parking": 1.35,
+    "routeId": "R5",
+    "stopName": "3. 반정아이파크 4단지 413동",
+    "walkMin": 1,
+    "walkDist": 60,
+    "subwayText": "망포역 버스 10분",
+    "comment": "2022년 신축이며 반정아이파크_H3 셔틀이 단지 앞에 정차합니다. 최근 실거래 7.8~8.6억대.",
+    "collector": {
+      "molit_led": "4159510600",
+      "molit_code": "20441623",
+      "molit_kw": "",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "24평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt17",
+    "name": "매탄위브하늘채",
+    "dong": "수원 영통구 매탄동",
+    "primaryArea": "MAETAN",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "22911",
+    "lat": 37.2625,
+    "lng": 127.0414,
+    "sizeGroup": "30",
+    "sizeText": "33평 (전용 84㎡)",
+    "year": 2008,
+    "households": 3391,
+    "parking": 1.28,
+    "routeId": "R7",
+    "stopName": "1. 수원청소년문화센터 / 2. 동수원우체국",
+    "walkMin": 6,
+    "walkDist": 480,
+    "subwayText": "수원시청역 도보 12분 · 아주대병원 인접",
+    "comment": "3,391세대 매탄동 대표 대단지로 아주대병원 및 인계동 중심상권과 인접하며 인계동청소년문화센터_H3 셔틀로 출근합니다.",
+    "collector": {
+      "molit_led": "4111710100",
+      "molit_code": "",
+      "molit_kw": "매탄위브하늘채",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "33평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt18",
+    "name": "래미안노블클래스 1단지",
+    "dong": "수원 팔달구 인계동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "25771",
+    "lat": 37.2694,
+    "lng": 127.0365,
+    "sizeGroup": "30",
+    "sizeText": "33평 (전용 84㎡)",
+    "year": 2009,
+    "households": 892,
+    "parking": 1.25,
+    "routeId": "R7",
+    "stopName": "1. 수원청소년문화센터 / 2. 동수원우체국",
+    "walkMin": 4,
+    "walkDist": 280,
+    "subwayText": "수원시청역 도보 10분 · 아주대병원 1km",
+    "comment": "인계동 청소년문화센터·동수원우체국 정류장 도보 4분 거리 준신축급 단지로 아주대병원과 인계동 인프라를 동시에 누립니다.",
+    "collector": {
+      "molit_led": "4111514100",
+      "molit_code": "",
+      "molit_kw": "래미안노블클래스1단지",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "33평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt19",
+    "name": "인계 선경3차",
+    "dong": "수원 팔달구 인계동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "2494",
+    "lat": 37.2662,
+    "lng": 127.0322,
+    "sizeGroup": "20",
+    "sizeText": "24평 (전용 59㎡)",
+    "year": 1996,
+    "households": 604,
+    "parking": 0.85,
+    "routeId": "R7",
+    "stopName": "2. 동수원우체국 / 3. 인계동국민은행",
+    "walkMin": 2,
+    "walkDist": 160,
+    "subwayText": "수원시청역 도보 7분",
+    "comment": "인계동우체국·국민은행 셔틀 정류장 도보 2분 초근접! 3억대 초반 소액으로 수원시청역과 H3 통근 셔틀을 모두 이용 가능합니다.",
+    "collector": {
+      "molit_led": "4111514100",
+      "molit_code": "",
+      "molit_kw": "선경",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "24평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt20",
+    "name": "수원시청역 SK VIEW",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [
+      "수원시청역 에스케이뷰"
+    ],
+    "naverHscpNo": "100374",
+    "lat": 37.2582,
+    "lng": 127.0315,
+    "sizeGroup": "30",
+    "sizeText": "34평 (전용 84㎡)",
+    "year": 2008,
+    "households": 1018,
+    "parking": 1.32,
+    "routeId": "R7",
+    "stopName": "4. 인계동갤러리아맞은편 / 5. 트윈파크맞은편",
+    "walkMin": 3,
+    "walkDist": 230,
+    "subwayText": "수원시청역 도보 4분 (초역세권)",
+    "comment": "수원시청역·갤러리아백화점 초역세권 1,018세대 대단지! 주차 1.32대로 여유롭고 6억 중반대에 34평 매수가 가능한 추천 단지.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "",
+      "molit_kw": "수원시청역SKVIEW",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "34평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt21",
+    "name": "e편한세상 광교",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [
+      "이편한세상 광교"
+    ],
+    "naverHscpNo": "102091",
+    "lat": 37.2918,
+    "lng": 127.0547,
+    "sizeGroup": "30",
+    "sizeText": "39평 (전용 100㎡)",
+    "year": 2012,
+    "households": 1970,
+    "parking": 1.67,
+    "routeId": "R8",
+    "stopName": "1. 광교이편한세상",
+    "walkMin": 2,
+    "walkDist": 140,
+    "subwayText": "광교중앙역(신분당선) 도보 5분",
+    "comment": "광교이편한세상_H3 셔틀 시점(1번 정류장) 단지! 신분당선 광교중앙역 역세권 및 넉넉한 주차(1.67대)를 갖춘 프리미엄 대단지.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "",
+      "molit_kw": "광교e편한세상",
+      "area_min": 98.0,
+      "area_max": 105.0,
+      "target_pyeong": "39평 (전용 100㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      100
+    ]
+  },
+  {
+    "id": "apt22",
+    "name": "광교 자연앤힐스테이트",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "101273",
+    "lat": 37.2882,
+    "lng": 127.0502,
+    "sizeGroup": "30",
+    "sizeText": "33평 (전용 84㎡)",
+    "year": 2012,
+    "households": 1764,
+    "parking": 1.35,
+    "routeId": "R8",
+    "stopName": "6. 광교자연앤힐스테이트5414동",
+    "walkMin": 1,
+    "walkDist": 90,
+    "subwayText": "광교중앙역(신분당선) 초역세권",
+    "comment": "신분당선 광교중앙역과 신풍초·다산중 학군을 품은 광교 대표 단지로 5414동 앞 정류장에서 H3 셔틀을 바로 탑승합니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "",
+      "molit_kw": "자연앤힐스테이트",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "33평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt23",
+    "name": "광교 푸르지오월드마크",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "104517",
+    "lat": 37.292,
+    "lng": 127.048,
+    "sizeGroup": "30",
+    "sizeText": "34~41평 (전용 84·106㎡)",
+    "year": 2015,
+    "households": 350,
+    "parking": 1.85,
+    "routeId": "R8",
+    "stopName": "7. 광교푸르지오월드마크101동",
+    "walkMin": 1,
+    "walkDist": 70,
+    "subwayText": "광교중앙역 도보 7분 · 아주대병원 인접",
+    "comment": "101동 바로 앞이 H3 셔틀 마지막 탑승 정류장(7번)이라 탑승 직후 화성캠퍼스 H3로 직행하는 광교 랜드마크 주상복합.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "",
+      "molit_kw": "광교푸르지오월드마크",
+      "area_min": 80.0,
+      "area_max": 108.0,
+      "target_pyeong": "34~41평 (전용 84·106㎡)"
+    },
+    "pyeongGroups": [
+      "30",
+      "40"
+    ],
+    "exclusiveAreasM2": [
+      84,
+      106
+    ]
+  },
+  {
+    "id": "apt24",
+    "name": "광교 오드카운티",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "100641",
+    "lat": 37.2925,
+    "lng": 127.0589,
+    "sizeGroup": "30",
+    "sizeText": "45평 (전용 121㎡)",
+    "year": 2012,
+    "households": 668,
+    "parking": 1.72,
+    "routeId": "R8",
+    "stopName": "2. 광교오드/래미안(버스정류장)",
+    "walkMin": 2,
+    "walkDist": 150,
+    "subwayText": "광교중앙역 도보 8분",
+    "comment": "광교오드/래미안 정류장 바로 앞 대형 평형 위주 쾌적한 단지로 세대당 주차 1.72대의 여유로운 주거환경을 자랑합니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "",
+      "molit_kw": "오드카운티",
+      "area_min": 118.0,
+      "area_max": 125.0,
+      "target_pyeong": "45평 (전용 121㎡)"
+    },
+    "pyeongGroups": [
+      "40"
+    ],
+    "exclusiveAreasM2": [
+      121
+    ]
+  },
+  {
+    "id": "apt25",
+    "name": "수원센트럴아이파크자이",
+    "dong": "수원 팔달구 인계동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "133091",
+    "lat": 37.2718,
+    "lng": 127.0213,
+    "sizeGroup": "20",
+    "sizeText": "25평 (전용 59㎡)",
+    "year": 2023,
+    "households": 3432,
+    "parking": 1.3,
+    "routeId": "R9",
+    "stopName": "1. 남문녹산문고 / 매교역푸르지오107동",
+    "walkMin": 5,
+    "walkDist": 360,
+    "subwayText": "매교역(수인분당선) 도보 7분",
+    "comment": "팔달구 재개발 대장급 2023년 신축 메가 단지로 R9(남문/인계/망포) 및 R12(인계파밀리에) 노선을 모두 이용할 수 있습니다.",
+    "collector": {
+      "molit_led": "4111514100",
+      "molit_code": "",
+      "molit_kw": "수원센트럴아이파크자이",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "25평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt26",
+    "name": "영통아이파크캐슬 1단지",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [],
+    "naverHscpNo": "115708",
+    "lat": 37.243,
+    "lng": 127.0449,
+    "sizeGroup": "20",
+    "sizeText": "24평 (전용 59㎡)",
+    "year": 2019,
+    "households": 1783,
+    "parking": 1.31,
+    "routeId": "R9",
+    "stopName": "6. 아이파크캐슬1단지116동",
+    "walkMin": 1,
+    "walkDist": 80,
+    "subwayText": "망포역 도보 12분",
+    "comment": "116동 앞 정류장에 R9(남문/망포) 및 R13(권선우남) 통근 셔틀과 R4 근거리 셔틀이 모두 인접한 망포 신축 대단지.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "",
+      "molit_kw": "영통아이파크캐슬1단지",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "24평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt27",
+    "name": "망포 그대가프리미어",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "26762",
+    "lat": 37.2444,
+    "lng": 127.0544,
+    "sizeGroup": "30",
+    "sizeText": "25~39평 (전용 59·101㎡)",
+    "year": 2010,
+    "households": 382,
+    "parking": 1.48,
+    "routeId": "R9",
+    "stopName": "7. 망포역3번출구(그대가프리미어110동후문)",
+    "walkMin": 1,
+    "walkDist": 50,
+    "subwayText": "망포역 3번출구 도보 2분 (초역세권)",
+    "comment": "망포역 3번출구 바로 앞이자 110동 후문 앞에 R9·R16 통근 셔틀이 정차하는 초역세권 단지.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "",
+      "molit_kw": "그대가프리미어",
+      "area_min": 55.0,
+      "area_max": 103.0,
+      "target_pyeong": "25~39평 (전용 59·101㎡)"
+    },
+    "pyeongGroups": [
+      "20",
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      59,
+      101
+    ]
+  },
+  {
+    "id": "apt28",
+    "name": "광교 중흥S-클래스",
+    "dong": "수원 영통구 원천동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "111038",
+    "lat": 37.2823,
+    "lng": 127.0579,
+    "sizeGroup": "30",
+    "sizeText": "34평 (전용 84㎡)",
+    "year": 2019,
+    "households": 2231,
+    "parking": 1.44,
+    "routeId": "R10",
+    "stopName": "1. 광교호수중흥S클래스105동맞은편",
+    "walkMin": 2,
+    "walkDist": 120,
+    "subwayText": "광교중앙역 도보 10분 · 광교호수공원 직결",
+    "comment": "광교호수중흥S클래스_H3-H2 셔틀의 출발점(1번 정류장)으로 광교호수공원 뷰와 2,231세대 최고급 커뮤니티를 갖춘 단지.",
+    "collector": {
+      "molit_led": "4111710200",
+      "molit_code": "",
+      "molit_kw": "광교중흥에스클래스",
+      "area_min": 80.0,
+      "area_max": 88.0,
+      "target_pyeong": "34평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt29",
+    "name": "광교 호반베르디움",
+    "dong": "수원 영통구 원천동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "103682",
+    "lat": 37.273,
+    "lng": 127.0568,
+    "sizeGroup": "30",
+    "sizeText": "24~33평 (전용 59·84㎡)",
+    "year": 2014,
+    "households": 1330,
+    "parking": 1.32,
+    "routeId": "R10",
+    "stopName": "2. 광교호반베르디움1002동(횡단보도)",
+    "walkMin": 1,
+    "walkDist": 70,
+    "subwayText": "광교호수공원 남측 · 아주대병원 차량 5분",
+    "comment": "1002동 앞 횡단보도에서 H3 직행 셔틀을 바로 탑승하며 아주대병원과 광교호수공원 남측 접근성이 매우 뛰어납니다.",
+    "collector": {
+      "molit_led": "4111710200",
+      "molit_code": "",
+      "molit_kw": "광교호반베르디움",
+      "area_min": 55.0,
+      "area_max": 86.0,
+      "target_pyeong": "24~33평 (전용 59·84㎡)"
+    },
+    "pyeongGroups": [
+      "20",
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      59,
+      84
+    ]
+  },
+  {
+    "id": "apt30",
+    "name": "광교 아이파크",
+    "dong": "수원 영통구 원천동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "110746",
+    "lat": 37.2738,
+    "lng": 127.0611,
+    "sizeGroup": "30",
+    "sizeText": "34~35평 (전용 84·90㎡)",
+    "year": 2018,
+    "households": 958,
+    "parking": 1.42,
+    "routeId": "R10",
+    "stopName": "3. 광교아이파크103동맞은편(버스정류장)",
+    "walkMin": 1,
+    "walkDist": 80,
+    "subwayText": "광교호수공원 인접",
+    "comment": "103동 맞은편 정류장이 R10 노선의 마지막 탑승지(3번)여서 탑승 후 정차 없이 화성캠퍼스 H3로 직행합니다.",
+    "collector": {
+      "molit_led": "4111710200",
+      "molit_code": "",
+      "molit_kw": "광교아이파크",
+      "area_min": 80.0,
+      "area_max": 92.0,
+      "target_pyeong": "34~35평 (전용 84·90㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84,
+      90
+    ]
+  },
+  {
+    "id": "apt31",
+    "name": "광교자이더클래스(구 광교상록자이)",
+    "dong": "용인 수지구 상현동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [
+      "광교상록자이"
+    ],
+    "naverHscpNo": "102536",
+    "lat": 37.2968,
+    "lng": 127.0717,
+    "sizeGroup": "30",
+    "sizeText": "34평 (전용 84㎡)",
+    "year": 2012,
+    "households": 1035,
+    "parking": 1.34,
+    "routeId": "R11",
+    "stopName": "2. 광교상록자이(엘리치안빌딩앞)",
+    "walkMin": 2,
+    "walkDist": 160,
+    "subwayText": "상현역(신분당선) 도보 6분",
+    "comment": "신분당선 상현역 역세권 1,035세대 대단지로 광교휴먼시아_H3-H2 노선 2번 정류장을 도보 2분 내 이용합니다.",
+    "collector": {
+      "molit_led": "4146510700",
+      "molit_code": "",
+      "molit_kw": "광교자이더클래스",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "34평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt32",
+    "name": "광교 호반베르디움 트라엘",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "120759",
+    "lat": 37.3049,
+    "lng": 127.0518,
+    "sizeGroup": "30",
+    "sizeText": "34~39평 (전용 84·100㎡)",
+    "year": 2012,
+    "households": 595,
+    "parking": 1.56,
+    "routeId": "R11",
+    "stopName": "5. 광교호반베르디움트라엘8108동",
+    "walkMin": 1,
+    "walkDist": 60,
+    "subwayText": "광교(경기대)역 도보 9분",
+    "comment": "8108동 바로 앞 정류장(R11 5번)에서 탑승 즉시 H3 캠퍼스로 직행하며 광교산 숲세권과 넉넉한 주차(1.56대)가 강점입니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "",
+      "molit_kw": "광교호반베르디움트라엘",
+      "area_min": 80.0,
+      "area_max": 102.0,
+      "target_pyeong": "34~39평 (전용 84·100㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84,
+      100
+    ]
+  },
+  {
+    "id": "apt33",
+    "name": "매교역 푸르지오 SK VIEW",
+    "dong": "수원 팔달구 매교동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [
+      "매교역 푸르지오 에스케이뷰"
+    ],
+    "naverHscpNo": "129264",
+    "lat": 37.2676,
+    "lng": 127.0207,
+    "sizeGroup": "20",
+    "sizeText": "25평 (전용 59㎡)",
+    "year": 2023,
+    "households": 3603,
+    "parking": 1.28,
+    "routeId": "R12",
+    "stopName": "1. 매교역푸르지오107동(버스정류장)",
+    "walkMin": 1,
+    "walkDist": 70,
+    "subwayText": "매교역(수인분당선) 초역세권",
+    "comment": "3,603세대 매교역 신축 대장 단지! 107동 앞 정류장에서 인계파밀리에_H3-H2 셔틀을 타고 25분 만에 H3에 도착합니다.",
+    "collector": {
+      "molit_led": "4111513300",
+      "molit_code": "",
+      "molit_kw": "매교역푸르지오SKVIEW",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "25평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt34",
+    "name": "권선 자이 e편한세상",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [
+      "권선 자이 이편한세상"
+    ],
+    "naverHscpNo": "102005",
+    "lat": 37.2525,
+    "lng": 127.0262,
+    "sizeGroup": "20",
+    "sizeText": "25평 (전용 59㎡)",
+    "year": 2011,
+    "households": 1753,
+    "parking": 1.31,
+    "routeId": "R13",
+    "stopName": "1. 권선동우남1차 / 4. 수원권선시장",
+    "walkMin": 5,
+    "walkDist": 380,
+    "subwayText": "수원시청역 도보 12분",
+    "comment": "1,753세대 대단지에 주차 1.31대로 쾌적하며 6억 중반대에 매수 가능한 수원 권선동 대표 추천 가성비 단지.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "",
+      "molit_kw": "권선자이e편한세상",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "25평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt35",
+    "name": "수원 하늘채 더퍼스트 1·2단지",
+    "dong": "수원 권선구 곡반정동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "130135",
+    "lat": 37.2412,
+    "lng": 127.0338,
+    "sizeGroup": "20",
+    "sizeText": "25평 (전용 59㎡)",
+    "year": 2022,
+    "households": 3236,
+    "parking": 1.33,
+    "routeId": "R14",
+    "stopName": "1. 하늘채더퍼스트205동(버스정류장)",
+    "walkMin": 1,
+    "walkDist": 60,
+    "subwayText": "망포역·수원시청역 버스 10분",
+    "comment": "수원곡반정동_H1-H3 노선이 아침 06:30~09:30까지 15분 간격으로 단지 앞(205동)에서 출발하는 사실상 전용 셔틀 대단지!",
+    "collector": {
+      "molit_led": "4111313600",
+      "molit_code": "",
+      "molit_kw": "수원하늘채더퍼스트",
+      "area_min": 55.0,
+      "area_max": 63.0,
+      "target_pyeong": "25평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt36",
+    "name": "서천 센트럴파크원",
+    "dong": "용인 기흥구 서천동",
+    "primaryArea": "SEOCHEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "103170",
+    "lat": 37.2395,
+    "lng": 127.0742,
+    "sizeGroup": "30",
+    "sizeText": "33평 (전용 84㎡)",
+    "year": 2012,
+    "households": 826,
+    "parking": 1.28,
+    "routeId": "R15",
+    "stopName": "5. 센트럴파크원111동(버스정류장)",
+    "walkMin": 1,
+    "walkDist": 60,
+    "subwayText": "서천역(인덕원동탄선 예정) 도보권",
+    "comment": "청명마을/서천_H3 노선과 신동탄/서천 근거리 노선을 모두 이용할 수 있는 서천지구 핵심 33평 단지 (최저호가 6.8억).",
+    "collector": {
+      "molit_led": "4146311000",
+      "molit_code": "",
+      "molit_kw": "센트럴파크원",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "33평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt37",
+    "name": "영통 신나무실 5단지 주공",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "2588",
+    "lat": 37.2522,
+    "lng": 127.0633,
+    "sizeGroup": "20",
+    "sizeText": "24평 (전용 59㎡)",
+    "year": 1997,
+    "households": 1504,
+    "parking": 0.82,
+    "routeId": "R16",
+    "stopName": "2. 신나무실주공5단지(소망교육문화센터)",
+    "walkMin": 1,
+    "walkDist": 80,
+    "subwayText": "영통역(수인분당선) 도보 7분",
+    "comment": "영통역 역세권 및 중심상권 학원가를 걸어서 누리는 5억 초반 가성비 단지! 단지 앞 소망프라자 정류장에서 H3 셔틀 탑승.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "",
+      "molit_kw": "신나무실휴먼시아5단지",
+      "area_min": 55.0,
+      "area_max": 62.0,
+      "target_pyeong": "24평 (전용 59㎡)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt38",
+    "name": "화서역 파크푸르지오",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "121991",
+    "lat": 37.2898,
+    "lng": 126.9949,
+    "sizeGroup": "30",
+    "sizeText": "34평 (전용 84㎡)",
+    "year": 2021,
+    "households": 2355,
+    "parking": 1.42,
+    "routeId": "R17",
+    "stopName": "1. 화서역파크푸르지오111동(버스정류장)",
+    "walkMin": 1,
+    "walkDist": 70,
+    "subwayText": "화서역(1호선·신분당선 연장 예정) 초역세권",
+    "comment": "스타필드 수원을 단지 앞마당처럼 쓰는 북수원 대장 신축! 111동 앞 정류장에서 수원화서역/스타필드_H3 셔틀로 직행합니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "",
+      "molit_kw": "화서역파크푸르지오",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "34평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt39",
+    "name": "화서역 블루밍푸른숲",
+    "dong": "수원 팔달구 화서동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "24615",
+    "lat": 37.2852,
+    "lng": 126.9895,
+    "sizeGroup": "30",
+    "sizeText": "33평 (전용 84㎡)",
+    "year": 2009,
+    "households": 1744,
+    "parking": 1.38,
+    "routeId": "R17",
+    "stopName": "2. 수원스타필드(주공3단지308동맞은편)",
+    "walkMin": 3,
+    "walkDist": 220,
+    "subwayText": "화서역 도보 6분 · 스타필드 인접",
+    "comment": "화서역 도보 6분 및 스타필드 수원 슬세권을 6~7억대에 누리는 1,744세대 대단지! 주차 1.38대로 여유롭고 H3 직통 셔틀 이용.",
+    "collector": {
+      "molit_led": "4111513800",
+      "molit_code": "",
+      "molit_kw": "화서역블루밍푸른숲",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "33평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt40",
+    "name": "수원 SK 스카이뷰",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "102614",
+    "lat": 37.2952,
+    "lng": 126.9862,
+    "sizeGroup": "30",
+    "sizeText": "34평 (전용 84㎡)",
+    "year": 2013,
+    "households": 3498,
+    "parking": 1.39,
+    "routeId": "R18",
+    "stopName": "1. 청솔SK뷰621동(버스정류장)",
+    "walkMin": 1,
+    "walkDist": 80,
+    "subwayText": "북수원역(인덕원선 예정) 인접",
+    "comment": "3,498세대 정자동 랜드마크 대단지로 621동 바로 앞 정류장(1번)에서 정자동청솔아파트_H3 셔틀이 출발합니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "",
+      "molit_kw": "수원SKSKYVIEW",
+      "area_min": 80.0,
+      "area_max": 86.0,
+      "target_pyeong": "34평 (전용 84㎡)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt41",
+    "name": "영통마젤란21(2단지)",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [],
+    "naverHscpNo": "25483",
+    "lat": 37.2417,
+    "lng": 127.0625,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2006,
+    "households": 159,
+    "parking": 1.12,
+    "routeId": "R1",
+    "stopName": "4. 대선초교(버스정류장)",
+    "walkMin": 1,
+    "walkDist": 41,
+    "subwayText": "망포/영통_H1-H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 망포/영통_H1-H3 노선의 '대선초교(버스정류장)' 정류장 반경 41m(도보 1분)에 위치한 159세대(2006년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "",
+      "molit_kw": "마젤란21",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt42",
+    "name": "센트럴하이츠",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "26764",
+    "lat": 37.2426,
+    "lng": 127.0593,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2010,
+    "households": 549,
+    "parking": 1.25,
+    "routeId": "R1",
+    "stopName": "1. 영통SK뷰 단지입구",
+    "walkMin": 1,
+    "walkDist": 51,
+    "subwayText": "망포/영통_H1-H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 망포/영통_H1-H3 노선의 '영통SK뷰 단지입구' 정류장 반경 51m(도보 1분)에 위치한 549세대(2010년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "20130910",
+      "molit_kw": "센트럴하이츠",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt43",
+    "name": "방죽마을영통뜨란채",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [],
+    "naverHscpNo": "11236",
+    "lat": 37.2424,
+    "lng": 127.0655,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2005,
+    "households": 699,
+    "parking": 1.12,
+    "routeId": "R1",
+    "stopName": "3. 현대타운(버스정류장/망포쌍용앞)",
+    "walkMin": 2,
+    "walkDist": 159,
+    "subwayText": "망포/영통_H1-H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 망포/영통_H1-H3 노선의 '현대타운(버스정류장/망포쌍용앞)' 정류장 반경 159m(도보 2분)에 위치한 699세대(2005년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "20009490",
+      "molit_kw": "방죽마을영통뜨란채",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt44",
+    "name": "영통라온프라이빗",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "109929",
+    "lat": 37.2444,
+    "lng": 127.0636,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2017,
+    "households": 351,
+    "parking": 1.25,
+    "routeId": "R1",
+    "stopName": "3. 현대타운(버스정류장/망포쌍용앞)",
+    "walkMin": 2,
+    "walkDist": 183,
+    "subwayText": "망포/영통_H1-H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 망포/영통_H1-H3 노선의 '현대타운(버스정류장/망포쌍용앞)' 정류장 반경 183m(도보 2분)에 위치한 351세대(2017년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "20357362",
+      "molit_kw": "영통라온프라이빗",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt45",
+    "name": "영통e-편한세상",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [
+      "영통이편한세상"
+    ],
+    "naverHscpNo": "26008",
+    "lat": 37.2459,
+    "lng": 127.0682,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2007,
+    "households": 230,
+    "parking": 1.12,
+    "routeId": "R1",
+    "stopName": "3. 현대타운(버스정류장/망포쌍용앞)",
+    "walkMin": 7,
+    "walkDist": 519,
+    "subwayText": "망포/영통_H1-H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 망포/영통_H1-H3 노선의 '현대타운(버스정류장/망포쌍용앞)' 정류장 반경 519m(도보 7분)에 위치한 230세대(2007년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "20071582",
+      "molit_kw": "영통e-편한세상",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt46",
+    "name": "행림마을삼성래미안1차",
+    "dong": "화성시 기산동",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "9329",
+    "lat": 37.2226,
+    "lng": 127.0488,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2003,
+    "households": 621,
+    "parking": 1.12,
+    "routeId": "R2",
+    "stopName": "1. SK뷰2차(201동 버스정류장)",
+    "walkMin": 3,
+    "walkDist": 227,
+    "subwayText": "반월동_H3 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 반월동_H3 노선의 'SK뷰2차(201동 버스정류장)' 정류장 반경 227m(도보 3분)에 위치한 621세대(2003년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159510400",
+      "molit_code": "51116",
+      "molit_kw": "삼성래미안1차",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt47",
+    "name": "동수원쌍용스윗닷홈2차",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "11502",
+    "lat": 37.2339,
+    "lng": 127.0533,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2004,
+    "households": 274,
+    "parking": 1.12,
+    "routeId": "R2",
+    "stopName": "3. 이편한세상 112동(버스정류장)",
+    "walkMin": 4,
+    "walkDist": 299,
+    "subwayText": "반월동_H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 반월동_H3 노선의 '이편한세상 112동(버스정류장)' 정류장 반경 299m(도보 4분)에 위치한 274세대(2004년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "253178",
+      "molit_kw": "쌍용스윗닷홈2차",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt48",
+    "name": "반월자이더파크",
+    "dong": "화성시 반월동",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "146651",
+    "lat": 37.2281,
+    "lng": 127.0477,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2016,
+    "households": 468,
+    "parking": 1.25,
+    "routeId": "R2",
+    "stopName": "2. SK뷰1차 정문맞은편(버스정류장)",
+    "walkMin": 4,
+    "walkDist": 322,
+    "subwayText": "반월동_H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 반월동_H3 노선의 'SK뷰1차 정문맞은편(버스정류장)' 정류장 반경 322m(도보 4분)에 위치한 468세대(2016년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159510500",
+      "molit_code": "20335890",
+      "molit_kw": "반월자이더파크",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt49",
+    "name": "행림마을LD삼성래미안2차",
+    "dong": "화성시 반월동",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "10384",
+    "lat": 37.2233,
+    "lng": 127.051,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2004,
+    "households": 264,
+    "parking": 1.12,
+    "routeId": "R2",
+    "stopName": "1. SK뷰2차(201동 버스정류장)",
+    "walkMin": 5,
+    "walkDist": 353,
+    "subwayText": "반월동_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 반월동_H3 노선의 'SK뷰2차(201동 버스정류장)' 정류장 반경 353m(도보 5분)에 위치한 264세대(2004년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159510500",
+      "molit_code": "52370",
+      "molit_kw": "삼성래미안2차",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt50",
+    "name": "영통자이",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [],
+    "naverHscpNo": "131810",
+    "lat": 37.2343,
+    "lng": 127.0549,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2022,
+    "households": 653,
+    "parking": 1.32,
+    "routeId": "R2",
+    "stopName": "3. 이편한세상 112동(버스정류장)",
+    "walkMin": 5,
+    "walkDist": 364,
+    "subwayText": "반월동_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 반월동_H3 노선의 '이편한세상 112동(버스정류장)' 정류장 반경 364m(도보 5분)에 위치한 653세대(2022년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "20439110",
+      "molit_kw": "영통자이",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt51",
+    "name": "신동탄푸르지오",
+    "dong": "화성시 기산동",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [
+      "신동탄"
+    ],
+    "naverHscpNo": "12681",
+    "lat": 37.227,
+    "lng": 127.0443,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2005,
+    "households": 993,
+    "parking": 1.12,
+    "routeId": "R2",
+    "stopName": "1. SK뷰2차(201동 버스정류장)",
+    "walkMin": 5,
+    "walkDist": 400,
+    "subwayText": "반월동_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 반월동_H3 노선의 'SK뷰2차(201동 버스정류장)' 정류장 반경 400m(도보 5분)에 위치한 993세대(2005년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159510400",
+      "molit_code": "449210",
+      "molit_kw": "신동탄푸르지오",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt52",
+    "name": "행복마을참누리에듀파크",
+    "dong": "화성시 기산동",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "23769",
+    "lat": 37.2199,
+    "lng": 127.0495,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2006,
+    "households": 1202,
+    "parking": 1.12,
+    "routeId": "R2",
+    "stopName": "1. SK뷰2차(201동 버스정류장)",
+    "walkMin": 7,
+    "walkDist": 520,
+    "subwayText": "반월동_H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 반월동_H3 노선의 'SK뷰2차(201동 버스정류장)' 정류장 반경 520m(도보 7분)에 위치한 1202세대(2006년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159510400",
+      "molit_code": "20061901",
+      "molit_kw": "행복마을 참누리 에듀파크(101동-113동)",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt53",
+    "name": "힐스테이트서천",
+    "dong": "용인 기흥구 서천동",
+    "primaryArea": "SEOCHEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "109211",
+    "lat": 37.2381,
+    "lng": 127.0713,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2016,
+    "households": 754,
+    "parking": 1.25,
+    "routeId": "R3",
+    "stopName": "2. 두산위브1단지(109동 버스정류장)",
+    "walkMin": 1,
+    "walkDist": 20,
+    "subwayText": "신동탄/서천_H1-H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 신동탄/서천_H1-H3 노선의 '두산위브1단지(109동 버스정류장)' 정류장 반경 20m(도보 1분)에 위치한 754세대(2016년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4146311000",
+      "molit_code": "",
+      "molit_kw": "힐스테이트서천",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt54",
+    "name": "e편한세상영통2차1단지",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [
+      "이편한세상영통2차1단지"
+    ],
+    "naverHscpNo": "109249",
+    "lat": 37.2406,
+    "lng": 127.0663,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2016,
+    "households": 392,
+    "parking": 1.25,
+    "routeId": "R3",
+    "stopName": "1. 신동탄포레자이(102동 맞은편)",
+    "walkMin": 2,
+    "walkDist": 168,
+    "subwayText": "신동탄/서천_H1-H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 신동탄/서천_H1-H3 노선의 '신동탄포레자이(102동 맞은편)' 정류장 반경 168m(도보 2분)에 위치한 392세대(2016년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "",
+      "molit_kw": "e편한세상영통2차(1단지)",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt55",
+    "name": "현대홈타운",
+    "dong": "용인 기흥구 서천동",
+    "primaryArea": "SEOCHEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "9243",
+    "lat": 37.2413,
+    "lng": 127.0679,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2002,
+    "households": 622,
+    "parking": 1.12,
+    "routeId": "R3",
+    "stopName": "1. 신동탄포레자이(102동 맞은편)",
+    "walkMin": 3,
+    "walkDist": 230,
+    "subwayText": "신동탄/서천_H1-H3 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 신동탄/서천_H1-H3 노선의 '신동탄포레자이(102동 맞은편)' 정류장 반경 230m(도보 3분)에 위치한 622세대(2002년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4146311000",
+      "molit_code": "8492",
+      "molit_kw": "현대홈타운",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt56",
+    "name": "래미안영통마크원2단지",
+    "dong": "수원 영통구 신동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [
+      "신동"
+    ],
+    "naverHscpNo": "103518",
+    "lat": 37.246,
+    "lng": 127.0431,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2013,
+    "households": 963,
+    "parking": 1.25,
+    "routeId": "R4",
+    "stopName": "1. 래미안영통마크원 2단지",
+    "walkMin": 1,
+    "walkDist": 91,
+    "subwayText": "망포동_H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 망포동_H3 노선의 '래미안영통마크원 2단지' 정류장 반경 91m(도보 1분)에 위치한 963세대(2013년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710600",
+      "molit_code": "",
+      "molit_kw": "래미안영통마크원2단지",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt57",
+    "name": "영통롯데캐슬엘클래스1단지",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [],
+    "naverHscpNo": "136398",
+    "lat": 37.2401,
+    "lng": 127.0391,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2022,
+    "households": 642,
+    "parking": 1.32,
+    "routeId": "R5",
+    "stopName": "1. 엘클래스 1단지(정문건너편)",
+    "walkMin": 1,
+    "walkDist": 79,
+    "subwayText": "반정아이파크_H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 반정아이파크_H3 노선의 '엘클래스 1단지(정문건너편)' 정류장 반경 79m(도보 1분)에 위치한 642세대(2022년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "",
+      "molit_kw": "영통롯데캐슬엘클래스1단지",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt58",
+    "name": "반정아이파크캐슬5단지",
+    "dong": "화성시 반정동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "SHINYEONGTONG"
+    ],
+    "aliases": [
+      "반정",
+      "반정아이파크"
+    ],
+    "naverHscpNo": "137187",
+    "lat": 37.2377,
+    "lng": 127.041,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2022,
+    "households": 1378,
+    "parking": 1.32,
+    "routeId": "R5",
+    "stopName": "3. 반정아이파크 4단지 413동",
+    "walkMin": 1,
+    "walkDist": 110,
+    "subwayText": "반정아이파크_H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 반정아이파크_H3 노선의 '반정아이파크 4단지 413동' 정류장 반경 110m(도보 1분)에 위치한 1378세대(2022년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159510600",
+      "molit_code": "",
+      "molit_kw": "반정아이파크캐슬5단지",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt59",
+    "name": "영통푸르지오트레센츠",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [],
+    "naverHscpNo": "148799",
+    "lat": 37.2355,
+    "lng": 127.0479,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2025,
+    "households": 796,
+    "parking": 1.32,
+    "routeId": "R5",
+    "stopName": "4. 반정아이파크 5단지 513동",
+    "walkMin": 6,
+    "walkDist": 485,
+    "subwayText": "반정아이파크_H3 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 반정아이파크_H3 노선의 '반정아이파크 5단지 513동' 정류장 반경 485m(도보 6분)에 위치한 796세대(2025년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "",
+      "molit_kw": "영통푸르지오트레센츠",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt60",
+    "name": "망포마을벽산이빌리지",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "8491",
+    "lat": 37.237,
+    "lng": 127.0471,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2002,
+    "households": 344,
+    "parking": 1.12,
+    "routeId": "R5",
+    "stopName": "4. 반정아이파크 5단지 513동",
+    "walkMin": 7,
+    "walkDist": 532,
+    "subwayText": "반정아이파크_H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 반정아이파크_H3 노선의 '반정아이파크 5단지 513동' 정류장 반경 532m(도보 7분)에 위치한 344세대(2002년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "6154",
+      "molit_kw": "망포벽산이빌리지",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt61",
+    "name": "동탄시범다은마을월드메르디앙반도유보라",
+    "dong": "화성시 반송동",
+    "primaryArea": "DONGTAN",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "22065",
+    "lat": 37.2002,
+    "lng": 127.0632,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2007,
+    "households": 1473,
+    "parking": 1.12,
+    "routeId": "R6",
+    "stopName": "3. 새강마을5단지(517동 정류장)",
+    "walkMin": 3,
+    "walkDist": 234,
+    "subwayText": "동탄나루마을_H2/H3 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 동탄나루마을_H2/H3 노선의 '새강마을5단지(517동 정류장)' 정류장 반경 234m(도보 3분)에 위치한 1473세대(2007년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159710200",
+      "molit_code": "",
+      "molit_kw": "동탄시범다은마을월드메르디앙반도유보라",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt62",
+    "name": "서동탄역더샵파크시티",
+    "dong": "수원/화성 (인접동)",
+    "primaryArea": "DONGTAN",
+    "secondaryAreas": [],
+    "aliases": [
+      "서동탄",
+      "외삼미동"
+    ],
+    "naverHscpNo": "115677",
+    "lat": 37.1921,
+    "lng": 127.0637,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2019,
+    "households": 2400,
+    "parking": 1.32,
+    "routeId": "R6",
+    "stopName": "1. 하나로마트(버스정류장)",
+    "walkMin": 4,
+    "walkDist": 333,
+    "subwayText": "동탄나루마을_H2/H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 동탄나루마을_H2/H3 노선의 '하나로마트(버스정류장)' 정류장 반경 333m(도보 4분)에 위치한 2400세대(2019년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4137011100",
+      "molit_code": "20393913",
+      "molit_kw": "서동탄역더샵파크시티",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt63",
+    "name": "동탄시범다은마을우남퍼스트빌",
+    "dong": "화성시 반송동",
+    "primaryArea": "DONGTAN",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "19208",
+    "lat": 37.2001,
+    "lng": 127.0664,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2007,
+    "households": 610,
+    "parking": 1.12,
+    "routeId": "R6",
+    "stopName": "3. 새강마을5단지(517동 정류장)",
+    "walkMin": 5,
+    "walkDist": 403,
+    "subwayText": "동탄나루마을_H2/H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 동탄나루마을_H2/H3 노선의 '새강마을5단지(517동 정류장)' 정류장 반경 403m(도보 5분)에 위치한 610세대(2007년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159710200",
+      "molit_code": "20069760",
+      "molit_kw": "시범다은마을우남퍼스트빌",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt64",
+    "name": "동탄솔빛마을쌍용예가",
+    "dong": "화성시 반송동",
+    "primaryArea": "DONGTAN",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "19672",
+    "lat": 37.1947,
+    "lng": 127.0723,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2007,
+    "households": 938,
+    "parking": 1.12,
+    "routeId": "R6",
+    "stopName": "1. 하나로마트(버스정류장)",
+    "walkMin": 6,
+    "walkDist": 479,
+    "subwayText": "동탄나루마을_H2/H3 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 동탄나루마을_H2/H3 노선의 '하나로마트(버스정류장)' 정류장 반경 479m(도보 6분)에 위치한 938세대(2007년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159710200",
+      "molit_code": "20073182",
+      "molit_kw": "솔빛마을쌍용예가",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt65",
+    "name": "동탄푸른마을모아미래도",
+    "dong": "화성시 능동",
+    "primaryArea": "DONGTAN",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "26219",
+    "lat": 37.2004,
+    "lng": 127.0576,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2008,
+    "households": 926,
+    "parking": 1.12,
+    "routeId": "R6",
+    "stopName": "3. 새강마을5단지(517동 정류장)",
+    "walkMin": 7,
+    "walkDist": 499,
+    "subwayText": "동탄나루마을_H2/H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 동탄나루마을_H2/H3 노선의 '새강마을5단지(517동 정류장)' 정류장 반경 499m(도보 7분)에 위치한 926세대(2008년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159710100",
+      "molit_code": "20095158",
+      "molit_kw": "푸른마을모아미래도",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt66",
+    "name": "동탄나루마을한화꿈에그린우림필유",
+    "dong": "화성시 반송동",
+    "primaryArea": "DONGTAN",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "19675",
+    "lat": 37.1913,
+    "lng": 127.0724,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2007,
+    "households": 724,
+    "parking": 1.12,
+    "routeId": "R6",
+    "stopName": "1. 하나로마트(버스정류장)",
+    "walkMin": 7,
+    "walkDist": 507,
+    "subwayText": "동탄나루마을_H2/H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] (근거리) 동탄나루마을_H2/H3 노선의 '하나로마트(버스정류장)' 정류장 반경 507m(도보 7분)에 위치한 724세대(2007년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159710200",
+      "molit_code": "20073185",
+      "molit_kw": "나루마을한화꿈에그린",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt67",
+    "name": "삼성",
+    "dong": "수원 팔달구 인계동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1832",
+    "lat": 37.2723,
+    "lng": 127.0367,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1996,
+    "households": 582,
+    "parking": 0.85,
+    "routeId": "R7",
+    "stopName": "1. 수원청소년문화센터",
+    "walkMin": 1,
+    "walkDist": 75,
+    "subwayText": "인계동청소년문화센터_H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] 인계동청소년문화센터_H3 노선의 '수원청소년문화센터' 정류장 반경 75m(도보 1분)에 위치한 582세대(1996년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111514100",
+      "molit_code": "6005",
+      "molit_kw": "삼성",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt68",
+    "name": "우성",
+    "dong": "수원 영통구 매탄동",
+    "primaryArea": "MAETAN",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "2584",
+    "lat": 37.2732,
+    "lng": 127.038,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1998,
+    "households": 230,
+    "parking": 0.85,
+    "routeId": "R7",
+    "stopName": "1. 수원청소년문화센터",
+    "walkMin": 2,
+    "walkDist": 168,
+    "subwayText": "인계동청소년문화센터_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 인계동청소년문화센터_H3 노선의 '수원청소년문화센터' 정류장 반경 168m(도보 2분)에 위치한 230세대(1998년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710100",
+      "molit_code": "6035",
+      "molit_kw": "우성",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt69",
+    "name": "한화꿈에그린파크(주상복합)",
+    "dong": "수원 팔달구 인계동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "27677",
+    "lat": 37.2602,
+    "lng": 127.0345,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2010,
+    "households": 212,
+    "parking": 1.25,
+    "routeId": "R7",
+    "stopName": "4. 인계동갤러리아맞은편",
+    "walkMin": 4,
+    "walkDist": 293,
+    "subwayText": "인계동청소년문화센터_H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 인계동청소년문화센터_H3 노선의 '인계동갤러리아맞은편' 정류장 반경 293m(도보 4분)에 위치한 212세대(2010년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111514100",
+      "molit_code": "20126611",
+      "molit_kw": "한화꿈에그린파크",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt70",
+    "name": "신안풍림",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1763",
+    "lat": 37.254,
+    "lng": 127.0337,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1996,
+    "households": 552,
+    "parking": 0.85,
+    "routeId": "R7",
+    "stopName": "5. 인계동트윈파크맞은편(횡단보도)",
+    "walkMin": 5,
+    "walkDist": 354,
+    "subwayText": "인계동청소년문화센터_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 인계동청소년문화센터_H3 노선의 '인계동트윈파크맞은편(횡단보도)' 정류장 반경 354m(도보 5분)에 위치한 552세대(1996년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6080",
+      "molit_kw": "신안풍림",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt71",
+    "name": "현대힐스테이트",
+    "dong": "수원 영통구 매탄동",
+    "primaryArea": "MAETAN",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "13698",
+    "lat": 37.271,
+    "lng": 127.0396,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2006,
+    "households": 2328,
+    "parking": 1.12,
+    "routeId": "R7",
+    "stopName": "1. 수원청소년문화센터",
+    "walkMin": 5,
+    "walkDist": 364,
+    "subwayText": "인계동청소년문화센터_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 인계동청소년문화센터_H3 노선의 '수원청소년문화센터' 정류장 반경 364m(도보 5분)에 위치한 2328세대(2006년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710100",
+      "molit_code": "20022714",
+      "molit_kw": "현대힐스테이트",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt72",
+    "name": "선경1차",
+    "dong": "수원 팔달구 인계동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1833",
+    "lat": 37.2762,
+    "lng": 127.0365,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1993,
+    "households": 360,
+    "parking": 0.85,
+    "routeId": "R7",
+    "stopName": "1. 수원청소년문화센터",
+    "walkMin": 5,
+    "walkDist": 369,
+    "subwayText": "인계동청소년문화센터_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 인계동청소년문화센터_H3 노선의 '수원청소년문화센터' 정류장 반경 369m(도보 5분)에 위치한 360세대(1993년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111514100",
+      "molit_code": "6007",
+      "molit_kw": "선경1",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt73",
+    "name": "수원인계동문굿모닝힐",
+    "dong": "수원 팔달구 인계동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "120222",
+    "lat": 37.2757,
+    "lng": 127.039,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2020,
+    "households": 298,
+    "parking": 1.32,
+    "routeId": "R7",
+    "stopName": "1. 수원청소년문화센터",
+    "walkMin": 5,
+    "walkDist": 399,
+    "subwayText": "인계동청소년문화센터_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 인계동청소년문화센터_H3 노선의 '수원청소년문화센터' 정류장 반경 399m(도보 5분)에 위치한 298세대(2020년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111514100",
+      "molit_code": "20414668",
+      "molit_kw": "수원인계동동문굿모닝힐아파트",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt74",
+    "name": "수정",
+    "dong": "수원 팔달구 인계동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1834",
+    "lat": 37.2733,
+    "lng": 127.0307,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2009,
+    "households": 166,
+    "parking": 1.12,
+    "routeId": "R7",
+    "stopName": "1. 수원청소년문화센터",
+    "walkMin": 7,
+    "walkDist": 493,
+    "subwayText": "인계동청소년문화센터_H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 인계동청소년문화센터_H3 노선의 '수원청소년문화센터' 정류장 반경 493m(도보 7분)에 위치한 166세대(2009년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111514100",
+      "molit_code": "6011",
+      "molit_kw": "수정",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt75",
+    "name": "한일베라체에코플러스",
+    "dong": "수원 팔달구 우만동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "127743",
+    "lat": 37.2769,
+    "lng": 127.0386,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2022,
+    "households": 202,
+    "parking": 1.32,
+    "routeId": "R7",
+    "stopName": "1. 수원청소년문화센터",
+    "walkMin": 7,
+    "walkDist": 496,
+    "subwayText": "인계동청소년문화센터_H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 인계동청소년문화센터_H3 노선의 '수원청소년문화센터' 정류장 반경 496m(도보 7분)에 위치한 202세대(2022년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111514000",
+      "molit_code": "20437507",
+      "molit_kw": "한일베라체에코플러스",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt76",
+    "name": "선경",
+    "dong": "수원 팔달구 우만동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1816",
+    "lat": 37.2765,
+    "lng": 127.04,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1995,
+    "households": 372,
+    "parking": 0.85,
+    "routeId": "R7",
+    "stopName": "1. 수원청소년문화센터",
+    "walkMin": 7,
+    "walkDist": 526,
+    "subwayText": "인계동청소년문화센터_H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 인계동청소년문화센터_H3 노선의 '수원청소년문화센터' 정류장 반경 526m(도보 7분)에 위치한 372세대(1995년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111514000",
+      "molit_code": "5995",
+      "molit_kw": "선경",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt77",
+    "name": "광교에듀포레",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "140889",
+    "lat": 37.2837,
+    "lng": 127.0532,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2014,
+    "households": 224,
+    "parking": 1.25,
+    "routeId": "R8",
+    "stopName": "5. 광교자연앤자이3단지5303동",
+    "walkMin": 1,
+    "walkDist": 67,
+    "subwayText": "광교이편한세상_H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교이편한세상_H3 노선의 '광교자연앤자이3단지5303동' 정류장 반경 67m(도보 1분)에 위치한 224세대(2014년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "20294735",
+      "molit_kw": "광교에듀포레",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt78",
+    "name": "광교e편한세상2차",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [
+      "광교이편한세상2차"
+    ],
+    "naverHscpNo": "102119",
+    "lat": 37.2917,
+    "lng": 127.0542,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2011,
+    "households": 442,
+    "parking": 1.25,
+    "routeId": "R8",
+    "stopName": "1. 광교이편한세상",
+    "walkMin": 2,
+    "walkDist": 146,
+    "subwayText": "광교이편한세상_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교이편한세상_H3 노선의 '광교이편한세상' 정류장 반경 146m(도보 2분)에 위치한 442세대(2011년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "",
+      "molit_kw": "광교2차e편한세상",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt79",
+    "name": "광교센트럴뷰",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "138183",
+    "lat": 37.2891,
+    "lng": 127.059,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2013,
+    "households": 701,
+    "parking": 1.25,
+    "routeId": "R8",
+    "stopName": "2. 광교오드/래미안(버스정류장)",
+    "walkMin": 2,
+    "walkDist": 169,
+    "subwayText": "광교이편한세상_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교이편한세상_H3 노선의 '광교오드/래미안(버스정류장)' 정류장 반경 169m(도보 2분)에 위치한 701세대(2013년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "20277274",
+      "molit_kw": "광교센트럴뷰",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt80",
+    "name": "래미안광교",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "100607",
+    "lat": 37.2912,
+    "lng": 127.0614,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2012,
+    "households": 629,
+    "parking": 1.25,
+    "routeId": "R8",
+    "stopName": "2. 광교오드/래미안(버스정류장)",
+    "walkMin": 2,
+    "walkDist": 170,
+    "subwayText": "광교이편한세상_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교이편한세상_H3 노선의 '광교오드/래미안(버스정류장)' 정류장 반경 170m(도보 2분)에 위치한 629세대(2012년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "20150776",
+      "molit_kw": "래미안광교",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt81",
+    "name": "광교더포레스트",
+    "dong": "수원 영통구 하동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "137233",
+    "lat": 37.2893,
+    "lng": 127.0634,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2013,
+    "households": 1702,
+    "parking": 1.25,
+    "routeId": "R8",
+    "stopName": "3. 광교레이크오피스텔103동(버스정류장)",
+    "walkMin": 2,
+    "walkDist": 184,
+    "subwayText": "광교이편한세상_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교이편한세상_H3 노선의 '광교레이크오피스텔103동(버스정류장)' 정류장 반경 184m(도보 2분)에 위치한 1702세대(2013년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710400",
+      "molit_code": "",
+      "molit_kw": "광교더포레스트",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt82",
+    "name": "힐스테이트광교중앙역퍼스트(주상복합)",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "143963",
+    "lat": 37.2892,
+    "lng": 127.0517,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2024,
+    "households": 211,
+    "parking": 1.32,
+    "routeId": "R8",
+    "stopName": "6. 광교자연앤힐스테이트5414동",
+    "walkMin": 3,
+    "walkDist": 253,
+    "subwayText": "광교이편한세상_H3 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교이편한세상_H3 노선의 '광교자연앤힐스테이트5414동' 정류장 반경 253m(도보 3분)에 위치한 211세대(2024년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "20452829",
+      "molit_kw": "힐스테이트광교중앙역퍼스트",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt83",
+    "name": "힐스테이트광교(주상복합)",
+    "dong": "수원 영통구 하동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "109525",
+    "lat": 37.2855,
+    "lng": 127.0641,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2018,
+    "households": 928,
+    "parking": 1.32,
+    "routeId": "R8",
+    "stopName": "3. 광교레이크오피스텔103동(버스정류장)",
+    "walkMin": 3,
+    "walkDist": 259,
+    "subwayText": "광교이편한세상_H3 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교이편한세상_H3 노선의 '광교레이크오피스텔103동(버스정류장)' 정류장 반경 259m(도보 3분)에 위치한 928세대(2018년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710400",
+      "molit_code": "20367641",
+      "molit_kw": "힐스테이트광교",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt84",
+    "name": "한효",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1772",
+    "lat": 37.2545,
+    "lng": 127.0248,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1991,
+    "households": 240,
+    "parking": 0.85,
+    "routeId": "R9",
+    "stopName": "4. 수원권선시장(새마을금고)",
+    "walkMin": 1,
+    "walkDist": 95,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '수원권선시장(새마을금고)' 정류장 반경 95m(도보 1분)에 위치한 240세대(1991년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6088",
+      "molit_kw": "한효",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt85",
+    "name": "망포역아이파크",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3628",
+    "lat": 37.244,
+    "lng": 127.057,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2002,
+    "households": 554,
+    "parking": 1.12,
+    "routeId": "R9",
+    "stopName": "7. 망포역3번출구방향(그대가프리미어110동후문앞)",
+    "walkMin": 1,
+    "walkDist": 98,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '망포역3번출구방향(그대가프리미어110동후문앞)' 정류장 반경 98m(도보 1분)에 위치한 554세대(2002년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "6153",
+      "molit_kw": "망포역아이파크",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt86",
+    "name": "인계한양수자인(주상복합)",
+    "dong": "수원 팔달구 인계동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "115681",
+    "lat": 37.276,
+    "lng": 127.0255,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2019,
+    "households": 279,
+    "parking": 1.32,
+    "routeId": "R9",
+    "stopName": "2. 수원성빈센트병원(강남여성병원앞)",
+    "walkMin": 2,
+    "walkDist": 168,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '수원성빈센트병원(강남여성병원앞)' 정류장 반경 168m(도보 2분)에 위치한 279세대(2019년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111514100",
+      "molit_code": "20386458",
+      "molit_kw": "인계한양수자인",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt87",
+    "name": "신영통현대1단지",
+    "dong": "화성시 반월동",
+    "primaryArea": "SHINYEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3725",
+    "lat": 37.2334,
+    "lng": 127.0618,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2001,
+    "households": 896,
+    "parking": 0.85,
+    "routeId": "R9",
+    "stopName": "11. 신영통타이어뱅크",
+    "walkMin": 2,
+    "walkDist": 176,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '신영통타이어뱅크' 정류장 반경 176m(도보 2분)에 위치한 896세대(2001년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4159510500",
+      "molit_code": "",
+      "molit_kw": "신영통현대1차",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt88",
+    "name": "한양수자인에듀파크",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "105153",
+    "lat": 37.2405,
+    "lng": 127.0573,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2013,
+    "households": 530,
+    "parking": 1.25,
+    "routeId": "R9",
+    "stopName": "8. 태장초교사거리(스타프라움)",
+    "walkMin": 3,
+    "walkDist": 228,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '태장초교사거리(스타프라움)' 정류장 반경 228m(도보 3분)에 위치한 530세대(2013년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "20278271",
+      "molit_kw": "한양수자인",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt89",
+    "name": "삼정라츠",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "26625",
+    "lat": 37.2385,
+    "lng": 127.0612,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2008,
+    "households": 185,
+    "parking": 1.12,
+    "routeId": "R9",
+    "stopName": "10. 신영통현대아파트(이마트에브리데이앞)",
+    "walkMin": 4,
+    "walkDist": 267,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '신영통현대아파트(이마트에브리데이앞)' 정류장 반경 267m(도보 4분)에 위치한 185세대(2008년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "20100801",
+      "molit_kw": "삼정라츠",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt90",
+    "name": "힐스테이트영통",
+    "dong": "수원 영통구 망포동",
+    "primaryArea": "MANGPO",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [],
+    "naverHscpNo": "109412",
+    "lat": 37.2432,
+    "lng": 127.049,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2017,
+    "households": 2140,
+    "parking": 1.25,
+    "routeId": "R9",
+    "stopName": "6. 아이파크캐슬1단지116동(버스정류장)",
+    "walkMin": 4,
+    "walkDist": 327,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '아이파크캐슬1단지116동(버스정류장)' 정류장 반경 327m(도보 4분)에 위치한 2140세대(2017년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710700",
+      "molit_code": "20356741",
+      "molit_kw": "힐스테이트영통",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt91",
+    "name": "수원성중흥S-클래스",
+    "dong": "수원 팔달구 지동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "155738",
+    "lat": 37.2769,
+    "lng": 127.0219,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2026,
+    "households": 1154,
+    "parking": 1.32,
+    "routeId": "R9",
+    "stopName": "1. 남문녹산문고",
+    "walkMin": 5,
+    "walkDist": 342,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '남문녹산문고' 정류장 반경 342m(도보 5분)에 위치한 1154세대(2026년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111513900",
+      "molit_code": "20459022",
+      "molit_kw": "수원성중흥S-클래스",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt92",
+    "name": "신명",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1760",
+    "lat": 37.254,
+    "lng": 127.0216,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1994,
+    "households": 156,
+    "parking": 0.85,
+    "routeId": "R9",
+    "stopName": "4. 수원권선시장(새마을금고)",
+    "walkMin": 5,
+    "walkDist": 353,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '수원권선시장(새마을금고)' 정류장 반경 353m(도보 5분)에 위치한 156세대(1994년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6079",
+      "molit_kw": "신명",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt93",
+    "name": "삼천리권선2차",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1759",
+    "lat": 37.2519,
+    "lng": 127.0241,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1996,
+    "households": 546,
+    "parking": 0.85,
+    "routeId": "R9",
+    "stopName": "4. 수원권선시장(새마을금고)",
+    "walkMin": 5,
+    "walkDist": 391,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '수원권선시장(새마을금고)' 정류장 반경 391m(도보 5분)에 위치한 546세대(1996년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "",
+      "molit_kw": "삼천리2차",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt94",
+    "name": "성지",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1761",
+    "lat": 37.2523,
+    "lng": 127.0223,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1994,
+    "households": 650,
+    "parking": 0.85,
+    "routeId": "R9",
+    "stopName": "4. 수원권선시장(새마을금고)",
+    "walkMin": 6,
+    "walkDist": 421,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '수원권선시장(새마을금고)' 정류장 반경 421m(도보 6분)에 위치한 650세대(1994년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6077",
+      "molit_kw": "성지",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt95",
+    "name": "인계극동스타클래스",
+    "dong": "수원 팔달구 인계동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "27120",
+    "lat": 37.2733,
+    "lng": 127.0299,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2009,
+    "households": 165,
+    "parking": 1.12,
+    "routeId": "R9",
+    "stopName": "2. 수원성빈센트병원(강남여성병원앞)",
+    "walkMin": 6,
+    "walkDist": 457,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '수원성빈센트병원(강남여성병원앞)' 정류장 반경 457m(도보 6분)에 위치한 165세대(2009년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111514100",
+      "molit_code": "20119481",
+      "molit_kw": "인계극동스타클래스아파트",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt96",
+    "name": "권선한양",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1771",
+    "lat": 37.2525,
+    "lng": 127.021,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1994,
+    "households": 664,
+    "parking": 0.85,
+    "routeId": "R9",
+    "stopName": "4. 수원권선시장(새마을금고)",
+    "walkMin": 6,
+    "walkDist": 481,
+    "subwayText": "남문/남수원/망포_K1-H3 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] 남문/남수원/망포_K1-H3 노선의 '수원권선시장(새마을금고)' 정류장 반경 481m(도보 6분)에 위치한 664세대(1994년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6087",
+      "molit_kw": "한양",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt97",
+    "name": "광교더샵(주상복합)",
+    "dong": "수원 영통구 원천동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "110726",
+    "lat": 37.2715,
+    "lng": 127.062,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2018,
+    "households": 686,
+    "parking": 1.32,
+    "routeId": "R10",
+    "stopName": "3. 광교아이파크103동맞은편(버스정류장)",
+    "walkMin": 2,
+    "walkDist": 167,
+    "subwayText": "광교호수중흥S클래스_H3-H2 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교호수중흥S클래스_H3-H2 노선의 '광교아이파크103동맞은편(버스정류장)' 정류장 반경 167m(도보 2분)에 위치한 686세대(2018년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710200",
+      "molit_code": "20374305",
+      "molit_kw": "광교더샵",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt98",
+    "name": "성일(1199)",
+    "dong": "수원 영통구 매탄동",
+    "primaryArea": "MAETAN",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1795",
+    "lat": 37.271,
+    "lng": 127.0562,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1992,
+    "households": 850,
+    "parking": 0.85,
+    "routeId": "R10",
+    "stopName": "2. 광교호반베르디움1002동(횡단보도)",
+    "walkMin": 4,
+    "walkDist": 312,
+    "subwayText": "광교호수중흥S클래스_H3-H2 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교호수중흥S클래스_H3-H2 노선의 '광교호반베르디움1002동(횡단보도)' 정류장 반경 312m(도보 4분)에 위치한 850세대(1992년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710100",
+      "molit_code": "6036",
+      "molit_kw": "원천성일",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt99",
+    "name": "원천레이크파크",
+    "dong": "수원 영통구 원천동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "9075",
+    "lat": 37.2682,
+    "lng": 127.0613,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1999,
+    "households": 1835,
+    "parking": 0.85,
+    "routeId": "R10",
+    "stopName": "3. 광교아이파크103동맞은편(버스정류장)",
+    "walkMin": 7,
+    "walkDist": 504,
+    "subwayText": "광교호수중흥S클래스_H3-H2 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교호수중흥S클래스_H3-H2 노선의 '광교아이파크103동맞은편(버스정류장)' 정류장 반경 504m(도보 7분)에 위치한 1835세대(1999년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710200",
+      "molit_code": "6050",
+      "molit_kw": "원천레이크파크",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt100",
+    "name": "매탄e-편한세상",
+    "dong": "수원 영통구 매탄동",
+    "primaryArea": "MAETAN",
+    "secondaryAreas": [],
+    "aliases": [
+      "매탄이편한세상"
+    ],
+    "naverHscpNo": "100273",
+    "lat": 37.2697,
+    "lng": 127.0535,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2010,
+    "households": 580,
+    "parking": 1.25,
+    "routeId": "R10",
+    "stopName": "2. 광교호반베르디움1002동(횡단보도)",
+    "walkMin": 7,
+    "walkDist": 518,
+    "subwayText": "광교호수중흥S클래스_H3-H2 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교호수중흥S클래스_H3-H2 노선의 '광교호반베르디움1002동(횡단보도)' 정류장 반경 518m(도보 7분)에 위치한 580세대(2010년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710100",
+      "molit_code": "20128552",
+      "molit_kw": "e-편한세상",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt101",
+    "name": "한국1차",
+    "dong": "수원 영통구 매탄동",
+    "primaryArea": "MAETAN",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1793",
+    "lat": 37.2691,
+    "lng": 127.0564,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1994,
+    "households": 496,
+    "parking": 0.85,
+    "routeId": "R10",
+    "stopName": "2. 광교호반베르디움1002동(횡단보도)",
+    "walkMin": 7,
+    "walkDist": 527,
+    "subwayText": "광교호수중흥S클래스_H3-H2 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교호수중흥S클래스_H3-H2 노선의 '광교호반베르디움1002동(횡단보도)' 정류장 반경 527m(도보 7분)에 위치한 496세대(1994년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710100",
+      "molit_code": "6042",
+      "molit_kw": "한국1",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt102",
+    "name": "광교한양수자인",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "103072",
+    "lat": 37.3045,
+    "lng": 127.0489,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2011,
+    "households": 214,
+    "parking": 1.25,
+    "routeId": "R11",
+    "stopName": "4. 광교한양수자인8201동(버스정류장)",
+    "walkMin": 1,
+    "walkDist": 74,
+    "subwayText": "광교휴먼시아_H3-H2 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교휴먼시아_H3-H2 노선의 '광교한양수자인8201동(버스정류장)' 정류장 반경 74m(도보 1분)에 위치한 214세대(2011년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "20141517",
+      "molit_kw": "광교한양수자인",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt103",
+    "name": "광교호반베르디움(1184)",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "102624",
+    "lat": 37.3036,
+    "lng": 127.0499,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2011,
+    "households": 555,
+    "parking": 1.25,
+    "routeId": "R11",
+    "stopName": "4. 광교한양수자인8201동(버스정류장)",
+    "walkMin": 3,
+    "walkDist": 202,
+    "subwayText": "광교휴먼시아_H3-H2 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교휴먼시아_H3-H2 노선의 '광교한양수자인8201동(버스정류장)' 정류장 반경 202m(도보 3분)에 위치한 555세대(2011년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "",
+      "molit_kw": "광교호반베르디움",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt104",
+    "name": "광교경남아너스빌",
+    "dong": "용인 수지구 상현동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "101239",
+    "lat": 37.2976,
+    "lng": 127.0671,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2011,
+    "households": 700,
+    "parking": 1.25,
+    "routeId": "R11",
+    "stopName": "2. 광교상록자이(엘리치안빌딩앞)",
+    "walkMin": 3,
+    "walkDist": 221,
+    "subwayText": "광교휴먼시아_H3-H2 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교휴먼시아_H3-H2 노선의 '광교상록자이(엘리치안빌딩앞)' 정류장 반경 221m(도보 3분)에 위치한 700세대(2011년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4146510700",
+      "molit_code": "20146660",
+      "molit_kw": "광교경남아너스빌",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt105",
+    "name": "광교해모로",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "103034",
+    "lat": 37.3071,
+    "lng": 127.0533,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2011,
+    "households": 466,
+    "parking": 1.25,
+    "routeId": "R11",
+    "stopName": "5. 광교호반베르디움트라엘8108동(버스정류장)",
+    "walkMin": 4,
+    "walkDist": 297,
+    "subwayText": "광교휴먼시아_H3-H2 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교휴먼시아_H3-H2 노선의 '광교호반베르디움트라엘8108동(버스정류장)' 정류장 반경 297m(도보 4분)에 위치한 466세대(2011년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "20144105",
+      "molit_kw": "광교 해모로 아파트",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt106",
+    "name": "광교더힐",
+    "dong": "용인 수지구 상현동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "137232",
+    "lat": 37.2978,
+    "lng": 127.0644,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2014,
+    "households": 672,
+    "parking": 1.25,
+    "routeId": "R11",
+    "stopName": "2. 광교상록자이(엘리치안빌딩앞)",
+    "walkMin": 6,
+    "walkDist": 446,
+    "subwayText": "광교휴먼시아_H3-H2 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교휴먼시아_H3-H2 노선의 '광교상록자이(엘리치안빌딩앞)' 정류장 반경 446m(도보 6분)에 위치한 672세대(2014년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4146510700",
+      "molit_code": "20285691",
+      "molit_kw": "광교더힐",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt107",
+    "name": "광교역참누리포레스트",
+    "dong": "수원 영통구 이의동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "107650",
+    "lat": 37.3023,
+    "lng": 127.0393,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2015,
+    "households": 356,
+    "parking": 1.25,
+    "routeId": "R11",
+    "stopName": "3. 경기대후문(광교한신교회)",
+    "walkMin": 6,
+    "walkDist": 484,
+    "subwayText": "광교휴먼시아_H3-H2 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교휴먼시아_H3-H2 노선의 '경기대후문(광교한신교회)' 정류장 반경 484m(도보 6분)에 위치한 356세대(2015년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710300",
+      "molit_code": "20323287",
+      "molit_kw": "광교역참누리포레스트",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt108",
+    "name": "광교호수마을호반써밋",
+    "dong": "수원 영통구 하동",
+    "primaryArea": "GWANGGYO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "101301",
+    "lat": 37.2908,
+    "lng": 127.0729,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2011,
+    "households": 1188,
+    "parking": 1.25,
+    "routeId": "R11",
+    "stopName": "1. 광교휴먼시아(버스정류장)",
+    "walkMin": 7,
+    "walkDist": 500,
+    "subwayText": "광교휴먼시아_H3-H2 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 광교휴먼시아_H3-H2 노선의 '광교휴먼시아(버스정류장)' 정류장 반경 500m(도보 7분)에 위치한 1188세대(2011년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710400",
+      "molit_code": "20143603",
+      "molit_kw": "광교호수마을호반써밋",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt109",
+    "name": "인계파밀리에",
+    "dong": "수원 팔달구 인계동",
+    "primaryArea": "INGYE",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "26276",
+    "lat": 37.2705,
+    "lng": 127.0227,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2009,
+    "households": 431,
+    "parking": 1.12,
+    "routeId": "R12",
+    "stopName": "1. 매교역푸르지오107동(버스정류장)",
+    "walkMin": 2,
+    "walkDist": 114,
+    "subwayText": "인계파밀리에_H3-H2 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 인계파밀리에_H3-H2 노선의 '매교역푸르지오107동(버스정류장)' 정류장 반경 114m(도보 2분)에 위치한 431세대(2009년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111514100",
+      "molit_code": "20118648",
+      "molit_kw": "인계파밀리에",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt110",
+    "name": "현대(1240)",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "11986",
+    "lat": 37.2494,
+    "lng": 127.0374,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1996,
+    "households": 809,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "2. 수원대림아파트221동(현대아파트311동맞은편)",
+    "walkMin": 1,
+    "walkDist": 93,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '수원대림아파트221동(현대아파트311동맞은편)' 정류장 반경 93m(도보 1분)에 위치한 809세대(1996년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6090",
+      "molit_kw": "현대3",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt111",
+    "name": "권선3주공1단지",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3625",
+    "lat": 37.2484,
+    "lng": 127.0341,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2001,
+    "households": 397,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "1. 권선동우남1차125동",
+    "walkMin": 1,
+    "walkDist": 104,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '권선동우남1차125동' 정류장 반경 104m(도보 1분)에 위치한 397세대(2001년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "12143289",
+      "molit_kw": "권선3지구주공1단지",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt112",
+    "name": "대림",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "9284",
+    "lat": 37.2477,
+    "lng": 127.038,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2001,
+    "households": 322,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "2. 수원대림아파트221동(현대아파트311동맞은편)",
+    "walkMin": 2,
+    "walkDist": 114,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '수원대림아파트221동(현대아파트311동맞은편)' 정류장 반경 114m(도보 2분)에 위치한 322세대(2001년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6063",
+      "molit_kw": "대림",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt113",
+    "name": "우남2차",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "9676",
+    "lat": 37.2478,
+    "lng": 127.0366,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2000,
+    "households": 179,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "2. 수원대림아파트221동(현대아파트311동맞은편)",
+    "walkMin": 2,
+    "walkDist": 117,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '수원대림아파트221동(현대아파트311동맞은편)' 정류장 반경 117m(도보 2분)에 위치한 179세대(2000년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "50180",
+      "molit_kw": "우남2",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt114",
+    "name": "권선대우",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "8843",
+    "lat": 37.2491,
+    "lng": 127.0387,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2000,
+    "households": 358,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "2. 수원대림아파트221동(현대아파트311동맞은편)",
+    "walkMin": 2,
+    "walkDist": 129,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '수원대림아파트221동(현대아파트311동맞은편)' 정류장 반경 129m(도보 2분)에 위치한 358세대(2000년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6056",
+      "molit_kw": "권선대우",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt115",
+    "name": "벽산",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1754",
+    "lat": 37.2507,
+    "lng": 127.033,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1996,
+    "households": 368,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "1. 권선동우남1차125동",
+    "walkMin": 2,
+    "walkDist": 165,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '권선동우남1차125동' 정류장 반경 165m(도보 2분)에 위치한 368세대(1996년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6074",
+      "molit_kw": "삼호벽산",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt116",
+    "name": "권선3지구상록5단지",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3624",
+    "lat": 37.2499,
+    "lng": 127.0364,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2001,
+    "households": 256,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "2. 수원대림아파트221동(현대아파트311동맞은편)",
+    "walkMin": 2,
+    "walkDist": 170,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '수원대림아파트221동(현대아파트311동맞은편)' 정류장 반경 170m(도보 2분)에 위치한 256세대(2001년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6075",
+      "molit_kw": "상록5단지",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt117",
+    "name": "우남1차",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "9675",
+    "lat": 37.2473,
+    "lng": 127.0336,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2002,
+    "households": 290,
+    "parking": 1.12,
+    "routeId": "R13",
+    "stopName": "1. 권선동우남1차125동",
+    "walkMin": 3,
+    "walkDist": 218,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '권선동우남1차125동' 정류장 반경 218m(도보 3분)에 위치한 290세대(2002년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6083",
+      "molit_kw": "우남1",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt118",
+    "name": "권선상록3단지",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3623",
+    "lat": 37.2508,
+    "lng": 127.0384,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2001,
+    "households": 468,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "2. 수원대림아파트221동(현대아파트311동맞은편)",
+    "walkMin": 3,
+    "walkDist": 258,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '수원대림아파트221동(현대아파트311동맞은편)' 정류장 반경 258m(도보 3분)에 위치한 468세대(2001년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6076",
+      "molit_kw": "상록3단지",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt119",
+    "name": "매탄권선역리버파크",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "10594",
+    "lat": 37.2502,
+    "lng": 127.0396,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2001,
+    "households": 582,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "2. 수원대림아파트221동(현대아파트311동맞은편)",
+    "walkMin": 4,
+    "walkDist": 266,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '수원대림아파트221동(현대아파트311동맞은편)' 정류장 반경 266m(도보 4분)에 위치한 582세대(2001년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6055",
+      "molit_kw": "매탄권선역리버파크",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt120",
+    "name": "벽산한성",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1755",
+    "lat": 37.2499,
+    "lng": 127.0303,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1995,
+    "households": 562,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "1. 권선동우남1차125동",
+    "walkMin": 4,
+    "walkDist": 309,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '권선동우남1차125동' 정류장 반경 309m(도보 4분)에 위치한 562세대(1995년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6069",
+      "molit_kw": "벽산",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt121",
+    "name": "수원아이파크시티7단지",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "109075",
+    "lat": 37.2467,
+    "lng": 127.0303,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2016,
+    "households": 1596,
+    "parking": 1.25,
+    "routeId": "R13",
+    "stopName": "1. 권선동우남1차125동",
+    "walkMin": 6,
+    "walkDist": 418,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '권선동우남1차125동' 정류장 반경 418m(도보 6분)에 위치한 1596세대(2016년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "",
+      "molit_kw": "수원아이파크시티7단지",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt122",
+    "name": "보성,유원",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1766",
+    "lat": 37.2491,
+    "lng": 127.0281,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1996,
+    "households": 1200,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "1. 권선동우남1차125동",
+    "walkMin": 7,
+    "walkDist": 497,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '권선동우남1차125동' 정류장 반경 497m(도보 7분)에 위치한 1200세대(1996년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6070",
+      "molit_kw": "보성,유원",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt123",
+    "name": "신우",
+    "dong": "수원 권선구 권선동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1764",
+    "lat": 37.2513,
+    "lng": 127.0285,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1996,
+    "households": 518,
+    "parking": 0.85,
+    "routeId": "R13",
+    "stopName": "1. 권선동우남1차125동",
+    "walkMin": 7,
+    "walkDist": 511,
+    "subwayText": "권선우남아파트125동_H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 권선우남아파트125동_H3 노선의 '권선동우남1차125동' 정류장 반경 511m(도보 7분)에 위치한 518세대(1996년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313700",
+      "molit_code": "6081",
+      "molit_kw": "신우",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt124",
+    "name": "권선신일유토빌",
+    "dong": "수원 권선구 곡반정동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "103565",
+    "lat": 37.2402,
+    "lng": 127.0299,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2013,
+    "households": 243,
+    "parking": 1.25,
+    "routeId": "R14",
+    "stopName": "1. 하늘채더퍼스트205동(버스정류장)",
+    "walkMin": 3,
+    "walkDist": 221,
+    "subwayText": "수원곡반정동_H1-H3 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] (통근) 수원곡반정동_H1-H3 노선의 '하늘채더퍼스트205동(버스정류장)' 정류장 반경 221m(도보 3분)에 위치한 243세대(2013년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313600",
+      "molit_code": "20174671",
+      "molit_kw": "권선신일유토빌",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt125",
+    "name": "곡반정현대아이파크",
+    "dong": "수원 권선구 곡반정동",
+    "primaryArea": "GWONSEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3622",
+    "lat": 37.237,
+    "lng": 127.0278,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2002,
+    "households": 484,
+    "parking": 1.12,
+    "routeId": "R14",
+    "stopName": "1. 하늘채더퍼스트205동(버스정류장)",
+    "walkMin": 7,
+    "walkDist": 526,
+    "subwayText": "수원곡반정동_H1-H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] (통근) 수원곡반정동_H1-H3 노선의 '하늘채더퍼스트205동(버스정류장)' 정류장 반경 526m(도보 7분)에 위치한 484세대(2002년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111313600",
+      "molit_code": "6093",
+      "molit_kw": "수원곡반정현대아이파크",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt126",
+    "name": "용인서천효성해링턴플레이스",
+    "dong": "용인 기흥구 서천동",
+    "primaryArea": "SEOCHEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "110641",
+    "lat": 37.2445,
+    "lng": 127.0749,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2017,
+    "households": 458,
+    "parking": 1.25,
+    "routeId": "R15",
+    "stopName": "4. 서천효성헤링턴101동맞은편(중앙빌라)",
+    "walkMin": 1,
+    "walkDist": 80,
+    "subwayText": "청명마을/서천_H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] 청명마을/서천_H3 노선의 '서천효성헤링턴101동맞은편(중앙빌라)' 정류장 반경 80m(도보 1분)에 위치한 458세대(2017년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4146311000",
+      "molit_code": "20358747",
+      "molit_kw": "용인서천효성해링턴플레이스",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt127",
+    "name": "서그내마을SK",
+    "dong": "용인 기흥구 서천동",
+    "primaryArea": "SEOCHEON",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3688",
+    "lat": 37.2443,
+    "lng": 127.0719,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2002,
+    "households": 807,
+    "parking": 1.12,
+    "routeId": "R15",
+    "stopName": "4. 서천효성헤링턴101동맞은편(중앙빌라)",
+    "walkMin": 3,
+    "walkDist": 196,
+    "subwayText": "청명마을/서천_H3 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] 청명마을/서천_H3 노선의 '서천효성헤링턴101동맞은편(중앙빌라)' 정류장 반경 196m(도보 3분)에 위치한 807세대(2002년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4146311000",
+      "molit_code": "8491",
+      "molit_kw": "SK",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt128",
+    "name": "청명마을주공",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1809",
+    "lat": 37.255,
+    "lng": 127.0791,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1997,
+    "households": 946,
+    "parking": 0.85,
+    "routeId": "R15",
+    "stopName": "1. 청명마을(아이디빌딩)",
+    "walkMin": 3,
+    "walkDist": 208,
+    "subwayText": "청명마을/서천_H3 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] 청명마을/서천_H3 노선의 '청명마을(아이디빌딩)' 정류장 반경 208m(도보 3분)에 위치한 946세대(1997년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "",
+      "molit_kw": "청명마을(주공)",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt129",
+    "name": "살구골진덕,서광,성지,동아",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1800",
+    "lat": 37.2482,
+    "lng": 127.0705,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1998,
+    "households": 1248,
+    "parking": 0.85,
+    "routeId": "R15",
+    "stopName": "3. 영일초등학교(지하도입구삼거리)",
+    "walkMin": 4,
+    "walkDist": 335,
+    "subwayText": "청명마을/서천_H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 청명마을/서천_H3 노선의 '영일초등학교(지하도입구삼거리)' 정류장 반경 335m(도보 4분)에 위치한 1248세대(1998년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "6114",
+      "molit_kw": "살구골마을진덕서광성지동아",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt130",
+    "name": "영통로효성해링턴플레이스",
+    "dong": "용인 기흥구 서천동",
+    "primaryArea": "SEOCHEON",
+    "secondaryAreas": [
+      "YEONGTONG"
+    ],
+    "aliases": [],
+    "naverHscpNo": "109883",
+    "lat": 37.2457,
+    "lng": 127.0703,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2017,
+    "households": 640,
+    "parking": 1.25,
+    "routeId": "R15",
+    "stopName": "4. 서천효성헤링턴101동맞은편(중앙빌라)",
+    "walkMin": 5,
+    "walkDist": 348,
+    "subwayText": "청명마을/서천_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 청명마을/서천_H3 노선의 '서천효성헤링턴101동맞은편(중앙빌라)' 정류장 반경 348m(도보 5분)에 위치한 640세대(2017년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4146311000",
+      "molit_code": "20354837",
+      "molit_kw": "영통로효성해링턴플레이스1차",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt131",
+    "name": "현대",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1802",
+    "lat": 37.2499,
+    "lng": 127.0716,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1998,
+    "households": 612,
+    "parking": 0.85,
+    "routeId": "R15",
+    "stopName": "3. 영일초등학교(지하도입구삼거리)",
+    "walkMin": 5,
+    "walkDist": 359,
+    "subwayText": "청명마을/서천_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 청명마을/서천_H3 노선의 '영일초등학교(지하도입구삼거리)' 정류장 반경 359m(도보 5분)에 위치한 612세대(1998년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "6136",
+      "molit_kw": "현대",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt132",
+    "name": "건영1차",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "2490",
+    "lat": 37.2562,
+    "lng": 127.078,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1999,
+    "households": 502,
+    "parking": 0.85,
+    "routeId": "R15",
+    "stopName": "1. 청명마을(아이디빌딩)",
+    "walkMin": 5,
+    "walkDist": 364,
+    "subwayText": "청명마을/서천_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 청명마을/서천_H3 노선의 '청명마을(아이디빌딩)' 정류장 반경 364m(도보 5분)에 위치한 502세대(1999년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "6107",
+      "molit_kw": "건영1차",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt133",
+    "name": "대우",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "12056",
+    "lat": 37.255,
+    "lng": 127.0756,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1998,
+    "households": 492,
+    "parking": 0.85,
+    "routeId": "R15",
+    "stopName": "1. 청명마을(아이디빌딩)",
+    "walkMin": 6,
+    "walkDist": 413,
+    "subwayText": "청명마을/서천_H3 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] 청명마을/서천_H3 노선의 '청명마을(아이디빌딩)' 정류장 반경 413m(도보 6분)에 위치한 492세대(1998년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "",
+      "molit_kw": "청명마을대우",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt134",
+    "name": "벽적골9단지주공",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [
+      "MANGPO"
+    ],
+    "aliases": [],
+    "naverHscpNo": "3991",
+    "lat": 37.2474,
+    "lng": 127.0625,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1999,
+    "households": 1265,
+    "parking": 0.85,
+    "routeId": "R16",
+    "stopName": "3. 벽적골우성8단지826동",
+    "walkMin": 2,
+    "walkDist": 150,
+    "subwayText": "소망프라자/망포_H3(교대조) 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 소망프라자/망포_H3(교대조) 노선의 '벽적골우성8단지826동' 정류장 반경 150m(도보 2분)에 위치한 1265세대(1999년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "",
+      "molit_kw": "벽적골9단지주공",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt135",
+    "name": "삼성,태영",
+    "dong": "수원 영통구 영통동",
+    "primaryArea": "YEONGTONG",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "1803",
+    "lat": 37.2493,
+    "lng": 127.0638,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1997,
+    "households": 832,
+    "parking": 0.85,
+    "routeId": "R16",
+    "stopName": "3. 벽적골우성8단지826동",
+    "walkMin": 4,
+    "walkDist": 264,
+    "subwayText": "소망프라자/망포_H3(교대조) 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 소망프라자/망포_H3(교대조) 노선의 '벽적골우성8단지826동' 정류장 반경 264m(도보 4분)에 위치한 832세대(1997년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111710500",
+      "molit_code": "50688",
+      "molit_kw": "태영",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt136",
+    "name": "화서주공3단지",
+    "dong": "수원 팔달구 화서동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "2727",
+    "lat": 37.2859,
+    "lng": 126.9923,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1997,
+    "households": 582,
+    "parking": 0.85,
+    "routeId": "R17",
+    "stopName": "2. 수원스타필드(주공3단지308동맞은편)",
+    "walkMin": 2,
+    "walkDist": 137,
+    "subwayText": "수원화서역/스타필드_H3-H2 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 수원화서역/스타필드_H3-H2 노선의 '수원스타필드(주공3단지308동맞은편)' 정류장 반경 137m(도보 2분)에 위치한 582세대(1997년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111513800",
+      "molit_code": "5877",
+      "molit_kw": "화서주공3단지",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt137",
+    "name": "꽃뫼노을마을대동",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "7973",
+    "lat": 37.2923,
+    "lng": 126.9941,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2000,
+    "households": 292,
+    "parking": 0.85,
+    "routeId": "R17",
+    "stopName": "1. 화서역파크푸르지오111동(버스정류장)",
+    "walkMin": 3,
+    "walkDist": 246,
+    "subwayText": "수원화서역/스타필드_H3-H2 정류장 도보 3분",
+    "comment": "[국토부GIS·네이버 자동연동] 수원화서역/스타필드_H3-H2 노선의 '화서역파크푸르지오111동(버스정류장)' 정류장 반경 246m(도보 3분)에 위치한 292세대(2000년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "5925",
+      "molit_kw": "노을마을대동",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt138",
+    "name": "화서주공4단지",
+    "dong": "수원 팔달구 화서동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "2728",
+    "lat": 37.2843,
+    "lng": 126.9926,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1997,
+    "households": 1314,
+    "parking": 0.85,
+    "routeId": "R17",
+    "stopName": "2. 수원스타필드(주공3단지308동맞은편)",
+    "walkMin": 4,
+    "walkDist": 288,
+    "subwayText": "수원화서역/스타필드_H3-H2 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 수원화서역/스타필드_H3-H2 노선의 '수원스타필드(주공3단지308동맞은편)' 정류장 반경 288m(도보 4분)에 위치한 1314세대(1997년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111513800",
+      "molit_code": "5878",
+      "molit_kw": "화서주공4단지",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt139",
+    "name": "화서주공5단지",
+    "dong": "수원 팔달구 화서동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "10398",
+    "lat": 37.2843,
+    "lng": 126.9926,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1997,
+    "households": 386,
+    "parking": 0.85,
+    "routeId": "R17",
+    "stopName": "2. 수원스타필드(주공3단지308동맞은편)",
+    "walkMin": 4,
+    "walkDist": 288,
+    "subwayText": "수원화서역/스타필드_H3-H2 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 수원화서역/스타필드_H3-H2 노선의 '수원스타필드(주공3단지308동맞은편)' 정류장 반경 288m(도보 4분)에 위치한 386세대(1997년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111513800",
+      "molit_code": "5882",
+      "molit_kw": "화서주공5단지",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt140",
+    "name": "수원화서역동문굿모닝힐",
+    "dong": "수원 팔달구 화서동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "26431",
+    "lat": 37.2847,
+    "lng": 126.9948,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2010,
+    "households": 293,
+    "parking": 1.25,
+    "routeId": "R17",
+    "stopName": "2. 수원스타필드(주공3단지308동맞은편)",
+    "walkMin": 5,
+    "walkDist": 399,
+    "subwayText": "수원화서역/스타필드_H3-H2 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 수원화서역/스타필드_H3-H2 노선의 '수원스타필드(주공3단지308동맞은편)' 정류장 반경 399m(도보 5분)에 위치한 293세대(2010년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111513800",
+      "molit_code": "20130267",
+      "molit_kw": "수원화서역동문굿모닝힐",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt141",
+    "name": "꽃뫼양지마을대우",
+    "dong": "수원 팔달구 화서동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3640",
+    "lat": 37.2873,
+    "lng": 126.9853,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2001,
+    "households": 236,
+    "parking": 0.85,
+    "routeId": "R17",
+    "stopName": "2. 수원스타필드(주공3단지308동맞은편)",
+    "walkMin": 7,
+    "walkDist": 501,
+    "subwayText": "수원화서역/스타필드_H3-H2 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 수원화서역/스타필드_H3-H2 노선의 '수원스타필드(주공3단지308동맞은편)' 정류장 반경 501m(도보 7분)에 위치한 236세대(2001년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111513800",
+      "molit_code": "",
+      "molit_kw": "꽃뫼양지마을대우",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt142",
+    "name": "신미주",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "2707",
+    "lat": 37.2952,
+    "lng": 126.9981,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1991,
+    "households": 189,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "5. 경기도체육회관맞은편(새마을금고)",
+    "walkMin": 1,
+    "walkDist": 111,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 1분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '경기도체육회관맞은편(새마을금고)' 정류장 반경 111m(도보 1분)에 위치한 189세대(1991년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "5950",
+      "molit_kw": "신미주",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt143",
+    "name": "정자KTe-편한세상",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [
+      "정자KT이편한세상"
+    ],
+    "naverHscpNo": "25066",
+    "lat": 37.2961,
+    "lng": 126.9978,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2008,
+    "households": 288,
+    "parking": 1.12,
+    "routeId": "R18",
+    "stopName": "5. 경기도체육회관맞은편(새마을금고)",
+    "walkMin": 2,
+    "walkDist": 134,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '경기도체육회관맞은편(새마을금고)' 정류장 반경 134m(도보 2분)에 위치한 288세대(2008년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "20090768",
+      "molit_kw": "정자KTe-편한세상",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt144",
+    "name": "현대",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "8209",
+    "lat": 37.2963,
+    "lng": 126.9879,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1989,
+    "households": 227,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "2. 수원백설현대코오롱아파트581동정문",
+    "walkMin": 2,
+    "walkDist": 135,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '수원백설현대코오롱아파트581동정문' 정류장 반경 135m(도보 2분)에 위치한 227세대(1989년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "5944",
+      "molit_kw": "백설마을현대코오롱아파트",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt145",
+    "name": "백설에듀빌",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3641",
+    "lat": 37.2962,
+    "lng": 126.9906,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2001,
+    "households": 348,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "2. 수원백설현대코오롱아파트581동정문",
+    "walkMin": 2,
+    "walkDist": 161,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '수원백설현대코오롱아파트581동정문' 정류장 반경 161m(도보 2분)에 위치한 348세대(2001년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "5941",
+      "molit_kw": "백설 에듀빌",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt146",
+    "name": "화서역현대벽산",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "7967",
+    "lat": 37.2941,
+    "lng": 126.9987,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1999,
+    "households": 792,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "5. 경기도체육회관맞은편(새마을금고)",
+    "walkMin": 2,
+    "walkDist": 169,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '경기도체육회관맞은편(새마을금고)' 정류장 반경 169m(도보 2분)에 위치한 792세대(1999년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "",
+      "molit_kw": "화서역현대벽산",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt147",
+    "name": "청솔마을한라",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3650",
+    "lat": 37.294,
+    "lng": 126.9839,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2001,
+    "households": 845,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "1. 청솔SK뷰621동(버스정류장)",
+    "walkMin": 2,
+    "walkDist": 186,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 2분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '청솔SK뷰621동(버스정류장)' 정류장 반경 186m(도보 2분)에 위치한 845세대(2001년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "5955",
+      "molit_kw": "청솔마을한라",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt148",
+    "name": "연꽃마을벽산",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "7976",
+    "lat": 37.2986,
+    "lng": 126.9958,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2000,
+    "households": 392,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "4. 수원중부경찰서(롯데프라자맞은편 육교밑)",
+    "walkMin": 4,
+    "walkDist": 268,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '수원중부경찰서(롯데프라자맞은편 육교밑)' 정류장 반경 268m(도보 4분)에 위치한 392세대(2000년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "5952",
+      "molit_kw": "연꽃마을벽산",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt149",
+    "name": "수원정자금강에스쁘아",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "17451",
+    "lat": 37.2927,
+    "lng": 127.0052,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2005,
+    "households": 164,
+    "parking": 1.12,
+    "routeId": "R18",
+    "stopName": "6. 수원정자사거리(다사랑산후조리센터맞은편)",
+    "walkMin": 4,
+    "walkDist": 302,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '수원정자사거리(다사랑산후조리센터맞은편)' 정류장 반경 302m(도보 4분)에 위치한 164세대(2005년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "449034",
+      "molit_kw": "수원정자금강에스쁘아",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt150",
+    "name": "연꽃마을풍림",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "2710",
+    "lat": 37.2981,
+    "lng": 126.9933,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1999,
+    "households": 792,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "4. 수원중부경찰서(롯데프라자맞은편 육교밑)",
+    "walkMin": 4,
+    "walkDist": 318,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 4분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '수원중부경찰서(롯데프라자맞은편 육교밑)' 정류장 반경 318m(도보 4분)에 위치한 792세대(1999년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "5953",
+      "molit_kw": "연꽃마을풍림",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt151",
+    "name": "비단마을영풍마드레빌",
+    "dong": "수원 장안구 조원동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3648",
+    "lat": 37.2985,
+    "lng": 126.9835,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2001,
+    "households": 212,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "1. 청솔SK뷰621동(버스정류장)",
+    "walkMin": 5,
+    "walkDist": 350,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '청솔SK뷰621동(버스정류장)' 정류장 반경 350m(도보 5분)에 위치한 212세대(2001년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113300",
+      "molit_code": "5914",
+      "molit_kw": "비단마을영풍",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt152",
+    "name": "꽃뫼노을마을한마루",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "13369",
+    "lat": 37.2913,
+    "lng": 126.9891,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2000,
+    "households": 291,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "3. 수원정자동백설마을효성5단지533동정문",
+    "walkMin": 5,
+    "walkDist": 374,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 5분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '수원정자동백설마을효성5단지533동정문' 정류장 반경 374m(도보 5분)에 위치한 291세대(2000년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "253098",
+      "molit_kw": "꽃뫼노을마을한마루아파트",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt153",
+    "name": "화서위브하늘채",
+    "dong": "수원 팔달구 화서동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "24672",
+    "lat": 37.2885,
+    "lng": 127.0006,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2009,
+    "households": 807,
+    "parking": 1.12,
+    "routeId": "R18",
+    "stopName": "6. 수원정자사거리(다사랑산후조리센터맞은편)",
+    "walkMin": 6,
+    "walkDist": 431,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '수원정자사거리(다사랑산후조리센터맞은편)' 정류장 반경 431m(도보 6분)에 위치한 807세대(2009년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111513800",
+      "molit_code": "20108213",
+      "molit_kw": "화서위브하늘채",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt154",
+    "name": "비단마을베스트타운",
+    "dong": "수원 장안구 조원동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "3646",
+    "lat": 37.2981,
+    "lng": 126.9809,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2001,
+    "households": 1032,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "1. 청솔SK뷰621동(버스정류장)",
+    "walkMin": 6,
+    "walkDist": 442,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '청솔SK뷰621동(버스정류장)' 정류장 반경 442m(도보 6분)에 위치한 1032세대(2001년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113300",
+      "molit_code": "5910",
+      "molit_kw": "비단마을베스트타운",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt155",
+    "name": "북수원자이렉스비아",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "141607",
+    "lat": 37.3002,
+    "lng": 126.986,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 2026,
+    "households": 2607,
+    "parking": 1.32,
+    "routeId": "R18",
+    "stopName": "2. 수원백설현대코오롱아파트581동정문",
+    "walkMin": 6,
+    "walkDist": 454,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 6분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '수원백설현대코오롱아파트581동정문' 정류장 반경 454m(도보 6분)에 위치한 2607세대(2026년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "",
+      "molit_kw": "북수원자이렉스비아",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt156",
+    "name": "동신2차",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "17267",
+    "lat": 37.3005,
+    "lng": 126.9934,
+    "sizeGroup": "20",
+    "sizeText": "24~25평 (전용 59㎡ 전후)",
+    "year": 1988,
+    "households": 1992,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "4. 수원중부경찰서(롯데프라자맞은편 육교밑)",
+    "walkMin": 7,
+    "walkDist": 530,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '수원중부경찰서(롯데프라자맞은편 육교밑)' 정류장 반경 530m(도보 7분)에 위치한 1992세대(1988년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "5930",
+      "molit_kw": "동신2단지",
+      "area_min": 45.0,
+      "area_max": 72.0,
+      "target_pyeong": "24~25평 (전용 59㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "20"
+    ],
+    "exclusiveAreasM2": [
+      59
+    ]
+  },
+  {
+    "id": "apt157",
+    "name": "동신3차",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "17269",
+    "lat": 37.3011,
+    "lng": 126.9957,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 1989,
+    "households": 330,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "4. 수원중부경찰서(롯데프라자맞은편 육교밑)",
+    "walkMin": 7,
+    "walkDist": 543,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '수원중부경찰서(롯데프라자맞은편 육교밑)' 정류장 반경 543m(도보 7분)에 위치한 330세대(1989년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "5931",
+      "molit_kw": "동신3단지",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  },
+  {
+    "id": "apt158",
+    "name": "백설마을5단지효성",
+    "dong": "수원 장안구 정자동",
+    "primaryArea": "JEONGJA_HWASEO",
+    "secondaryAreas": [],
+    "aliases": [],
+    "naverHscpNo": "2711",
+    "lat": 37.2953,
+    "lng": 127.0066,
+    "sizeGroup": "30",
+    "sizeText": "33~34평 (전용 84㎡ 전후)",
+    "year": 2000,
+    "households": 262,
+    "parking": 0.85,
+    "routeId": "R18",
+    "stopName": "6. 수원정자사거리(다사랑산후조리센터맞은편)",
+    "walkMin": 7,
+    "walkDist": 545,
+    "subwayText": "정자동청솔아파트_H3 정류장 도보 7분",
+    "comment": "[국토부GIS·네이버 자동연동] 정자동청솔아파트_H3 노선의 '수원정자사거리(다사랑산후조리센터맞은편)' 정류장 반경 545m(도보 7분)에 위치한 262세대(2000년식) 아파트 단지입니다.",
+    "collector": {
+      "molit_led": "4111113000",
+      "molit_code": "253086",
+      "molit_kw": "효성",
+      "area_min": 70.0,
+      "area_max": 115.0,
+      "target_pyeong": "33~34평 (전용 84㎡ 전후)"
+    },
+    "pyeongGroups": [
+      "30"
+    ],
+    "exclusiveAreasM2": [
+      84
+    ]
+  }
+]
