@@ -324,73 +324,144 @@ function buildSearchIndex(apartments, routes, areas) {
   return map;
 }
 
-function scoreApartmentAgainstParsedQuery(apt, parsed, searchIndex) {
-  if (!parsed || !parsed.raw) return { matched: true, score: 0 };
+function _buildMemoIndexEntry(memo) {
+  if (!hasAptMemo(memo)) return null;
+  const text = typeof memo.text === "string" ? memo.text : "";
+  const tags = Array.isArray(memo.tags) ? memo.tags : [];
+  return {
+    textNorm: normalizeText(text),
+    textCho: getChoseong(text),
+    tagNorms: tags.map(normalizeText).filter(Boolean),
+    tagChos: tags.map(getChoseong).filter(Boolean),
+  };
+}
+
+function buildMemoSearchIndex(memos) {
+  const map = new Map();
+  if (!memos || typeof memos !== "object") return map;
+  for (const aptId of Object.keys(memos)) {
+    const entry = _buildMemoIndexEntry(memos[aptId]);
+    if (entry) map.set(aptId, entry);
+  }
+  return map;
+}
+
+function updateMemoSearchIndexEntry(memoIndex, aptId, memo) {
+  if (!memoIndex || !aptId) return;
+  const entry = _buildMemoIndexEntry(memo);
+  if (entry) memoIndex.set(aptId, entry);
+  else memoIndex.delete(aptId);
+}
+
+function scoreApartmentAgainstParsedQuery(apt, parsed, searchIndex, memoIndex = null) {
+  if (!parsed || !parsed.raw) return { matched: true, score: 0, matchedMemo: false };
 
   const idx = searchIndex.get(apt.id);
-  if (!idx) return { matched: false, score: 0 };
+  if (!idx) return { matched: false, score: 0, matchedMemo: false };
 
   // Exact route ID check (R1 never matches R10~R18!)
   if (parsed.routeExactId && !idx.routeIds.has(parsed.routeExactId)) {
-    return { matched: false, score: 0 };
+    return { matched: false, score: 0, matchedMemo: false };
   }
 
   if (parsed.textTokens.length === 0) {
-    return { matched: true, score: parsed.routeExactId ? 100 : 10 };
+    return { matched: true, score: parsed.routeExactId ? 100 : 10, matchedMemo: false };
   }
 
+  const memoIdx = memoIndex ? memoIndex.get(apt.id) : null;
   let totalScore = parsed.routeExactId ? 100 : 0;
   let nameHitCount = 0;
+  let matchedMemo = false;
 
   for (const rawTok of parsed.textTokens) {
     const tokNorm = normalizeText(rawTok);
     if (!tokNorm) continue;
 
-    // Ignore ambiguous bare "7억" / "20분" from blocking match ONLY if no direct match?
-    // No: keep strict so "84" can match "84㎡" in sizeNorm, while bare "7억" is handled cleanly via suggestions!
     let bestTokScore = 0;
+    let tokMemoHit = false;
+    let tokNonMemoHit = false;
 
     if (isPureChoseong(tokNorm)) {
       if (idx.nameCho.includes(tokNorm)) {
         bestTokScore = Math.max(bestTokScore, idx.nameCho.startsWith(tokNorm) ? 110 : 95);
         nameHitCount++;
+        tokNonMemoHit = true;
       }
       if (idx.aliasChos.some((c) => c.includes(tokNorm))) {
         bestTokScore = Math.max(bestTokScore, 90);
+        tokNonMemoHit = true;
+      }
+      if (memoIdx) {
+        if (memoIdx.tagChos.some((c) => c === tokNorm)) {
+          bestTokScore = Math.max(bestTokScore, 55);
+          tokMemoHit = true;
+        } else if (memoIdx.tagChos.some((c) => c.includes(tokNorm))) {
+          bestTokScore = Math.max(bestTokScore, 40);
+          tokMemoHit = true;
+        }
+        if (memoIdx.textCho && memoIdx.textCho.includes(tokNorm)) {
+          bestTokScore = Math.max(bestTokScore, 15);
+          tokMemoHit = true;
+        }
       }
     } else {
       if (idx.nameNorm.includes(tokNorm)) {
         bestTokScore = Math.max(bestTokScore, idx.nameNorm.startsWith(tokNorm) ? 120 : 100);
         nameHitCount++;
+        tokNonMemoHit = true;
       }
       if (idx.aliasNorms.some((a) => a.includes(tokNorm))) {
         bestTokScore = Math.max(bestTokScore, 92);
+        tokNonMemoHit = true;
       }
       if (idx.areaNorms.some((a) => a === tokNorm || a.includes(tokNorm))) {
         bestTokScore = Math.max(bestTokScore, 88);
+        tokNonMemoHit = true;
       }
       if (idx.dongNorm.includes(tokNorm)) {
         bestTokScore = Math.max(bestTokScore, 85);
+        tokNonMemoHit = true;
       }
       if (idx.stopsNorm.includes(tokNorm)) {
         bestTokScore = Math.max(bestTokScore, 80);
+        tokNonMemoHit = true;
       }
       if (idx.subwayNorm.includes(tokNorm)) {
         bestTokScore = Math.max(bestTokScore, 70);
+        tokNonMemoHit = true;
       }
       if (idx.routeNamesNorm.includes(tokNorm)) {
         bestTokScore = Math.max(bestTokScore, 70);
+        tokNonMemoHit = true;
       }
       if (idx.sizeNorm.includes(tokNorm)) {
         bestTokScore = Math.max(bestTokScore, 60);
+        tokNonMemoHit = true;
       }
       if (idx.commentNorm.includes(tokNorm)) {
         bestTokScore = Math.max(bestTokScore, 25);
+        tokNonMemoHit = true;
+      }
+      if (memoIdx) {
+        if (memoIdx.tagNorms.some((t) => t === tokNorm)) {
+          bestTokScore = Math.max(bestTokScore, 55);
+          tokMemoHit = true;
+        } else if (memoIdx.tagNorms.some((t) => t.includes(tokNorm))) {
+          bestTokScore = Math.max(bestTokScore, 40);
+          tokMemoHit = true;
+        }
+        if (memoIdx.textNorm && memoIdx.textNorm.includes(tokNorm)) {
+          bestTokScore = Math.max(bestTokScore, 20);
+          tokMemoHit = true;
+        }
       }
     }
 
     if (bestTokScore === 0) {
-      return { matched: false, score: 0 };
+      return { matched: false, score: 0, matchedMemo: false };
+    }
+    if (tokMemoHit && !tokNonMemoHit) {
+      matchedMemo = true;
     }
     totalScore += bestTokScore;
   }
@@ -400,11 +471,11 @@ function scoreApartmentAgainstParsedQuery(apt, parsed, searchIndex) {
     totalScore += 60;
   }
 
-  return { matched: true, score: totalScore };
+  return { matched: true, score: totalScore, matchedMemo };
 }
 
 function buildAutocompleteData(rawQuery, ctx) {
-  const { apartments, routes, areas, landmarks, searchIndex, visibleIdSet, commuteById, recentSearches } = ctx;
+  const { apartments, routes, areas, landmarks, searchIndex, memoIndex, visibleIdSet, commuteById, recentSearches } = ctx;
   const trimmed = String(rawQuery || "").trim();
 
   if (!trimmed) {
@@ -509,7 +580,7 @@ function buildAutocompleteData(rawQuery, ctx) {
             lng: s.lng,
             routeId: r.id,
             routeName: r.name,
-            stopKey: `${Number(s.lat).toFixed(5)},${Number(s.lng).toFixed(5)}`,
+            stopKey: makeStopKey(s.lat, s.lng),
           });
         }
       }
@@ -528,12 +599,13 @@ function buildAutocompleteData(rawQuery, ctx) {
   // 5) Apartments (even those currently hidden by filters!)
   const matchedApts = [];
   for (const apt of apartments) {
-    const res = scoreApartmentAgainstParsedQuery(apt, parsed, searchIndex);
+    const res = scoreApartmentAgainstParsedQuery(apt, parsed, searchIndex, memoIndex || null);
     if (res.matched && res.score > 0) {
       matchedApts.push({
         type: "apartment",
         apt,
         score: res.score,
+        matchedMemo: Boolean(res.matchedMemo),
         hiddenByFilters: visibleIdSet ? !visibleIdSet.has(apt.id) : false,
         commuteMin: commuteById?.get(apt.id)?.totalCommuteMin ?? null,
       });

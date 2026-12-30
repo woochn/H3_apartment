@@ -1,10 +1,28 @@
 // UI View Renderers: Living Areas, Compact 2-Group Rows, Slide-Over Detail, Comparison Table, Popovers, Autocomplete
 const SVG_HEART_OUTLINE =
-  '<svg class="icon" viewBox="0 0 20 20" fill="none"><path d="M10 16.5s-6.2-3.9-6.2-8.4A3.6 3.6 0 0 1 10 5.5a3.6 3.6 0 0 1 6.2 2.6c0 4.5-6.2 8.4-6.2 8.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+  '<svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16.5s-6.2-3.9-6.2-8.4A3.6 3.6 0 0 1 10 5.5a3.6 3.6 0 0 1 6.2 2.6c0 4.5-6.2 8.4-6.2 8.4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SVG_HEART_FILLED =
-  '<svg class="icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10 16.8s-6.5-4.1-6.5-8.7A3.9 3.9 0 0 1 10 5.3a3.9 3.9 0 0 1 6.5 2.8c0 4.6-6.5 8.7-6.5 8.7Z"/></svg>';
+  '<svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 16.8s-6.5-4.1-6.5-8.7A3.9 3.9 0 0 1 10 5.3a3.9 3.9 0 0 1 6.5 2.8c0 4.6-6.5 8.7-6.5 8.7Z"/></svg>';
 const SVG_COMPARE =
-  '<svg class="icon" viewBox="0 0 20 20" fill="none"><path d="M4 5h12M7 5v10M13 5v10M4 15h6M10 15h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  '<svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 5h12M7 5v10M13 5v10M4 15h6M10 15h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SVG_MEMO_BADGE =
+  '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2.5h7.2L13 5.3V13.5H3V2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 7.5h5M5.5 10.2h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SVG_CLOSE_XS =
+  '<svg class="icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SVG_CHEVRON_LEFT_SM =
+  '<svg class="icon-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SVG_CHEVRON_RIGHT_SM =
+  '<svg class="icon-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SVG_CHEVRON_RIGHT_XS =
+  '<svg class="icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SVG_CHEVRON_DOWN_SM =
+  '<svg class="icon-sm" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SVG_EXTERNAL_XS =
+  '<svg class="icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.5 3.5h6v6M12.5 3.5L6 10M10.5 9.5v3h-7v-7h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SVG_SORT_ASC =
+  '<svg class="icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 12.5V3.5M4.5 7L8 3.5L11.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SVG_SORT_DESC =
+  '<svg class="icon-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.5v9M4.5 9L8 12.5L11.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 function renderAreaChips(containerEl, areas, state, evaluated) {
   if (!containerEl) return;
@@ -41,7 +59,7 @@ function renderActiveFiltersBar(containerEl, chips) {
   let html = shown
     .map(
       (c) =>
-        `<span class="active-chip">${escHtml(c.label)}<button type="button" data-remove-chip="${escHtml(c.key)}" aria-label="${escHtml(c.label)} 해제">×</button></span>`
+        `<span class="active-chip">${escHtml(c.label)}<button type="button" data-remove-chip="${escHtml(c.key)}" aria-label="${escHtml(c.label)} 해제">${SVG_CLOSE_XS}</button></span>`
     )
     .join("");
   if (extra > 0) {
@@ -54,6 +72,9 @@ function renderActiveFiltersBar(containerEl, chips) {
 function buildCompactRowInnerHtml(apt, commute, fin, state, effectiveBasis) {
   const isFav = state.favorites.has(apt.id);
   const isComp = state.compareIds.includes(apt.id);
+  const memo = state.memos && Object.prototype.hasOwnProperty.call(state.memos, apt.id) ? state.memos[apt.id] : null;
+  const hasMemo = hasAptMemo(memo);
+  const pa = getDisplayPriceAnalytics(apt);
   const basis = effectiveBasis || state.filters.priceBasis;
   const priceText = fin.activePrice !== null ? formatEok(fin.activePrice, 2) : "미확인";
   const priceMissingCls = fin.activePrice === null ? "is-missing" : "";
@@ -85,15 +106,23 @@ function buildCompactRowInnerHtml(apt, commute, fin, state, effectiveBasis) {
   } else if (!apt.priceMeta.dealAreaMatched) {
     marketHtml += `<span class="row-note-pill">면적 참고</span>`;
   }
+  if (pa && pa.showNewHighBadge) {
+    const highLabel = pa.areaM2 ? `${Math.round(pa.areaM2)}㎡ 신고가` : "신고가";
+    marketHtml += `<span class="row-high-pill">${escHtml(highLabel)}</span>`;
+  }
 
   const ds = commute && commute.displayStop;
   const routeHtml = ds
     ? `<span class="route-inline"><span class="route-dot" style="background:${ds.routeColor}"></span>${escHtml(ds.routeId)} · 도보 ${ds.walkMin}분</span>`
     : `<span class="route-inline">셔틀 없음</span>`;
 
+  const memoIconHtml = hasMemo
+    ? `<span class="apt-memo-dot" role="img" aria-label="개인 메모 있음">${SVG_MEMO_BADGE}</span>`
+    : "";
+
   return `
     <div class="apt-row-top">
-      <h3 class="apt-row-name">${escHtml(apt.name)}</h3>
+      <h3 class="apt-row-name">${memoIconHtml}${escHtml(apt.name)}</h3>
       <span class="apt-row-price numeric ${priceMissingCls}">${escHtml(priceText)}</span>
       <span class="apt-row-commute numeric ${commuteCls}">${escHtml(commuteText)}</span>
     </div>
@@ -124,13 +153,17 @@ function buildCompactRowInnerHtml(apt, commute, fin, state, effectiveBasis) {
   `;
 }
 
-// Keyed list renderer (reuses row DOM elements so fav/compare toggles touch only 1 row!)
+// Keyed list renderer (reuses row DOM elements so fav/compare/memo toggles touch only 1 row!)
 const _rowElementCache = new Map();
 
 function buildRowSig(apt, commute, fin, state, effectiveBasis) {
   const isFav = state.favorites.has(apt.id);
   const isComp = state.compareIds.includes(apt.id);
-  return `${state.dataStatus.updatedAt}|${effectiveBasis}|${fin.activePrice}|${apt.realPriceAvgEok}|${apt.askingMinEok}|${fin.spreadEok}|${commute?.totalCommuteMin}|${commute?.displayStop?.routeId}|${commute?.displayStop?.walkMin}|${isFav}|${isComp}`;
+  const memo = state.memos && Object.prototype.hasOwnProperty.call(state.memos, apt.id) ? state.memos[apt.id] : null;
+  const hasMemo = hasAptMemo(memo) ? 1 : 0;
+  const pa = getDisplayPriceAnalytics(apt);
+  const isNewHigh = pa && pa.showNewHighBadge ? 1 : 0;
+  return `${state.dataStatus.updatedAt}|${effectiveBasis}|${fin.activePrice}|${apt.realPriceAvgEok}|${apt.askingMinEok}|${fin.spreadEok}|${commute?.totalCommuteMin}|${commute?.displayStop?.routeId}|${commute?.displayStop?.walkMin}|${isFav}|${isComp}|${hasMemo}|${isNewHigh}`;
 }
 
 function renderCompactList(containerEl, evaluated, state, relaxSuggestions) {
@@ -150,7 +183,7 @@ function renderCompactList(containerEl, evaluated, state, relaxSuggestions) {
     containerEl.innerHTML = `
       <div class="empty-state">
         <h3>${parseWarning ? "검색 조건 형식을 확인해 주세요" : "조건에 맞는 단지가 없습니다"}</h3>
-        <p>${parseWarning ? escHtml(parseWarning) : "병목 조건을 하나씩 완화해 후보를 바로 확인해 보세요."}</p>
+        <p>${parseWarning ? escHtml(parseWarning) : "조건을 하나씩 해제해 결과를 확인하세요."}</p>
         ${relaxHtml ? `<div class="relax-list">${relaxHtml}</div>` : ""}
         <button type="button" class="btn-primary btn-sm" data-action="reset-filters">전체 조건 초기화</button>
       </div>
@@ -197,14 +230,174 @@ function patchSingleRow(apt, commute, fin, state, effectiveBasis) {
   el.classList.toggle("is-selected", state.selection.apartmentId === apt.id);
 }
 
-function buildSparklineSvg(deals) {
-  if (!deals || deals.length === 0) {
+function _build12MonthAxis(monthlyTrend, asOfDate) {
+  const byYm = new Map();
+  let latestYm = null;
+  for (const pt of monthlyTrend || []) {
+    if (!pt || typeof pt.ym !== "string") continue;
+    const ym = pt.ym.trim().replace("-", ".");
+    if (!/^\d{4}\.\d{2}$/.test(ym)) continue;
+    const count = Number(pt.count || 0);
+    const avgEok = count > 0 && typeof pt.avgEok === "number" && Number.isFinite(pt.avgEok) && pt.avgEok > 0 ? pt.avgEok : null;
+    byYm.set(ym, { ym, avgEok, count });
+    if (!latestYm || ym > latestYm) latestYm = ym;
+  }
+
+  let endYm = latestYm;
+  if (typeof asOfDate === "string" && /^\d{4}[-.]\d{2}/.test(asOfDate)) {
+    const asOfYm = asOfDate.slice(0, 7).replace("-", ".");
+    if (!endYm || asOfYm >= endYm) endYm = asOfYm;
+  }
+  if (!endYm) return [];
+
+  const [endYear, endMonth] = endYm.split(".").map((n) => parseInt(n, 10));
+  if (!Number.isFinite(endYear) || !Number.isFinite(endMonth)) return [];
+
+  const slots = [];
+  for (let offset = 11; offset >= 0; offset--) {
+    const totalMonths = endYear * 12 + (endMonth - 1) - offset;
+    const y = Math.floor(totalMonths / 12);
+    const m = (totalMonths % 12) + 1;
+    const ym = `${y}.${String(m).padStart(2, "0")}`;
+    const existing = byYm.get(ym);
+    slots.push(existing || { ym, avgEok: null, count: 0 });
+  }
+  return slots;
+}
+
+function buildSparklineSvg(deals, monthlyTrend = null, asOfDate = "") {
+  // Mode A: 12-month calendar trend (oldest -> newest; DO NOT reverse; gap empty months; max 4 x-axis ticks!)
+  if (Array.isArray(monthlyTrend) && monthlyTrend.length > 0) {
+    const slots = _build12MonthAxis(monthlyTrend, asOfDate);
+    const validPoints = slots.filter((s) => s.avgEok !== null && s.count > 0);
+    if (validPoints.length === 0) {
+      return `<div class="info-box">최근 1년 월별 실거래 이력이 없습니다.</div>`;
+    }
+
+    const prices = validPoints.map((p) => p.avgEok);
+    const minP = Math.min(...prices);
+    const maxP = Math.max(...prices);
+    const pad = Math.max(0.15, (maxP - minP) * 0.25);
+    const lo = Math.max(0, minP - pad);
+    const hi = maxP + pad;
+    const W = 340;
+    const H = 112;
+    const left = 40;
+    const right = 14;
+    const top = 20;
+    const bottom = 24;
+    const baseLineY = H - bottom;
+
+    const xAt = (i) =>
+      slots.length <= 1
+        ? (left + W - right) / 2
+        : left + (i / (slots.length - 1)) * (W - left - right);
+    const yAt = (val) => top + ((hi - val) / Math.max(0.01, hi - lo)) * (baseLineY - top);
+
+    // Split into contiguous non-null segments (never bridge or plot 0 across empty months!)
+    const segments = [];
+    let currentSeg = [];
+    const plottedDots = [];
+    let latestPlottedIdx = -1;
+    slots.forEach((slot, i) => {
+      if (slot.avgEok !== null && slot.count > 0) {
+        const x = xAt(i);
+        const y = yAt(slot.avgEok);
+        if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+        const pt = {
+          i,
+          x,
+          y,
+          ym: slot.ym,
+          avgEok: slot.avgEok,
+          count: slot.count,
+        };
+        currentSeg.push(pt);
+        plottedDots.push(pt);
+        latestPlottedIdx = plottedDots.length - 1;
+      } else if (currentSeg.length > 0) {
+        segments.push(currentSeg);
+        currentSeg = [];
+      }
+    });
+    if (currentSeg.length > 0) segments.push(currentSeg);
+    if (plottedDots.length === 0) {
+      return `<div class="info-box">최근 1년 월별 실거래 이력이 없습니다.</div>`;
+    }
+
+    const gridMidY = ((top + baseLineY) / 2).toFixed(1);
+    const tickIndices = [0, 4, 8, 11].filter((i) => i < slots.length);
+    const ariaLabel = `최근 12개월 월평균 실거래 추이, 거래월 ${validPoints.length}개월, 최저 ${minP.toFixed(2)}억, 최고 ${maxP.toFixed(2)}억`;
+    const gradId = "sparkAreaGrad";
+
+    const areaPaths = segments
+      .filter((seg) => seg.length >= 2)
+      .map((seg) => {
+        const lineCoords = seg.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" L");
+        const firstX = seg[0].x.toFixed(1);
+        const lastX = seg[seg.length - 1].x.toFixed(1);
+        return `<path d="M${firstX},${baseLineY} L${lineCoords} L${lastX},${baseLineY} Z" fill="url(#${gradId})" />`;
+      })
+      .join("");
+
+    return `
+      <svg class="sparkline-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(ariaLabel)}">
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <line x1="${left}" y1="${top}" x2="${W - right}" y2="${top}" stroke="rgba(17,24,39,0.08)" stroke-dasharray="2,3" />
+        <line x1="${left}" y1="${gridMidY}" x2="${W - right}" y2="${gridMidY}" stroke="rgba(17,24,39,0.08)" stroke-dasharray="2,3" />
+        <line x1="${left}" y1="${baseLineY}" x2="${W - right}" y2="${baseLineY}" stroke="rgba(17,24,39,0.16)" />
+        <text x="2" y="${top + 4}" font-size="10" fill="#667085">${hi.toFixed(1)}억</text>
+        <text x="2" y="${baseLineY}" font-size="10" fill="#667085">${lo.toFixed(1)}억</text>
+        ${areaPaths}
+        ${segments
+          .filter((seg) => seg.length >= 2)
+          .map(
+            (seg) =>
+              `<polyline fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${seg
+                .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+                .join(" ")}" />`
+          )
+          .join("")}
+        ${plottedDots
+          .map((p, idx) => {
+            const isLast = idx === latestPlottedIdx;
+            const calloutLabel =
+              isLast
+                ? `<text x="${p.x.toFixed(1)}" y="${Math.max(12, p.y - 8).toFixed(1)}" text-anchor="${p.i <= 1 ? "start" : p.i >= slots.length - 2 ? "end" : "middle"}" font-size="10" font-weight="600" fill="#1D4ED8">${escHtml(formatEokCompact(p.avgEok))}</text>`
+                : "";
+            return `
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 4 : 2.8}" fill="${isLast ? "#1D4ED8" : "#FFFFFF"}" stroke="#1D4ED8" stroke-width="1.5">
+                <title>${escHtml(p.ym)} · 평균 ${escHtml(formatEok(p.avgEok))} (${p.count}건)</title>
+              </circle>
+              ${calloutLabel}
+            `;
+          })
+          .join("")}
+        ${tickIndices
+          .map((ti) => {
+            const anchor = ti === 0 ? "start" : ti === slots.length - 1 ? "end" : "middle";
+            const xPos = xAt(ti).toFixed(1);
+            return `<text x="${xPos}" y="${H - 6}" text-anchor="${anchor}" font-size="10" fill="#667085">${escHtml(slots[ti].ym.slice(2))}</text>`;
+          })
+          .join("")}
+      </svg>
+    `;
+  }
+
+  // Mode B: Fallback recent deals sparkline (newest-first input -> reverse to oldest -> newest)
+  const validDeals = (deals || []).filter((d) => d && typeof d.priceEok === "number" && Number.isFinite(d.priceEok));
+  if (validDeals.length === 0) {
     return `<div class="info-box">저장된 최근 실거래 이력이 없습니다.</div>`;
   }
-  const ordered = deals.slice().reverse(); // oldest -> newest
+  const ordered = validDeals.slice().reverse();
   if (ordered.length === 1) {
     const d = ordered[0];
-    return `<div class="info-box">단일 거래 기록: <strong>${escHtml(d.priceText)}</strong> (${escHtml(d.date)} · ${escHtml(d.areaM2)}㎡ · ${escHtml(d.floor)}층)</div>`;
+    return `<div class="info-box">단일 거래 기록: <strong>${escHtml(d.priceText || formatEokCompact(d.priceEok))}</strong> (${escHtml(d.date || "-")} · ${d.areaM2 != null ? `${escHtml(d.areaM2)}㎡` : "-"} · ${escHtml(d.floor || "-")}층)</div>`;
   }
 
   const prices = ordered.map((d) => d.priceEok);
@@ -214,41 +407,76 @@ function buildSparklineSvg(deals) {
   const lo = Math.max(0, minP - pad);
   const hi = maxP + pad;
   const W = 340;
-  const H = 88;
-  const left = 38;
+  const H = 112;
+  const left = 40;
   const right = 18;
-  const top = 14;
-  const bottom = 22;
+  const top = 20;
+  const bottom = 24;
+  const baseLineY = H - bottom;
 
   const xAt = (i) =>
     ordered.length === 1
       ? (left + W - right) / 2
       : left + (i / (ordered.length - 1)) * (W - left - right);
-  const yAt = (val) => top + ((hi - val) / Math.max(0.01, hi - lo)) * (H - top - bottom);
+  const yAt = (val) => top + ((hi - val) / Math.max(0.01, hi - lo)) * (baseLineY - top);
 
-  const pts = ordered.map((d, i) => ({
-    x: xAt(i),
-    y: yAt(d.priceEok),
-    label: d.date.slice(5).replace(".", "/"),
-    price: d.priceText,
-  }));
+  const pts = ordered
+    .map((d, i) => {
+      const x = xAt(i);
+      const y = yAt(d.priceEok);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+      return {
+        i,
+        x,
+        y,
+        label: typeof d.date === "string" && d.date.length >= 5 ? d.date.slice(5).replace(".", "/") : "-",
+        price: d.priceText || formatEokCompact(d.priceEok),
+      };
+    })
+    .filter(Boolean);
+  if (pts.length === 0) {
+    return `<div class="info-box">저장된 최근 실거래 이력이 없습니다.</div>`;
+  }
 
   const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-  const gridMidY = ((top + H - bottom) / 2).toFixed(1);
+  const gridMidY = ((top + baseLineY) / 2).toFixed(1);
+  const areaPath =
+    pts.length >= 2
+      ? `<path d="M${pts[0].x.toFixed(1)},${baseLineY} L${pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" L")} L${pts[pts.length - 1].x.toFixed(1)},${baseLineY} Z" fill="url(#sparkFallbackGrad)" />`
+      : "";
+
+  // Cap x-axis labels at <= 4 ticks so 5+ recent deals never collide on 360px screens
+  const nPts = pts.length;
+  const fallbackTickSet = new Set(
+    nPts <= 4
+      ? pts.map((_, idx) => idx)
+      : [0, Math.floor((nPts - 1) / 3), Math.floor((2 * (nPts - 1)) / 3), nPts - 1]
+  );
 
   return `
     <svg class="sparkline-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 실거래 가격 추이">
-      <line x1="${left}" y1="${top}" x2="${W - right}" y2="${top}" stroke="#E2E7EF" stroke-dasharray="3,3" />
-      <line x1="${left}" y1="${gridMidY}" x2="${W - right}" y2="${gridMidY}" stroke="#E2E7EF" stroke-dasharray="3,3" />
-      <line x1="${left}" y1="${H - bottom}" x2="${W - right}" y2="${H - bottom}" stroke="#CBD5E1" />
-      <text x="2" y="${top + 4}" font-size="10" fill="#66768C">${hi.toFixed(1)}억</text>
-      <text x="2" y="${H - bottom}" font-size="10" fill="#66768C">${lo.toFixed(1)}억</text>
-      ${ordered.length >= 2 ? `<polyline fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linejoin="round" points="${poly}" />` : ""}
+      <defs>
+        <linearGradient id="sparkFallbackGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <line x1="${left}" y1="${top}" x2="${W - right}" y2="${top}" stroke="rgba(17,24,39,0.08)" stroke-dasharray="2,3" />
+      <line x1="${left}" y1="${gridMidY}" x2="${W - right}" y2="${gridMidY}" stroke="rgba(17,24,39,0.08)" stroke-dasharray="2,3" />
+      <line x1="${left}" y1="${baseLineY}" x2="${W - right}" y2="${baseLineY}" stroke="rgba(17,24,39,0.16)" />
+      <text x="2" y="${top + 4}" font-size="10" fill="#667085">${hi.toFixed(1)}억</text>
+      <text x="2" y="${baseLineY}" font-size="10" fill="#667085">${lo.toFixed(1)}억</text>
+      ${areaPath}
+      ${pts.length >= 2 ? `<polyline fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${poly}" />` : ""}
       ${pts
         .map(
           (p, i) => `
-          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === pts.length - 1 ? 4.5 : 3.5}" fill="${i === pts.length - 1 ? "#1D4ED8" : "#FFFFFF"}" stroke="#2563EB" stroke-width="2" />
-          <text x="${p.x.toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="9.5" fill="#526175">${escHtml(p.label)}</text>
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${i === pts.length - 1 ? 4 : 2.8}" fill="${i === pts.length - 1 ? "#1D4ED8" : "#FFFFFF"}" stroke="#1D4ED8" stroke-width="1.5" />
+          ${
+            fallbackTickSet.has(i)
+              ? `<text x="${p.x.toFixed(1)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"}" font-size="10" fill="#667085">${escHtml(p.label)}</text>`
+              : ""
+          }
         `
         )
         .join("")}
@@ -269,98 +497,234 @@ function buildSpreadBarHtml(apt, fin) {
   const pAsk = Number(pct(apt.askingMinEok));
   const left = Math.min(pReal, pAsk);
   const width = Math.max(2, Math.abs(pAsk - pReal));
-  const barColor = fin.spreadEok < 0 ? "#185E57" : "#475569";
+  const isLower = fin.spreadEok < 0;
 
   return `
     <div class="viz-box">
       <div class="viz-title">
         <span>실거래 평균 vs 매매 최저호가</span>
-        <span class="numeric" style="color:${barColor}">${formatSpread(fin.spreadEok)} (${fin.spreadPct > 0 ? "+" : ""}${fin.spreadPct}%)</span>
+        <span class="numeric ${isLower ? "spread-tag is-lower" : "spread-tag is-higher"}">${formatSpread(fin.spreadEok)} (${fin.spreadPct > 0 ? "+" : ""}${fin.spreadPct}%)</span>
       </div>
-      <div style="position:relative;height:28px;margin:4px 0;">
-        <div style="position:absolute;top:13px;left:0;right:0;height:4px;background:#E2E7EF;border-radius:99px;"></div>
-        <div style="position:absolute;top:12px;left:${left}%;width:${width}%;height:6px;background:${barColor};border-radius:99px;"></div>
-        <div style="position:absolute;top:8px;left:calc(${pReal}% - 6px);width:12px;height:12px;border-radius:50%;background:#2563EB;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.3);" title="실거래 평균"></div>
-        <div style="position:absolute;top:8px;left:calc(${pAsk}% - 6px);width:12px;height:12px;border-radius:50%;background:${barColor};border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,0.3);" title="매매 최저호가"></div>
+      <div class="spread-ruler-track">
+        <div class="spread-ruler-base"></div>
+        <div class="spread-ruler-fill ${isLower ? "is-lower" : "is-higher"}" style="left:${left}%;width:${width}%;"></div>
+        <div class="spread-ruler-dot is-real" style="left:calc(${pReal}% - 6px);" title="실거래 평균"></div>
+        <div class="spread-ruler-dot ${isLower ? "is-ask-lower" : "is-ask-higher"}" style="left:calc(${pAsk}% - 6px);" title="매매 최저호가"></div>
       </div>
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:#4B5B70;" class="numeric">
-        <span>실거래 평균 <strong style="color:#2563EB">${formatEok(apt.realPriceAvgEok)}</strong></span>
+      <div class="spread-ruler-legend numeric">
+        <span>실거래 평균 <strong style="color:var(--accent)">${formatEok(apt.realPriceAvgEok)}</strong></span>
         <span>최저호가 <strong>${formatEok(apt.askingMinEok)}</strong></span>
       </div>
     </div>
   `;
 }
 
-function renderDetailPane(containerEl, apt, evaluated, state) {
-  if (!containerEl || !apt) return;
-  const commute = evaluated.commuteById.get(apt.id);
-  const fin = evaluated.financeById.get(apt.id);
-  const effectiveBasis = evaluated.effectiveFilters.priceBasis;
-  const list = evaluated.filtered;
-  const idx = list.findIndex((a) => a.id === apt.id);
-  const total = list.length;
-  const isHiddenByFilter = idx === -1;
+function _formatMemoSummaryMeta(memo, storageError) {
+  if (storageError) return "기기에 저장 실패";
+  if (!hasAptMemo(memo)) return "클릭해 메모·태그 기록";
+  const parts = [];
+  if (memo.tags && memo.tags.length > 0) parts.push(`태그 ${memo.tags.length}개`);
+  if (memo.text && memo.text.trim()) parts.push("메모 있음");
+  return parts.join(" · ");
+}
+
+function updateDetailMemoSummaryUi(containerEl, aptId, memo, statusText, storageError) {
+  if (!containerEl || containerEl.dataset.renderedAptId !== aptId) return;
+  const metaEl = containerEl.querySelector("#detailMemoSummaryMeta");
+  if (metaEl) {
+    metaEl.textContent = _formatMemoSummaryMeta(memo, storageError);
+    metaEl.classList.toggle("has-memo", hasAptMemo(memo) && !storageError);
+    metaEl.classList.toggle("is-error", Boolean(storageError));
+  }
+  const statusEl = containerEl.querySelector("#detailMemoStatus");
+  if (statusEl && statusText !== undefined) {
+    statusEl.textContent = statusText;
+    statusEl.classList.toggle("is-error", Boolean(storageError));
+  }
+  const backupBtn = containerEl.querySelector("#detailMemoBackupBtn");
+  if (backupBtn) {
+    backupBtn.classList.toggle("hidden", !storageError);
+  }
+}
+
+function patchDetailHeaderActions(containerEl, apt, state) {
+  if (!containerEl || !apt || containerEl.dataset.renderedAptId !== apt.id) return;
+  const wrap = containerEl.querySelector("#detailHeadActions");
+  if (!wrap) return;
   const isFav = state.favorites.has(apt.id);
   const isComp = state.compareIds.includes(apt.id);
-  const tab = state.activeDetailTab || "price";
-  const landUrl = getNaverLandUrl(apt);
-  const mapUrl = getNaverMapUrl(apt.dong, apt.name);
+  wrap.innerHTML = `
+    <button type="button" class="row-icon-btn ${isFav ? "is-fav" : ""}" data-row-fav="${escHtml(apt.id)}" title="찜하기 (F)" aria-label="${escHtml(apt.name)} 찜">${isFav ? SVG_HEART_FILLED : SVG_HEART_OUTLINE}</button>
+    <button type="button" class="row-icon-btn ${isComp ? "is-comp" : ""}" data-row-comp="${escHtml(apt.id)}" title="비교함에 담기 (C)" aria-label="${escHtml(apt.name)} 비교">${SVG_COMPARE}</button>
+  `;
+}
 
-  let tabContent = "";
+function _buildDetailTabContentHtml(apt, commute, fin, state, effectiveBasis, tab) {
+  const pa = getDisplayPriceAnalytics(apt);
+  const jr = getJeonseRatioDisplay(apt);
 
   if (tab === "price") {
     const warnings = [];
     if (!apt.priceMeta.dealAreaMatched) {
       warnings.push(`최근 실거래 이력에 대상 면적(${apt.areaMin}~${apt.areaMax}㎡) 외 거래가 포함되어 있습니다.`);
     }
+    const noYearDeals = apt.totalDealsYear === 0 && (!pa || pa.dealCount1y === 0);
+    if (pa && !pa.areaComparable && !noYearDeals) {
+      warnings.push("대상 면적군에 복수 평형이 혼재되어 1년 신고가·등락률 비교를 생략했습니다.");
+    } else if (pa && !pa.windowComplete && !noYearDeals) {
+      warnings.push("일부 기간 실거래 조회가 불완전하여 1년 신고가·등락률 비교를 보류했습니다.");
+    }
     if (apt.priceMeta.askingAdjusted) {
       warnings.push(
         `단지 최저호가가 평형 편차 보정값입니다 (원본 최저 ${formatEok(apt.priceMeta.askingRawMinEok)}).`
       );
     }
-    if (apt.priceMeta.usedPreviousReal || apt.priceMeta.usedPreviousAsking) {
+    if (apt.priceMeta.usedPreviousReal || apt.priceMeta.usedPreviousAsking || apt.priceMeta.usedPreviousJeonse) {
       warnings.push("일부 가격 항목은 직전 정상 수집 스냅샷 값을 유지 중입니다.");
     }
 
-    const dealRows = (apt.recentDeals || [])
-      .map(
-        (d) => `
-        <tr>
-          <td class="numeric">${escHtml(d.date)}</td>
-          <td class="numeric">${escHtml(d.areaM2)}㎡</td>
-          <td class="numeric">${escHtml(d.floor)}층</td>
-          <td class="numeric"><strong>${escHtml(d.priceText)}</strong></td>
-        </tr>
-      `
-      )
-      .join("");
+    // 1-year analytics card (only rendered when priceAnalytics is populated in snapshot!)
+    let analyticsHtml = "";
+    if (pa) {
+      const badges = [];
+      if (pa.showNewHighBadge) {
+        const areaPrefix = pa.areaM2 ? `전용 ${Math.round(pa.areaM2)}㎡ ` : "";
+        badges.push(`<span class="analytics-badge is-newhigh">${escHtml(areaPrefix)}1년 신고가</span>`);
+      } else if (pa.displayVsPeakPct !== null) {
+        const pctTxt =
+          pa.displayVsPeakPct === 0
+            ? "전고가 동일 (0.0%)"
+            : `전고가 대비 ${pa.displayVsPeakPct > 0 ? "+" : ""}${pa.displayVsPeakPct.toFixed(1)}%`;
+        badges.push(`<span class="analytics-badge ${pa.displayVsPeakPct < 0 ? "is-below-peak" : "is-neutral"}">${escHtml(pctTxt)}</span>`);
+      }
+      if (pa.displayLatestDeltaEok !== null) {
+        const dCls = pa.displayLatestDeltaEok > 0 ? "is-up" : pa.displayLatestDeltaEok < 0 ? "is-down" : "is-neutral";
+        badges.push(`<span class="analytics-badge ${dCls} numeric">직전 대비 ${escHtml(formatSpread(pa.displayLatestDeltaEok))}</span>`);
+      }
 
-    tabContent = `
+      const metaSub = pa.comparable
+        ? [`최근 1년 ${pa.dealCount1y}건`, pa.areaM2 ? `전용 ${pa.areaM2}㎡` : null]
+            .filter(Boolean)
+            .join(" · ")
+        : noYearDeals
+        ? "최근 1년 거래 없음"
+        : `연간 ${apt.totalDealsYear}건 · ${!pa.areaComparable ? "면적 혼재(비교 불가)" : "조회 미완료"}`;
+
+      const peakDetail =
+        pa.comparable && pa.peak1yEok !== null
+          ? `${formatEok(pa.peak1yEok)}${pa.peak1yDate ? ` (${pa.peak1yDate}${pa.peak1yFloor ? ` · ${pa.peak1yFloor}층` : ""})` : ""}`
+          : noYearDeals
+          ? "—"
+          : "비교 불가";
+
+      const latestCohortText =
+        pa.comparable && pa.latest1yEok !== null
+          ? `분석 기준(${pa.areaM2 ? `전용 ${pa.areaM2}㎡` : "동일 면적군"}) 최신 거래: ${formatEok(pa.latest1yEok)}${pa.latest1yDate ? ` (${pa.latest1yDate})` : ""}`
+          : "";
+      const latestCohortNote = latestCohortText
+        ? `<div style="margin-top:6px;font-size:11.5px;color:var(--text-muted);" class="numeric">${escHtml(latestCohortText)}</div>`
+        : "";
+
+      analyticsHtml = `
+        <div class="viz-box analytics-card">
+          <div class="viz-title" style="margin-bottom:6px;">
+            <span>국토부 1년 실거래 분석</span>
+            <span style="font-size:11px;font-weight:500;color:var(--text-muted);">${escHtml(metaSub)}</span>
+          </div>
+          ${badges.length > 0 ? `<div class="analytics-badge-row">${badges.join("")}</div>` : ""}
+          <div class="analytics-mini-grid">
+            <div class="analytics-mini-item">
+              <span class="analytics-mini-label">1년 최고가</span>
+              <span class="analytics-mini-val numeric">${escHtml(peakDetail)}</span>
+            </div>
+            <div class="analytics-mini-item">
+              <span class="analytics-mini-label">1년 평균 · 최저</span>
+              <span class="analytics-mini-val numeric">${escHtml(pa.comparable && pa.avg1yEok !== null ? formatEok(pa.avg1yEok) : "—")} / ${escHtml(pa.comparable && pa.min1yEok !== null ? formatEok(pa.min1yEok) : "—")}</span>
+            </div>
+          </div>
+          ${latestCohortNote}
+        </div>
+      `;
+    }
+
+    const rentIncomplete = apt.priceMeta.rentWindowComplete === false;
+    const jeonseCaveats = [];
+    if (apt.priceMeta.jeonseAreaMatched === false) jeonseCaveats.push("면적 혼재");
+    if (apt.priceMeta.usedPreviousJeonse) jeonseCaveats.push("이전 수집");
+    const jeonseCaveatSuffix = jeonseCaveats.length > 0 ? ` · ${jeonseCaveats.join("·")}` : "";
+
+    const jeonseSummaryVal =
+      apt.realJeonseCount > 0 && apt.realJeonseAvgEok !== null
+        ? `${formatEok(apt.realJeonseAvgEok)} (${apt.realJeonseCount}건)${jr.isRealTrade && jr.ratioPct !== null ? ` · 전세가율 ${jr.ratioPct.toFixed(1)}%` : ""}${jeonseCaveatSuffix}`
+        : rentIncomplete
+        ? jr.ratioPct !== null
+          ? `전세 조회 미완료 · 호가 참고 ${jr.ratioPct.toFixed(1)}%`
+          : "1년 전세 조회 미완료"
+        : jr.ratioPct !== null
+        ? `${jr.ratioPct.toFixed(1)}% (네이버 호가 참고)`
+        : "최근 1년 전세 실거래 없음";
+
+    const jeonseSourceBadge =
+      apt.realJeonseCount > 0 && apt.realJeonseAvgEok !== null
+        ? '<span class="source-pill is-molit">국토부 실거래</span>'
+        : jr.source === "naver_asking"
+        ? '<span class="source-pill is-naver">네이버 호가 참고</span>'
+        : "";
+
+    const allDeals = apt.recentDeals || [];
+    const renderDealRow = (d) => `
+      <tr>
+        <td class="numeric">${escHtml(d.date || "-")}</td>
+        <td class="numeric">${d.areaM2 != null ? `${escHtml(d.areaM2)}㎡` : "-"}</td>
+        <td class="numeric">${escHtml(d.floor || "-")}층</td>
+        <td class="numeric col-right"><strong>${escHtml(d.priceText)}</strong></td>
+      </tr>
+    `;
+    const topDealsHtml = allDeals.slice(0, 5).map(renderDealRow).join("");
+    const extraDealsHtml = allDeals.length > 5 ? allDeals.slice(5).map(renderDealRow).join("") : "";
+    const hasMonthlyTrend = Boolean(pa && pa.comparable && Array.isArray(pa.monthlyTrend) && pa.monthlyTrend.length > 0);
+    const dealCountLabel = pa && pa.comparable ? `1년 ${pa.dealCount1y}건` : `연간 ${apt.totalDealsYear}건`;
+
+    return `
       ${warnings.length > 0 ? `<div class="notice-box">${warnings.map(escHtml).join("<br/>")}</div>` : ""}
+      ${analyticsHtml}
       ${buildSpreadBarHtml(apt, fin)}
       <div class="kv-card">
         <div class="kv-row"><span class="kv-key">최근 5건 평균 실거래</span><span class="kv-val numeric">${apt.realPriceAvgEok !== null ? `${formatEok(apt.realPriceAvgEok)} (${formatKoreanWonDetail(apt.realPriceAvgEok)})` : "가격 미확인"}</span></div>
         <div class="kv-row"><span class="kv-key">직전 실거래</span><span class="kv-val numeric">${escHtml(apt.realPriceLatestText)}</span></div>
-        <div class="kv-row"><span class="kv-key">최근 거래 범위</span><span class="kv-val numeric">${escHtml(apt.realPriceRangeText)} · 연간 ${apt.totalDealsYear}건</span></div>
+        <div class="kv-row"><span class="kv-key">최근 거래 범위</span><span class="kv-val numeric">${escHtml(apt.realPriceRangeText)} · ${escHtml(dealCountLabel)}</span></div>
         <div class="kv-row"><span class="kv-key">네이버 매매 호가</span><span class="kv-val numeric">${escHtml(apt.askingPriceText)} (${apt.dealArticleCount}건)</span></div>
+        <div class="kv-row"><span class="kv-key">전세 실거래 · 전세가율 ${jeonseSourceBadge}</span><span class="kv-val numeric">${escHtml(jeonseSummaryVal)}</span></div>
       </div>
       <div class="viz-box">
         <div class="viz-title">
-          <span>최근 실거래 이력 (${(apt.recentDeals || []).length}건)</span>
-          <span style="font-size:11px;font-weight:500;color:var(--text-muted);">최대 5건 기준</span>
+          <span>${hasMonthlyTrend ? "최근 12개월 월평균 실거래 추이" : `최근 실거래 이력 (${allDeals.length}건)`}</span>
+          <span style="font-size:11px;font-weight:500;color:var(--text-muted);">${hasMonthlyTrend ? "월평균 · 무거래월 공백" : "최근 체결 기준"}</span>
         </div>
-        ${buildSparklineSvg(apt.recentDeals)}
+        ${buildSparklineSvg(allDeals, hasMonthlyTrend ? pa.monthlyTrend : null, pa ? pa.asOf : "")}
         ${
-          dealRows
+          topDealsHtml
             ? `<table class="deals-table" style="margin-top:8px;">
-                <thead><tr><th>계약일</th><th>전용</th><th>층</th><th class="numeric">실거래가</th></tr></thead>
-                <tbody>${dealRows}</tbody>
+                <thead><tr><th>계약일</th><th>전용</th><th>층</th><th class="numeric col-right">실거래가</th></tr></thead>
+                <tbody>${topDealsHtml}</tbody>
               </table>`
+            : ""
+        }
+        ${
+          extraDealsHtml
+            ? `<details class="deals-more-details">
+                <summary>이전 거래 ${allDeals.length - 5}건 더보기</summary>
+                <table class="deals-table">
+                  <tbody>${extraDealsHtml}</tbody>
+                </table>
+              </details>`
             : ""
         }
       </div>
     `;
-  } else if (tab === "commute") {
+  }
+
+  if (tab === "commute") {
     const best = commute && commute.best;
     const ds = commute && commute.displayStop;
     const walkPct = best ? Math.round((best.walkMin / Math.max(1, best.totalMin)) * 100) : 0;
@@ -378,7 +742,7 @@ function renderDetailPane(containerEl, apt, evaluated, state) {
           <div class="route-row" style="--route-c:${opt.routeColor}">
             <div class="route-row-info">
               <div class="route-row-title">
-                <span class="route-id-pill">${escHtml(opt.routeId)}</span>
+                <span class="route-id-pill" style="color:${getContrastInk(opt.routeColor)}">${escHtml(opt.routeId)}</span>
                 <span>${escHtml(opt.routeName.replace(/^\([^)]+\)\s*/, ""))}</span>
                 <span class="ac-badge">${badge}</span>
               </div>
@@ -395,7 +759,7 @@ function renderDetailPane(containerEl, apt, evaluated, state) {
       })
       .join("");
 
-    tabContent = `
+    return `
       ${
         best
           ? `<div class="timeline-card">
@@ -434,8 +798,54 @@ function renderDetailPane(containerEl, apt, evaluated, state) {
         ${optionsHtml || '<div class="info-box">연결된 활성 노선이 없습니다.</div>'}
       </div>
     `;
-  } else if (tab === "finance") {
-    tabContent = `
+  }
+
+  if (tab === "finance") {
+    const jDeals = apt.recentJeonseDeals || [];
+    const jDealRows = jDeals
+      .map(
+        (d) => `
+        <tr>
+          <td class="numeric">${escHtml(d.date || "-")}</td>
+          <td class="numeric">${d.areaM2 != null ? `${escHtml(d.areaM2)}㎡` : "-"}</td>
+          <td class="numeric">${escHtml(d.floor || "-")}층</td>
+          <td>${escHtml(d.contractType || "-")}</td>
+          <td class="numeric col-right"><strong>${escHtml(d.priceText)}</strong></td>
+        </tr>
+      `
+      )
+      .join("");
+    const jMeta = apt.priceMeta || {};
+    const jArea = jMeta.jeonseAreaM2 ?? (jMeta.jeonseAreaMatched === true ? jMeta.analyticsAreaM2 : null);
+    const areaNote =
+      jMeta.jeonseAreaMatched === false
+        ? "면적 혼재 · 참고"
+        : jArea
+        ? `전용 ${jArea}㎡ · 갱신 포함`
+        : "순수 전세(월세 0원) · 갱신 포함";
+    const rentStatusNotes = [];
+    if (jMeta.rentWindowComplete === false) {
+      rentStatusNotes.push("일부 기간 전세 실거래 조회가 미완료 상태입니다.");
+    }
+    if (jMeta.usedPreviousJeonse) {
+      rentStatusNotes.push("직전 정상 수집 전세 스냅샷 값을 유지 중입니다.");
+    }
+    const jeonseAvgRowLabel =
+      apt.realJeonseCount > 0
+        ? "1년 순수 전세 평균"
+        : apt.realJeonseAvgEok !== null
+        ? "과거 전세 참고 (1년 0건)"
+        : "1년 순수 전세 평균";
+    const jeonseAvgRowVal =
+      apt.realJeonseCount > 0 && apt.realJeonseAvgEok !== null
+        ? `${formatEok(apt.realJeonseAvgEok)} (${apt.realJeonseCount}건)`
+        : jMeta.rentWindowComplete === false
+        ? "조회 미완료"
+        : apt.realJeonseAvgEok !== null
+        ? formatEok(apt.realJeonseAvgEok)
+        : "최근 1년 거래 없음";
+
+    return `
       <div class="viz-box">
         <label class="field-block">
           <span class="field-label">내 보유 현금 설정 (억)</span>
@@ -451,95 +861,249 @@ function renderDetailPane(containerEl, apt, evaluated, state) {
         <div class="kv-row"><span class="kv-key">보유 현금</span><span class="kv-val numeric">${formatKoreanWonDetail(state.cashEok)}</span></div>
         <div class="kv-row"><span class="kv-key">예상 추가 필요자금</span><span class="kv-val numeric" style="color:var(--accent-hover)">${fin.neededFund !== null ? (fin.neededFund <= 0 ? "보유 현금 범위 내" : formatKoreanWonDetail(fin.neededFund)) : "계산 불가"}</span></div>
       </div>
-      <div class="kv-card">
-        <div class="kv-row"><span class="kv-key">단지 최저 매매호가</span><span class="kv-val numeric">${apt.askingMinEok !== null ? formatEok(apt.askingMinEok) : "매물 없음"} (${apt.dealArticleCount}건)</span></div>
-        <div class="kv-row"><span class="kv-key">단지 최저 전세호가</span><span class="kv-val numeric">${apt.leaseMinEok !== null ? formatEok(apt.leaseMinEok) : "매물 없음"} (${apt.leaseArticleCount}건)</span></div>
-        <div class="kv-row"><span class="kv-key">매매·전세 단순 차액</span><span class="kv-val numeric">${fin.jeonseGapEok !== null ? formatEok(fin.jeonseGapEok) : "—"}</span></div>
+
+      <div class="viz-box">
+        <div class="viz-title">
+          <span>국토부 전세 실거래 <span class="source-pill is-molit">국토부 실거래</span></span>
+          <span style="font-size:11px;font-weight:500;color:var(--text-muted);">${escHtml(areaNote)}</span>
+        </div>
+        ${rentStatusNotes.length > 0 ? `<div class="notice-box" style="margin-bottom:8px;">${rentStatusNotes.map(escHtml).join("<br/>")}</div>` : ""}
+        <div class="kv-card">
+          <div class="kv-row"><span class="kv-key">최근 전세 실거래</span><span class="kv-val numeric">${escHtml(apt.realJeonseLatestText)}</span></div>
+          <div class="kv-row"><span class="kv-key">${escHtml(jeonseAvgRowLabel)}</span><span class="kv-val numeric">${escHtml(jeonseAvgRowVal)}</span></div>
+          ${apt.realJeonseCount > 0 && apt.realJeonseNewAvgEok !== null ? `<div class="kv-row"><span class="kv-key">신규 계약 평균 (참고)</span><span class="kv-val numeric">${formatEok(apt.realJeonseNewAvgEok)}</span></div>` : ""}
+          <div class="kv-row"><span class="kv-key">실거래 기반 전세가율</span><span class="kv-val numeric">${jr.isRealTrade && jr.ratioPct !== null ? `<strong style="color:var(--teal-text)">${jr.ratioPct.toFixed(1)}%</strong>` : "산출 불가"}</span></div>
+        </div>
+        ${
+          jDealRows
+            ? `<details class="deals-more-details" style="margin-top:8px;">
+                <summary>최근 국토부 전세 실거래 ${jDeals.length}건 보기</summary>
+                <table class="deals-table">
+                  <thead><tr><th>계약일</th><th>전용</th><th>층</th><th>구분</th><th class="numeric col-right">보증금</th></tr></thead>
+                  <tbody>${jDealRows}</tbody>
+                </table>
+              </details>`
+            : ""
+        }
       </div>
-      <div class="info-box">전세·매매 최저호가는 단지 전체 기준이므로 동일 평형·동일 동호수 매물 차액이 아닐 수 있습니다 (동일 면적 여부 미확인).</div>
-    `;
-  } else {
-    tabContent = `
-      <div class="kv-card">
-        <div class="kv-row"><span class="kv-key">법정동 주소</span><span class="kv-val">${escHtml(apt.dong)}</span></div>
-        <div class="kv-row"><span class="kv-key">생활권</span><span class="kv-val">${escHtml(getShortAreaLabel(apt.primaryArea))}${apt.secondaryAreas.length ? ` (${apt.secondaryAreas.map(getShortAreaLabel).join(", ")})` : ""}</span></div>
-        <div class="kv-row"><span class="kv-key">대상 평형</span><span class="kv-val">${escHtml(apt.sizeText)}</span></div>
-        <div class="kv-row"><span class="kv-key">준공 연도</span><span class="kv-val numeric">${apt.year ? `${apt.year}년` : "-"}</span></div>
-        <div class="kv-row"><span class="kv-key">총 세대수</span><span class="kv-val numeric">${apt.households ? `${apt.households.toLocaleString("ko-KR")}세대` : "-"}</span></div>
-        <div class="kv-row"><span class="kv-key">세대당 주차</span><span class="kv-val numeric ${apt.parking != null && apt.parking < 0.9 ? "parking-warn" : ""}">${apt.parking != null ? `${apt.parking.toFixed(2)}대` : "-"}</span></div>
-        <div class="kv-row"><span class="kv-key">지하철 언급</span><span class="kv-val">${escHtml(apt.subwayText || "-")}</span></div>
+
+      <div class="viz-box">
+        <div class="viz-title">
+          <span>네이버 매매·전세 호가 <span class="source-pill is-naver">네이버 호가 참고</span></span>
+          <span style="font-size:11px;font-weight:500;color:var(--text-muted);">단지 전체 · 면적 미검증</span>
+        </div>
+        <div class="kv-card">
+          <div class="kv-row"><span class="kv-key">단지 최저 매매호가</span><span class="kv-val numeric">${apt.askingMinEok !== null ? formatEok(apt.askingMinEok) : "매물 없음"} (${apt.dealArticleCount}건)</span></div>
+          <div class="kv-row"><span class="kv-key">단지 최저 전세호가</span><span class="kv-val numeric">${apt.leaseMinEok !== null ? formatEok(apt.leaseMinEok) : "매물 없음"} (${apt.leaseArticleCount}건)</span></div>
+          <div class="kv-row"><span class="kv-key">매매·전세 단순 차액</span><span class="kv-val numeric">${fin.jeonseGapEok !== null ? formatEok(fin.jeonseGapEok) : "—"}</span></div>
+          ${jr.source === "naver_asking" && jr.ratioPct !== null ? `<div class="kv-row"><span class="kv-key">호가 기준 전세가율 (참고)</span><span class="kv-val numeric">${jr.ratioPct.toFixed(1)}%</span></div>` : ""}
+        </div>
       </div>
-      ${apt.comment ? `<div class="info-box"><strong>단지 메모</strong><div style="margin-top:4px;color:var(--text-primary);">${escHtml(apt.comment)}</div></div>` : ""}
+      <div class="info-box">네이버 전세·매매 최저호가는 단지 전체 기준이므로 동일 평형·동일 동호수 매물 차액이 아닐 수 있습니다 (국토부 전세 실거래와 출처가 다릅니다).</div>
     `;
   }
 
-  containerEl.innerHTML = `
-    <div class="detail-nav">
-      <button type="button" class="detail-back-btn" id="detailBackBtn">
-        <svg class="icon-sm" viewBox="0 0 16 16" fill="none"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>목록</span>
-      </button>
-      <div class="detail-step-group">
-        <span>${isHiddenByFilter ? "필터 외 검색 단지" : `${total}개 중 ${idx + 1}번째`}</span>
-        <button type="button" class="mini-action-btn" id="detailPrevBtn" ${isHiddenByFilter || idx <= 0 ? "disabled" : ""} title="이전 단지 (↑)">‹ 이전</button>
-        <button type="button" class="mini-action-btn" id="detailNextBtn" ${isHiddenByFilter || idx >= total - 1 ? "disabled" : ""} title="다음 단지 (↓)">다음 ›</button>
-      </div>
+  return `
+    <div class="kv-card">
+      <div class="kv-row"><span class="kv-key">법정동 주소</span><span class="kv-val">${escHtml(apt.dong)}</span></div>
+      <div class="kv-row"><span class="kv-key">생활권</span><span class="kv-val">${escHtml(getShortAreaLabel(apt.primaryArea))}${apt.secondaryAreas.length ? ` (${apt.secondaryAreas.map(getShortAreaLabel).join(", ")})` : ""}</span></div>
+      <div class="kv-row"><span class="kv-key">대상 평형</span><span class="kv-val">${escHtml(apt.sizeText)}</span></div>
+      <div class="kv-row"><span class="kv-key">준공 연도</span><span class="kv-val numeric">${apt.year ? `${apt.year}년` : "-"}</span></div>
+      <div class="kv-row"><span class="kv-key">총 세대수</span><span class="kv-val numeric">${apt.households ? `${apt.households.toLocaleString("ko-KR")}세대` : "-"}</span></div>
+      <div class="kv-row"><span class="kv-key">세대당 주차</span><span class="kv-val numeric ${apt.parking != null && apt.parking < 0.9 ? "parking-warn" : ""}">${apt.parking != null ? `${apt.parking.toFixed(2)}대` : "-"}</span></div>
+      <div class="kv-row"><span class="kv-key">지하철 언급</span><span class="kv-val">${escHtml(apt.subwayText || "-")}</span></div>
     </div>
+    ${apt.comment ? `<div class="info-box"><strong>단지 참고 메모</strong><div style="margin-top:4px;color:var(--text-primary);">${escHtml(apt.comment)}</div></div>` : ""}
+  `;
+}
 
-    <div class="detail-scroll">
-      ${
-        isHiddenByFilter
-          ? `<div class="notice-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <span>현재 적용된 조건에서 제외된 단지입니다.</span>
-              <button type="button" class="mini-action-btn" data-action="reset-filters">조건 해제</button>
-            </div>`
-          : ""
+function renderDetailPane(containerEl, apt, evaluated, state, opts = {}) {
+  if (!containerEl || !apt) return;
+  const commute = evaluated.commuteById.get(apt.id);
+  const fin = evaluated.financeById.get(apt.id);
+  const effectiveBasis = evaluated.effectiveFilters.priceBasis;
+  const list = evaluated.filtered;
+  const idx = list.findIndex((a) => a.id === apt.id);
+  const total = list.length;
+  const isHiddenByFilter = idx === -1;
+  const isFav = state.favorites.has(apt.id);
+  const isComp = state.compareIds.includes(apt.id);
+  const tab = state.activeDetailTab || "price";
+  const landUrl = getNaverLandUrl(apt);
+  const hogangUrl = getHogangnonoUrl(apt);
+  const mapUrl = getNaverMapUrl(apt.dong, apt.name);
+  const memo = state.memos && Object.prototype.hasOwnProperty.call(state.memos, apt.id) ? state.memos[apt.id] : null;
+  const memoTags = new Set(memo && Array.isArray(memo.tags) ? memo.tags : []);
+  const reason = opts.reason || "full";
+
+  const navHtml = `
+    <button type="button" class="detail-back-btn" id="detailBackBtn">
+      ${SVG_CHEVRON_LEFT_SM}
+      <span>목록</span>
+    </button>
+    <div class="detail-step-group">
+      <span>${isHiddenByFilter ? "필터 외 검색 단지" : `${total}개 중 ${idx + 1}번째`}</span>
+      <button type="button" class="mini-action-btn" id="detailPrevBtn" ${isHiddenByFilter || idx <= 0 ? "disabled" : ""} title="이전 단지">${SVG_CHEVRON_LEFT_SM}<span>이전</span></button>
+      <button type="button" class="mini-action-btn" id="detailNextBtn" ${isHiddenByFilter || idx >= total - 1 ? "disabled" : ""} title="다음 단지"><span>다음</span>${SVG_CHEVRON_RIGHT_SM}</button>
+    </div>
+  `;
+
+  const hiddenBannerHtml = isHiddenByFilter
+    ? `<div class="notice-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span>현재 적용된 조건에서 제외된 단지입니다.</span>
+        <button type="button" class="mini-action-btn" data-action="reset-filters">조건 해제</button>
+      </div>`
+    : "";
+
+  const kpiHtml = `
+    <div class="kpi-card">
+      <div class="kpi-label">${escHtml(getPriceBasisLabel(effectiveBasis))}</div>
+      <div class="kpi-value numeric">${fin.activePrice !== null ? formatEok(fin.activePrice) : "미확인"}</div>
+      <div class="kpi-sub numeric">${effectiveBasis === "ASKING_MIN" ? `실거래 평균 ${apt.realPriceAvgEok !== null ? formatEok(apt.realPriceAvgEok) : "—"}` : `호가 ${apt.askingMinEok !== null ? formatEok(apt.askingMinEok) : "—"}`} ${fin.spreadEok !== null ? `(${formatSpread(fin.spreadEok)})` : ""}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">H3 예상 출근</div>
+      <div class="kpi-value numeric" style="color:var(--accent-hover)">${commute && commute.totalCommuteMin !== null ? `약 ${commute.totalCommuteMin}분` : "정규 없음"}</div>
+      <div class="kpi-sub">${commute && commute.displayStop ? `${escHtml(commute.displayStop.routeId)} · 도보 ${commute.displayStop.walkMin}분 (${commute.displayStop.dist}m)` : "연결 셔틀 없음"}</div>
+    </div>
+  `;
+
+  // Persistent detail shell: if SAME apartment is already rendered, NEVER destroy #detailMemoDetails / textarea!
+  if (containerEl.dataset.renderedAptId === apt.id && !opts.forceRebuild) {
+    const navEl = containerEl.querySelector("#detailNavWrap");
+    if (navEl) navEl.innerHTML = navHtml;
+    const bannerEl = containerEl.querySelector("#detailHiddenBanner");
+    if (bannerEl) bannerEl.innerHTML = hiddenBannerHtml;
+    patchDetailHeaderActions(containerEl, apt, state);
+
+    if (reason === "memoSync") {
+      return;
+    }
+
+    const kpiEl = containerEl.querySelector("#detailKpiGrid");
+    if (kpiEl) kpiEl.innerHTML = kpiHtml;
+
+    const tabsBar = containerEl.querySelector("#detailTabsBar");
+    if (tabsBar) {
+      tabsBar.querySelectorAll("[data-detail-tab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.detailTab === tab);
+      });
+    }
+
+    if (reason === "detailCashInput") {
+      const kv = containerEl.querySelector("#detailFinanceKv");
+      if (kv && fin) {
+        kv.innerHTML = `
+          <div class="kv-row"><span class="kv-key">기준 가격 (${escHtml(getPriceBasisLabel(effectiveBasis))})</span><span class="kv-val numeric">${fin.activePrice !== null ? formatKoreanWonDetail(fin.activePrice) : "가격 미확인"}</span></div>
+          <div class="kv-row"><span class="kv-key">보유 현금</span><span class="kv-val numeric">${formatKoreanWonDetail(state.cashEok)}</span></div>
+          <div class="kv-row"><span class="kv-key">예상 추가 필요자금</span><span class="kv-val numeric" style="color:var(--accent-hover)">${fin.neededFund !== null ? (fin.neededFund <= 0 ? "보유 현금 범위 내" : formatKoreanWonDetail(fin.neededFund)) : "계산 불가"}</span></div>
+        `;
       }
+      return;
+    }
+
+    const tabSection = containerEl.querySelector("#detailTabContent");
+    if (tabSection) {
+      tabSection.innerHTML = _buildDetailTabContentHtml(apt, commute, fin, state, effectiveBasis, tab);
+    }
+    return;
+  }
+
+  const tabContent = _buildDetailTabContentHtml(apt, commute, fin, state, effectiveBasis, tab);
+  const tagChipsHtml = APT_MEMO_TAGS.map((tag) => {
+    const active = memoTags.has(tag);
+    return `<button type="button" class="memo-tag-chip ${active ? "active" : ""}" data-memo-tag="${escHtml(tag)}" data-memo-apt-id="${escHtml(apt.id)}" aria-pressed="${active ? "true" : "false"}">${escHtml(tag)}</button>`;
+  }).join("");
+
+  const memoSummaryMeta = _formatMemoSummaryMeta(memo, state.memoStorageError);
+  const memoStatusInit = state.memoStorageError
+    ? "기기에 저장 실패 (JSON 백업 권장)"
+    : hasAptMemo(memo)
+    ? "저장됨"
+    : "자동 저장";
+
+  containerEl.innerHTML = `
+    <div class="detail-nav" id="detailNavWrap">${navHtml}</div>
+
+    <div class="detail-scroll" id="detailScroll">
+      <div id="detailHiddenBanner">${hiddenBannerHtml}</div>
       <div class="detail-head-row">
         <div>
           <h2 class="detail-title">${escHtml(apt.name)}</h2>
           <p class="detail-subtitle">${escHtml(apt.dong)} · ${escHtml(apt.sizeText)} · ${apt.year || "-"}년 · ${apt.households ? `${apt.households}세대` : "-"}</p>
         </div>
-        <div class="apt-row-actions">
-          <button type="button" class="row-icon-btn ${isFav ? "is-fav" : ""}" data-row-fav="${escHtml(apt.id)}" title="찜하기 (F)">${isFav ? SVG_HEART_FILLED : SVG_HEART_OUTLINE}</button>
-          <button type="button" class="row-icon-btn ${isComp ? "is-comp" : ""}" data-row-comp="${escHtml(apt.id)}" title="비교함에 담기 (C)">${SVG_COMPARE}</button>
+        <div class="apt-row-actions" id="detailHeadActions">
+          <button type="button" class="row-icon-btn ${isFav ? "is-fav" : ""}" data-row-fav="${escHtml(apt.id)}" title="찜하기 (F)" aria-label="${escHtml(apt.name)} 찜">${isFav ? SVG_HEART_FILLED : SVG_HEART_OUTLINE}</button>
+          <button type="button" class="row-icon-btn ${isComp ? "is-comp" : ""}" data-row-comp="${escHtml(apt.id)}" title="비교함에 담기 (C)" aria-label="${escHtml(apt.name)} 비교">${SVG_COMPARE}</button>
         </div>
       </div>
 
-      <div class="detail-kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label">${escHtml(getPriceBasisLabel(effectiveBasis))}</div>
-          <div class="kpi-value numeric">${fin.activePrice !== null ? formatEok(fin.activePrice) : "미확인"}</div>
-          <div class="kpi-sub numeric">${effectiveBasis === "ASKING_MIN" ? `실거래 평균 ${apt.realPriceAvgEok !== null ? formatEok(apt.realPriceAvgEok) : "—"}` : `호가 ${apt.askingMinEok !== null ? formatEok(apt.askingMinEok) : "—"}`} ${fin.spreadEok !== null ? `(${formatSpread(fin.spreadEok)})` : ""}</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">H3 예상 출근</div>
-          <div class="kpi-value numeric" style="color:var(--accent-hover)">${commute && commute.totalCommuteMin !== null ? `약 ${commute.totalCommuteMin}분` : "정규 없음"}</div>
-          <div class="kpi-sub">${commute && commute.displayStop ? `${escHtml(commute.displayStop.routeId)} · 도보 ${commute.displayStop.walkMin}분 (${commute.displayStop.dist}m)` : "연결 셔틀 없음"}</div>
-        </div>
-      </div>
+      <div class="detail-kpi-grid" id="detailKpiGrid">${kpiHtml}</div>
 
-      <div class="detail-tabs" role="tablist">
+      <details class="detail-memo-card" id="detailMemoDetails" data-memo-apt-id="${escHtml(apt.id)}">
+        <summary class="detail-memo-summary">
+          <span class="memo-summary-left">
+            <span class="memo-summary-icon" aria-hidden="true">${SVG_MEMO_BADGE}</span>
+            <strong>내 메모</strong>
+            <span class="memo-summary-meta ${hasAptMemo(memo) && !state.memoStorageError ? "has-memo" : ""} ${state.memoStorageError ? "is-error" : ""}" id="detailMemoSummaryMeta">${escHtml(memoSummaryMeta)}</span>
+          </span>
+          <span class="memo-summary-chevron" aria-hidden="true">${SVG_CHEVRON_DOWN_SM}</span>
+        </summary>
+        <div class="detail-memo-body">
+          <div class="memo-tags-row" role="group" aria-label="임장·호재 퀵태그">${tagChipsHtml}</div>
+          <label class="sr-only" for="detailMemoTextarea">${escHtml(apt.name)} 개인 메모</label>
+          <textarea
+            id="detailMemoTextarea"
+            class="memo-textarea"
+            data-memo-apt-id="${escHtml(apt.id)}"
+            rows="3"
+            maxlength="${APT_MEMO_MAX_TEXT_LEN}"
+            placeholder="임장 소감, 동·호수 특징, 주변 호재 메모"
+          ></textarea>
+          <div class="memo-foot-row">
+            <div class="memo-status-group">
+              <span class="memo-status ${state.memoStorageError ? "is-error" : ""}" id="detailMemoStatus" aria-live="polite">${escHtml(memoStatusInit)}</span>
+              <button type="button" class="memo-backup-link ${state.memoStorageError ? "" : "hidden"}" id="detailMemoBackupBtn">JSON 백업</button>
+            </div>
+            <span class="memo-privacy-hint">로컬 저장 · 외부 전송 없음</span>
+          </div>
+        </div>
+      </details>
+
+      <div class="detail-tabs" id="detailTabsBar" role="tablist">
         <button type="button" class="detail-tab-btn ${tab === "price" ? "active" : ""}" data-detail-tab="price">가격·실거래</button>
         <button type="button" class="detail-tab-btn ${tab === "commute" ? "active" : ""}" data-detail-tab="commute">출근·셔틀</button>
         <button type="button" class="detail-tab-btn ${tab === "finance" ? "active" : ""}" data-detail-tab="finance">자금·전세</button>
         <button type="button" class="detail-tab-btn ${tab === "info" ? "active" : ""}" data-detail-tab="info">단지정보</button>
       </div>
 
-      <div class="detail-section">${tabContent}</div>
+      <div class="detail-section" id="detailTabContent">${tabContent}</div>
     </div>
 
     <div class="detail-footer">
       <div class="detail-footer-links">
-        <a href="${escHtml(landUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">네이버 부동산 ↗</a>
-        <a href="${escHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">네이버 지도 ↗</a>
-        <button type="button" class="btn-secondary btn-sm" id="detailCopyUrlBtn" data-copy-url="${escHtml(landUrl)}">복사</button>
+        <a href="${escHtml(landUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm"><span>네이버 부동산</span>${SVG_EXTERNAL_XS}</a>
+        ${hogangUrl ? `<a href="${escHtml(hogangUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm btn-hogangnono"><span>호갱노노</span>${SVG_EXTERNAL_XS}</a>` : ""}
+        <a href="${escHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm"><span>네이버 지도</span>${SVG_EXTERNAL_XS}</a>
+        <button type="button" class="btn-secondary btn-sm" id="detailCopyUrlBtn" data-copy-url="${escHtml(landUrl)}" aria-label="네이버 부동산 링크 복사">복사</button>
       </div>
       <div id="detailUrlFallbackWrap" class="hidden">
         <input type="text" readonly class="url-fallback-input" value="${escHtml(landUrl)}" onclick="this.select()" aria-label="네이버 부동산 링크 복사 입력창" />
       </div>
     </div>
   `;
+
+  containerEl.dataset.renderedAptId = apt.id;
+  // Set textarea value strictly via DOM property; restore unsaved draft first if present!
+  const ta = containerEl.querySelector("#detailMemoTextarea");
+  if (ta) {
+    ta.value =
+      typeof opts.initialDraftText === "string"
+        ? opts.initialDraftText
+        : memo && typeof memo.text === "string"
+        ? memo.text
+        : "";
+  }
 }
 
 function renderComparisonTable(containerEl, evaluated, state) {
@@ -551,13 +1115,15 @@ function renderComparisonTable(containerEl, evaluated, state) {
     { key: "DEFAULT", label: "면적" },
     { key: "YEAR_DESC", label: "준공", numeric: true },
     { key: "REAL_AVG_ASC", label: "실거래 평균", numeric: true },
+    { key: "DEFAULT", label: "전고가 대비", numeric: true },
     { key: "ASKING_ASC", label: "최저 호가", numeric: true },
     { key: "SPREAD_ASC", label: "호가차", numeric: true },
+    { key: "DEFAULT", label: "전세 실거래·비율", numeric: true },
+    { key: "JEONSE_ASC", label: "전세 호가", numeric: true },
     { key: "PARKING_DESC", label: "주차", numeric: true },
     { key: "WALK_ASC", label: "정류장 도보", numeric: true },
     { key: "DEFAULT", label: "최적 셔틀" },
     { key: "COMMUTE_ASC", label: "H3 출근", numeric: true },
-    { key: "JEONSE_ASC", label: "최저 전세", numeric: true },
     { key: "FUND_ASC", label: `추가자금(현금${state.cashEok}억)`, numeric: true },
   ];
 
@@ -569,8 +1135,8 @@ function renderComparisonTable(containerEl, evaluated, state) {
   const headHtml = cols
     .map((c) => {
       const active = state.sortKey === c.key && c.key !== "DEFAULT";
-      const arrow = active ? (state.sortDir === "desc" ? " ↓" : " ↑") : "";
-      return `<th class="${c.sticky ? "col-sticky" : ""} ${c.numeric ? "numeric" : ""}" data-table-sort="${c.key}">${escHtml(c.label)}${arrow}</th>`;
+      const sortIcon = active ? (state.sortDir === "desc" ? SVG_SORT_DESC : SVG_SORT_ASC) : "";
+      return `<th class="${c.sticky ? "col-sticky" : ""} ${c.numeric ? "numeric" : ""}" data-table-sort="${c.key}"><span class="th-sort-inner"><span>${escHtml(c.label)}</span>${sortIcon}</span></th>`;
     })
     .join("");
 
@@ -579,20 +1145,49 @@ function renderComparisonTable(containerEl, evaluated, state) {
       const c = evaluated.commuteById.get(apt.id);
       const f = evaluated.financeById.get(apt.id);
       const ds = c && c.displayStop;
+      const pa = getDisplayPriceAnalytics(apt);
+      const jr = getJeonseRatioDisplay(apt);
+      const memo = state.memos && Object.prototype.hasOwnProperty.call(state.memos, apt.id) ? state.memos[apt.id] : null;
+      const memoDot = hasAptMemo(memo) ? `<span class="apt-memo-dot" role="img" aria-label="개인 메모 있음">${SVG_MEMO_BADGE}</span>` : "";
+
+      let vsPeakCell = "—";
+      if (pa) {
+        if (pa.showNewHighBadge) {
+          const hLbl = pa.areaM2 ? `${Math.round(pa.areaM2)}㎡ 신고가` : "신고가";
+          vsPeakCell = `<span class="row-high-pill">${escHtml(hLbl)}</span>`;
+        } else if (pa.displayVsPeakPct !== null) {
+          vsPeakCell = `${pa.displayVsPeakPct > 0 ? "+" : ""}${pa.displayVsPeakPct.toFixed(1)}%`;
+        }
+      }
+
+      let realJeonseCell = "—";
+      if (apt.realJeonseCount > 0 && apt.realJeonseAvgEok !== null) {
+        const jFlags = [];
+        if (apt.priceMeta?.jeonseAreaMatched === false) jFlags.push("혼재");
+        if (apt.priceMeta?.usedPreviousJeonse) jFlags.push("이전");
+        const jSuffix = jFlags.length > 0 ? ` <span style="color:var(--text-muted);font-size:11px;">(${escHtml(jFlags.join("·"))})</span>` : "";
+        realJeonseCell = `${apt.realJeonseAvgEok.toFixed(2)}${jr.isRealTrade && jr.ratioPct !== null ? ` (${jr.ratioPct.toFixed(0)}%)` : ""}${jSuffix}`;
+      } else if (jr.source === "naver_asking" && jr.ratioPct !== null) {
+        realJeonseCell = `<span style="color:var(--text-muted)">호가 ${jr.ratioPct.toFixed(0)}%</span>`;
+      }
+
+      const isSelected = state.selection.apartmentId === apt.id;
       return `
-        <tr data-table-apt="${escHtml(apt.id)}">
-          <td class="col-sticky"><strong>${escHtml(apt.name)}</strong></td>
+        <tr class="${isSelected ? "is-selected" : ""}" tabindex="0" data-table-apt="${escHtml(apt.id)}">
+          <td class="col-sticky">${memoDot}<strong>${escHtml(apt.name)}</strong></td>
           <td>${escHtml(getShortAreaLabel(apt.primaryArea))}</td>
           <td>${escHtml(apt.sizeText)}</td>
           <td class="numeric">${apt.year || "—"}</td>
           <td class="numeric"><strong>${apt.realPriceAvgEok !== null ? apt.realPriceAvgEok.toFixed(2) : "—"}</strong></td>
+          <td class="numeric">${vsPeakCell}</td>
           <td class="numeric">${apt.askingMinEok !== null ? apt.askingMinEok.toFixed(2) : "—"}</td>
           <td class="numeric ${f.spreadEok !== null && f.spreadEok < 0 ? "spread-tag is-lower" : ""}">${f.spreadEok !== null ? formatSpread(f.spreadEok) : "—"}</td>
+          <td class="numeric">${realJeonseCell}</td>
+          <td class="numeric">${apt.leaseMinEok !== null ? apt.leaseMinEok.toFixed(2) : "—"}</td>
           <td class="numeric ${apt.parking != null && apt.parking < 0.9 ? "parking-warn" : ""}">${apt.parking != null ? `${apt.parking.toFixed(2)}대` : "—"}</td>
           <td class="numeric">${ds ? `${ds.walkMin}분 (${ds.dist}m)` : "—"}</td>
           <td>${ds ? `<span class="route-inline"><span class="route-dot" style="background:${ds.routeColor}"></span>${escHtml(ds.routeId)}</span>` : "—"}</td>
-          <td class="numeric" style="color:var(--accent-hover);font-weight:700;">${c && c.totalCommuteMin !== null ? `${c.totalCommuteMin}분` : "정규 없음"}</td>
-          <td class="numeric">${apt.leaseMinEok !== null ? apt.leaseMinEok.toFixed(2) : "—"}</td>
+          <td class="numeric" style="color:var(--accent-hover);font-weight:600;">${c && c.totalCommuteMin !== null ? `${c.totalCommuteMin}분` : "정규 없음"}</td>
           <td class="numeric">${f.neededFund !== null ? (f.neededFund <= 0 ? "현금내" : f.neededFund.toFixed(2)) : "—"}</td>
         </tr>
       `;
@@ -619,7 +1214,7 @@ function renderCompareTray(trayEl, apartmentsById, state) {
     .map((id) => {
       const a = apartmentsById.get(id);
       if (!a) return "";
-      return `<span class="tray-chip">${escHtml(a.name)}<button type="button" data-tray-remove="${escHtml(id)}" aria-label="${escHtml(a.name)} 제거">×</button></span>`;
+      return `<span class="tray-chip">${escHtml(a.name)}<button type="button" data-tray-remove="${escHtml(id)}" aria-label="${escHtml(a.name)} 제거">${SVG_CLOSE_XS}</button></span>`;
     })
     .join("");
   trayEl.innerHTML = `
@@ -710,6 +1305,7 @@ function renderAutocomplete(panelEl, acData, highlightIdx = -1) {
           <span class="ac-item-sub">${escHtml(a.dong)} · ${escHtml(a.sizeText)}</span>
         </div>
         <div class="ac-item-right numeric">
+          ${item.matchedMemo ? '<span class="ac-badge memo-flag">메모 일치</span>' : ""}
           ${item.hiddenByFilters ? '<span class="ac-badge hidden-flag">조건 외</span>' : ""}
           <span>${a.realPriceAvgEok !== null ? formatEok(a.realPriceAvgEok) : "미확인"}</span>
           ${item.commuteMin !== null ? `<span style="color:var(--accent-hover)">${item.commuteMin}분</span>` : ""}
@@ -724,7 +1320,7 @@ function renderAutocomplete(panelEl, acData, highlightIdx = -1) {
       const hl = itemIdx === highlightIdx ? "is-highlighted" : "";
       html += `<button type="button" class="ac-item ${hl}" data-ac-idx="${itemIdx++}" data-ac-type="route" data-ac-id="${escHtml(r.id)}">
         <div class="ac-item-main">
-          <span class="ac-item-title"><span class="route-id-pill" style="background:${r.color}">${escHtml(r.id)}</span> ${escHtml(r.name.replace(/^\([^)]+\)\s*/, ""))}</span>
+          <span class="ac-item-title"><span class="route-id-pill" style="background:${escHtml(r.color)};color:${getContrastInk(r.color)}">${escHtml(r.id)}</span> ${escHtml(r.name.replace(/^\([^)]+\)\s*/, ""))}</span>
           <span class="ac-item-sub">${escHtml(r.scheduleNote || r.desc)}</span>
         </div>
         <div class="ac-item-right"><span class="ac-badge">${escHtml(r.typeLabel)}</span></div>
@@ -755,7 +1351,7 @@ function renderAutocomplete(panelEl, acData, highlightIdx = -1) {
   if (!html) {
     html = `<div style="padding:16px;text-align:center;font-size:13px;color:var(--text-muted);">일치하는 제안이 없습니다. Enter를 눌러 전체 목록에서 검색할 수 있습니다.</div>`;
   } else {
-    html += `<div class="ac-footer"><span>Enter 전체 검색</span><span>↑↓ 이동 · Esc 닫기</span></div>`;
+    html += `<div class="ac-footer"><span>Enter 전체 검색</span><span>방향키 이동 · Esc 닫기</span></div>`;
   }
 
   panelEl.innerHTML = html;
@@ -937,9 +1533,9 @@ function renderFilterPopover(hostEl, popoverKey, state, routes, evaluated, route
       <div>
         <div class="field-label" style="margin-bottom:6px;">목적별 퀵 프리셋 (기존 검색과 병행)</div>
         <div class="choice-grid">
-          <button type="button" class="choice-btn" data-quick-preset="VALUE_7">7억 이하 · 주차 1.0↑</button>
+          <button type="button" class="choice-btn" data-quick-preset="VALUE_7">7억 이하 · 주차 1.0대 이상</button>
           <button type="button" class="choice-btn" data-quick-preset="FAST_15">출근 15분 초근접</button>
-          <button type="button" class="choice-btn" data-quick-preset="NEW_BUILD">신축 (2016년↑)</button>
+          <button type="button" class="choice-btn" data-quick-preset="NEW_BUILD">신축 (2016년 이후)</button>
           <button type="button" class="choice-btn" data-quick-preset="GAP_3">전세차액 3억 이하</button>
         </div>
       </div>
@@ -975,15 +1571,16 @@ function renderFilterPopover(hostEl, popoverKey, state, routes, evaluated, route
         </label>
         <label class="field-block">
           <span class="field-label">추가 필요자금 상한</span>
-          <div class="input-unit-wrap"><input type="number" id="popMaxFund" step="0.5" min="0" max="20" placeholder="제한 없음" value="${f.maxNeededFund ?? ""}" /><span>억↓</span></div>
+          <div class="input-unit-wrap"><input type="number" id="popMaxFund" step="0.5" min="0" max="20" placeholder="제한 없음" value="${f.maxNeededFund ?? ""}" /><span>억 이하</span></div>
         </label>
       </div>
       <label class="field-block">
         <span class="field-label">매매·전세 차액 상한 (억)</span>
-        <div class="input-unit-wrap"><input type="number" id="popMaxJeonseGap" step="0.5" min="0" max="15" placeholder="제한 없음" value="${f.maxJeonseGap ?? ""}" /><span>억↓</span></div>
+        <div class="input-unit-wrap"><input type="number" id="popMaxJeonseGap" step="0.5" min="0" max="15" placeholder="제한 없음" value="${f.maxJeonseGap ?? ""}" /><span>억 이하</span></div>
       </label>
       <div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px;border-top:1px solid var(--border-default);padding-top:10px;">
-        <strong style="font-size:12px;color:var(--text-secondary);">데이터 신뢰 조건</strong>
+        <strong style="font-size:12px;color:var(--text-secondary);">개인 기록 · 데이터 신뢰 조건</strong>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" data-adv-flag="onlyHasMemo" ${f.onlyHasMemo ? "checked" : ""} /> 메모 있는 단지만 (${Object.keys(state.memos || {}).filter((k) => hasAptMemo(state.memos[k])).length}개)</label>
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" data-adv-flag="onlyHasRealPrice" ${f.onlyHasRealPrice ? "checked" : ""} /> 실거래 확인 가능한 단지만</label>
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" data-adv-flag="onlyHasAsking" ${f.onlyHasAsking ? "checked" : ""} /> 매매 호가 존재 단지만</label>
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" data-adv-flag="onlyHasJeonse" ${f.onlyHasJeonse ? "checked" : ""} /> 전세 호가 존재 단지만</label>
@@ -995,7 +1592,7 @@ function renderFilterPopover(hostEl, popoverKey, state, routes, evaluated, route
   hostEl.innerHTML = `
     <div class="popover-head">
       <span>${escHtml(headTitle)}</span>
-      <button type="button" class="icon-btn" data-pop-close="1" aria-label="닫기">×</button>
+      <button type="button" class="icon-btn" data-pop-close="1" aria-label="닫기">${SVG_CLOSE_XS}</button>
     </div>
     <div class="popover-body">${bodyHtml}</div>
     <div class="popover-foot">${footHtml}</div>
@@ -1018,7 +1615,7 @@ function buildRouteRowsHtml(visibleRoutes, f, state) {
             <input type="checkbox" data-route-check="${escHtml(r.id)}" ${checked ? "checked" : ""} />
             <div class="route-row-info">
               <div class="route-row-title">
-                <span class="route-id-pill">${escHtml(r.id)}</span>
+                <span class="route-id-pill" style="color:${getContrastInk(r.color)}">${escHtml(r.id)}</span>
                 <span>${escHtml(shortNm)}</span>
                 ${r.shiftOnly ? '<span class="ac-badge">교대조</span>' : ""}
               </div>
@@ -1052,9 +1649,9 @@ function updateFilterTriggerLabels(state, routes) {
   if (f.minPrice !== null && f.maxPrice !== null) {
     priceTxt = f.maxPriceExclusive ? `${f.minPrice}억대` : `${f.minPrice}~${f.maxPrice}억`;
   } else if (f.maxPrice !== null) {
-    priceTxt = `${f.maxPrice}억↓`;
+    priceTxt = `${f.maxPrice}억 이하`;
   } else if (f.minPrice !== null) {
-    priceTxt = `${f.minPrice}억↑`;
+    priceTxt = `${f.minPrice}억 이상`;
   }
   setPill("filterBtnPrice", priceTxt, f.minPrice !== null || f.maxPrice !== null || f.onlyAskBelowReal);
 
@@ -1062,7 +1659,7 @@ function updateFilterTriggerLabels(state, routes) {
   setPill("filterBtnSize", sizeTxt, f.sizeGroups.length > 0 || f.exactAreaM2 !== null);
 
   const commParts = [];
-  if (f.maxCommuteMinutes !== null) commParts.push(`${f.maxCommuteMinutes}분↓`);
+  if (f.maxCommuteMinutes !== null) commParts.push(`${f.maxCommuteMinutes}분 이내`);
   if (f.maxWalkDistance !== null) commParts.push(`${f.maxWalkDistance}m`);
   if (f.arrivalTarget) commParts.push(`${f.arrivalTarget}도착`);
   if (f.scheduleType !== "regular") commParts.push(f.scheduleType === "shift" ? "교대조" : "전체배차");
@@ -1076,7 +1673,7 @@ function updateFilterTriggerLabels(state, routes) {
   const mapBadge = document.getElementById("mapRoutesBadge");
   if (mapBadge) mapBadge.textContent = String(f.includedRouteIds.size);
 
-  setPill("filterBtnParking", f.minParking !== null ? `주차 ${f.minParking}대↑` : "주차 전체", f.minParking !== null);
+  setPill("filterBtnParking", f.minParking !== null ? `주차 ${f.minParking}대 이상` : "주차 전체", f.minParking !== null);
 
   const advCnt = [
     f.minYear !== null || f.maxYear !== null,
@@ -1084,6 +1681,7 @@ function updateFilterTriggerLabels(state, routes) {
     f.maxWalkMinutes !== null,
     f.maxJeonseGap !== null,
     f.maxNeededFund !== null,
+    f.onlyHasMemo,
     f.onlyHasRealPrice,
     f.onlyHasAsking,
     f.onlyHasJeonse,
@@ -1095,4 +1693,105 @@ function updateFilterTriggerLabels(state, routes) {
     advDot.textContent = String(advCnt);
     advDot.classList.toggle("hidden", advCnt === 0);
   }
+}
+
+function renderMapRouteStrip(stripEl, routes, state) {
+  if (!stripEl) return;
+  const showStrip = state.map.metric === "ROUTES" || Boolean(state.selection.focusedRouteId);
+  if (!showStrip) {
+    stripEl.classList.add("hidden");
+    stripEl.innerHTML = "";
+    return;
+  }
+
+  const focusedId = state.selection.focusedRouteId;
+  const activeCount = state.filters.includedRouteIds.size;
+  const allChip = `<button type="button" class="route-quick-chip ${!focusedId ? "active" : ""}" style="--rc:#1D4ED8" data-route-strip-id="ALL">전체 ${activeCount}</button>`;
+
+  const chips = routes
+    .filter((r) => state.filters.includedRouteIds.has(r.id) || r.id === focusedId)
+    .map((r) => {
+      const isAct = focusedId === r.id;
+      const shortNm = getShortRouteLabel(r);
+      return `<button type="button" class="route-quick-chip ${isAct ? "active" : ""}" style="--rc:${escHtml(r.color || "#2563EB")}" data-route-strip-id="${escHtml(r.id)}"><span class="route-dot"></span><span>${escHtml(r.id)}</span><span style="font-weight:600;opacity:0.9">${escHtml(shortNm)}</span></button>`;
+    })
+    .join("");
+
+  stripEl.innerHTML = allChip + chips;
+  stripEl.classList.remove("hidden");
+
+  if (focusedId) {
+    const activeBtn = stripEl.querySelector(`[data-route-strip-id="${focusedId}"]`);
+    if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+      activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  }
+}
+
+function renderMapRouteCard(cardEl, routes, state) {
+  if (!cardEl) return;
+  const focusedId = state.selection.focusedRouteId;
+  // Yield bottom space if mobile apartment preview card is open
+  if (!focusedId || state.selection.previewApartmentId) {
+    cardEl.classList.add("hidden");
+    cardEl.innerHTML = "";
+    return;
+  }
+
+  const route = routes.find((r) => r.id === focusedId);
+  if (!route) {
+    cardEl.classList.add("hidden");
+    cardEl.innerHTML = "";
+    return;
+  }
+
+  const stops = route.stops || [];
+  const totalMin = stops.length > 0 ? getRouteH3ElapsedMin(route) : null;
+  const isSolo = state.filters.includedRouteIds.size === 1 && state.filters.includedRouteIds.has(route.id);
+  const rc = route.color || "#2563EB";
+  const cleanName = route.name.replace(/^\([^)]+\)\s*/, "");
+  const metaParts = [
+    route.typeLabel || (route.type === "LOCAL" ? "근거리" : "수원통근"),
+    route.roadDistKm ? `약 ${route.roadDistKm}km` : null,
+    totalMin != null ? `시점→H3 ${totalMin}분` : null,
+    route.scheduleNote || null,
+  ].filter(Boolean);
+
+  const stopsHtml = stops
+    .map((st, idx) => {
+      const stopKey = makeStopKey(st.lat, st.lng);
+      const isAct = state.selection.focusedStopKey === stopKey;
+      const shortNm = getShortStopName(st.name);
+      const minTxt = idx === 0 ? "시점" : `+${st.elapsedMin}분`;
+      const arrow = idx < stops.length - 1 ? `<span class="route-stop-arrow" aria-hidden="true">${SVG_CHEVRON_RIGHT_XS}</span>` : "";
+      return `
+        <button type="button" class="route-stop-chip ${isAct ? "active" : ""}" style="--rc:${escHtml(rc)}" data-route-stop-key="${escHtml(stopKey)}" data-lat="${st.lat}" data-lng="${st.lng}" title="${escHtml(st.name)}">
+          <span class="route-stop-chip-no">${st.no}</span>
+          <span>${escHtml(shortNm)}</span>
+          <span class="route-stop-chip-min">${escHtml(minTxt)}</span>
+        </button>${arrow}
+      `;
+    })
+    .join("");
+
+  cardEl.innerHTML = `
+    <div class="route-card-head">
+      <div class="route-card-title-wrap">
+        <span class="route-id-pill" style="background:${escHtml(rc)};color:${getContrastInk(rc)};flex-shrink:0;">${escHtml(route.id)}</span>
+        <div style="min-width:0;">
+          <div class="route-card-title">${escHtml(cleanName)}</div>
+          <div class="route-card-meta">${escHtml(metaParts.join(" · "))}</div>
+        </div>
+      </div>
+      <div class="route-card-actions">
+        <button type="button" class="route-card-btn" data-route-step="-1" title="이전 노선" aria-label="이전 노선">${SVG_CHEVRON_LEFT_SM}</button>
+        <button type="button" class="route-card-btn" data-route-step="1" title="다음 노선" aria-label="다음 노선">${SVG_CHEVRON_RIGHT_SM}</button>
+        <button type="button" class="route-card-btn ${isSolo ? "is-accent" : ""}" data-route-card-solo="${escHtml(route.id)}" title="${isSolo ? "전체 노선 복원" : "이 노선 주변 단지만 보기"}">${isSolo ? "전체" : "단지만"}</button>
+        <button type="button" class="route-card-btn" data-open-tt="${escHtml(route.id)}">시간표</button>
+        <button type="button" class="route-card-btn" id="routeCardCloseBtn" aria-label="노선 안내 닫기">${SVG_CLOSE_XS}</button>
+      </div>
+    </div>
+    <div class="route-card-stops" role="list" aria-label="노선 정류장 순서">${stopsHtml}</div>
+  `;
+  cardEl.classList.remove("hidden");
 }

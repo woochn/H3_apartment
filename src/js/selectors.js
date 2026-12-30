@@ -32,6 +32,7 @@ function resolveEffectiveFilters(state, parsedQuery) {
     onlyHasJeonse: f.onlyHasJeonse,
     onlyAreaMatched: f.onlyAreaMatched,
     onlyAskBelowReal: f.onlyAskBelowReal,
+    onlyHasMemo: Boolean(f.onlyHasMemo),
     includedRouteIds: f.includedRouteIds,
     bounds: f.bounds,
     favoritesOnly: f.favoritesOnly,
@@ -44,7 +45,7 @@ function resolveEffectiveFilters(state, parsedQuery) {
  * Single unified non-area predicate used by BOTH `filtered` and `areaCounts`
  * (guarantees living-area chip counts can NEVER diverge from result list!).
  */
-function matchesNonAreaFilters(apt, commute, fin, state, ef, parsedQuery, searchIndex) {
+function matchesNonAreaFilters(apt, commute, fin, state, ef, parsedQuery, searchIndex, memoIndex = null) {
   if (!commute || !commute.hasReachableStop) return { ok: false, score: 0 };
 
   if (ef.explicitAptIds && !ef.explicitAptIds.has(apt.id)) return { ok: false, score: 0 };
@@ -58,6 +59,10 @@ function matchesNonAreaFilters(apt, commute, fin, state, ef, parsedQuery, search
   }
 
   if (ef.favoritesOnly && !state.favorites.has(apt.id)) return { ok: false, score: 0 };
+  if (ef.onlyHasMemo) {
+    const memo = state.memos && Object.prototype.hasOwnProperty.call(state.memos, apt.id) ? state.memos[apt.id] : null;
+    if (!hasAptMemo(memo)) return { ok: false, score: 0 };
+  }
 
   // Price bounds (NEVER pass missing-price apartments when price filter is set!)
   const activePrice = fin.activePrice;
@@ -124,7 +129,7 @@ function matchesNonAreaFilters(apt, commute, fin, state, ef, parsedQuery, search
     return { ok: false, score: 0 };
   }
 
-  const qMatch = scoreApartmentAgainstParsedQuery(apt, parsedQuery, searchIndex);
+  const qMatch = scoreApartmentAgainstParsedQuery(apt, parsedQuery, searchIndex, memoIndex);
   if (!qMatch.matched) return { ok: false, score: 0 };
 
   return { ok: true, score: qMatch.score };
@@ -139,10 +144,15 @@ function compareNullable(va, vb, asc = true) {
   return asc ? va - vb : vb - va;
 }
 
-function evaluateDataset(apartments, routes, areas, state, searchIndex, overrideFilters = null) {
+function evaluateDataset(apartments, routes, areas, state, searchIndex, overrideFilters = null, memoIndex = null) {
   const routesById = new Map(routes.map((r) => [r.id, r]));
   const parsedQuery = parseSearchQuery(state.query, routes, areas, apartments);
   const ef = overrideFilters || resolveEffectiveFilters(state, parsedQuery);
+  const resolvedMemoIndex =
+    memoIndex ||
+    (state.memos && Object.keys(state.memos).length > 0 && typeof buildMemoSearchIndex === "function"
+      ? buildMemoSearchIndex(state.memos)
+      : null);
   const commuteById = new Map();
   const financeById = new Map();
   const scoreById = new Map();
@@ -162,7 +172,7 @@ function evaluateDataset(apartments, routes, areas, state, searchIndex, override
     commuteById.set(apt.id, commute);
     financeById.set(apt.id, fin);
 
-    const baseRes = matchesNonAreaFilters(apt, commute, fin, state, ef, parsedQuery, searchIndex);
+    const baseRes = matchesNonAreaFilters(apt, commute, fin, state, ef, parsedQuery, searchIndex, resolvedMemoIndex);
     if (!baseRes.ok) continue;
 
     // Count for living area chips (exact same base predicate!)
@@ -304,25 +314,26 @@ function buildActiveFilterChips(state, routes, parsedQuery) {
     chips.push({ key: "routes", label: `노선 ${f.includedRouteIds.size}/${routes.length}개` });
   }
   if (f.minParking !== null) {
-    chips.push({ key: "minParking", label: `주차 ${f.minParking}대↑` });
+    chips.push({ key: "minParking", label: `주차 ${f.minParking}대 이상` });
   }
   if (f.minYear !== null || f.maxYear !== null) {
     chips.push({ key: "year", label: `준공 ${f.minYear || ""}~${f.maxYear || ""}` });
   }
   if (f.minHouseholds !== null) {
-    chips.push({ key: "minHouseholds", label: `${f.minHouseholds}세대↑` });
+    chips.push({ key: "minHouseholds", label: `${f.minHouseholds}세대 이상` });
   }
   if (f.maxJeonseGap !== null) {
-    chips.push({ key: "maxJeonseGap", label: `전세차액 ${f.maxJeonseGap}억↓` });
+    chips.push({ key: "maxJeonseGap", label: `전세차액 ${f.maxJeonseGap}억 이하` });
   }
   if (f.maxNeededFund !== null) {
-    chips.push({ key: "maxNeededFund", label: `추가자금 ${f.maxNeededFund}억↓` });
+    chips.push({ key: "maxNeededFund", label: `추가자금 ${f.maxNeededFund}억 이하` });
   }
   if (f.onlyHasRealPrice) chips.push({ key: "onlyHasRealPrice", label: "실거래 확인" });
   if (f.onlyHasAsking) chips.push({ key: "onlyHasAsking", label: "매매 호가 있음" });
   if (f.onlyHasJeonse) chips.push({ key: "onlyHasJeonse", label: "전세 호가 있음" });
   if (f.onlyAreaMatched) chips.push({ key: "onlyAreaMatched", label: "대상 면적 일치" });
   if (f.onlyAskBelowReal) chips.push({ key: "onlyAskBelowReal", label: "실거래보다 낮은 호가(참고)" });
+  if (f.onlyHasMemo) chips.push({ key: "onlyHasMemo", label: "메모 있는 단지만" });
   if (f.bounds) chips.push({ key: "bounds", label: "현재 지도 영역" });
   if (f.favoritesOnly) chips.push({ key: "favoritesOnly", label: "찜한 단지만" });
 
@@ -335,7 +346,7 @@ function buildActiveFilterChips(state, routes, parsedQuery) {
   return chips;
 }
 
-function computeRelaxationSuggestions(apartments, routes, areas, state, searchIndex) {
+function computeRelaxationSuggestions(apartments, routes, areas, state, searchIndex, memoIndex = null) {
   const candidates = [];
   const f = state.filters;
 
@@ -351,7 +362,7 @@ function computeRelaxationSuggestions(apartments, routes, areas, state, searchIn
       },
     };
     mutator(clone);
-    const res = evaluateDataset(apartments, routes, areas, clone, searchIndex);
+    const res = evaluateDataset(apartments, routes, areas, clone, searchIndex, null, memoIndex);
     if (res.filtered.length > 0) {
       candidates.push({ label, key, count: res.filtered.length });
     }
@@ -392,6 +403,9 @@ function computeRelaxationSuggestions(apartments, routes, areas, state, searchIn
   }
   if (f.favoritesOnly) {
     tryRelax("찜한 단지만 필터 해제", "favoritesOnly", (s) => { s.filters.favoritesOnly = false; });
+  }
+  if (f.onlyHasMemo) {
+    tryRelax("메모 있는 단지만 해제", "onlyHasMemo", (s) => { s.filters.onlyHasMemo = false; });
   }
 
   return candidates.sort((a, b) => b.count - a.count).slice(0, 4);

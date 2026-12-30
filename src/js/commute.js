@@ -1,4 +1,8 @@
 // Shuttle Distance Matrix, Deduplicated Stops & Schedule-Aware Commute Engine
+function makeStopKey(lat, lng) {
+  return `${Number(lat).toFixed(5)},${Number(lng).toFixed(5)}`;
+}
+
 function getDistanceMeters(lat1, lng1, lat2, lng2) {
   const R = 6371000;
   const toRad = (d) => (d * Math.PI) / 180;
@@ -56,7 +60,7 @@ function buildUniqueStops(routes) {
     const h3Min = getRouteH3ElapsedMin(route);
     (route.stops || []).forEach((stop) => {
       if (isCampusStopName(stop.name)) return;
-      const key = `${Number(stop.lat).toFixed(5)},${Number(stop.lng).toFixed(5)}`;
+      const key = makeStopKey(stop.lat, stop.lng);
       if (!map.has(key)) {
         map.set(key, {
           key,
@@ -101,7 +105,7 @@ function precomputeApartmentRouteCache(apartments, routes) {
           routeName: route.name,
           routeType: route.type,
           routeColor: route.color,
-          stopKey: `${Number(stop.lat).toFixed(5)},${Number(stop.lng).toFixed(5)}`,
+          stopKey: makeStopKey(stop.lat, stop.lng),
           stopNo: stop.no,
           stopName: stop.name,
           stopLat: Number(stop.lat),

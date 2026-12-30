@@ -82,7 +82,7 @@ function renderTimetableModal(routes) {
 
         const shiftHtml =
           shiftDeps.length > 0
-            ? `<div class="tt-dep-list"><span style="font-size:12px;font-weight:700;color:#5B21B6;align-self:center;">교대조:</span>${shiftDeps
+            ? `<div class="tt-dep-list"><span style="font-size:12px;font-weight:600;color:var(--slate-pin-text);align-self:center;">교대조:</span>${shiftDeps
                 .map((t) => `<span class="tt-dep-chip is-shift">${escHtml(t)} (H3 ${escHtml(addMinutesToTime(t, h3Min))})</span>`)
                 .join("")}</div>`
             : "";
@@ -110,7 +110,7 @@ function renderTimetableModal(routes) {
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
               <div>
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <span class="route-id-pill" style="background:${r.color}">${escHtml(r.id)}</span>
+                  <span class="route-id-pill" style="background:${escHtml(r.color)};color:${getContrastInk(r.color)}">${escHtml(r.id)}</span>
                   <strong style="font-size:14.5px;">${escHtml(r.name)}</strong>
                   <span class="ac-badge">${escHtml(r.typeLabel)} · H3 약 ${h3Min}분</span>
                 </div>
@@ -119,7 +119,7 @@ function renderTimetableModal(routes) {
               </div>
               <button type="button" class="btn-secondary btn-sm" data-tt-focus-route="${escHtml(r.id)}">지도에서 보기</button>
             </div>
-            <div style="margin-top:10px;font-size:12px;font-weight:700;color:var(--text-secondary);">1번 정류장 출발 시각 (${escHtml(r.scheduleNote || "")})</div>
+            <div style="margin-top:10px;font-size:12px;font-weight:600;color:var(--text-secondary);">1번 정류장 출발 시각 (${escHtml(r.scheduleNote || "")})</div>
             <div class="tt-dep-list">${regHtml}</div>
             ${shiftHtml}
             <div class="tt-stops-grid">${stopsHtml}</div>
@@ -166,6 +166,14 @@ function renderCompareModal(apartmentsById, routes, evaluated, state) {
   const maxPark = bestMax(items.map((x) => x.apt.parking));
   const maxYear = bestMax(items.map((x) => x.apt.year));
 
+  // Highlight best jeonse ratio ONLY when all ratios come from the same MOLIT real-trade source (never mix sources!)
+  const ratioItems = items.filter((x) => x.apt.jeonseRatioPct !== null && x.apt.jeonseRatioSource);
+  const allRatiosMolit =
+    ratioItems.length >= 2 && ratioItems.every((x) => x.apt.jeonseRatioSource === "molit_rent");
+  const maxMolitJeonseRatio = allRatiosMolit
+    ? bestMax(ratioItems.map((x) => x.apt.jeonseRatioPct))
+    : null;
+
   body.innerHTML = `
     <div style="overflow-x:auto;">
       <table class="compare-matrix">
@@ -173,22 +181,24 @@ function renderCompareModal(apartmentsById, routes, evaluated, state) {
           <tr>
             <th style="width:140px;">항목</th>
             ${items
-              .map(
-                ({ apt }) => `
-                <th style="min-width:180px;">
+              .map(({ apt }) => {
+                const hogangUrl = getHogangnonoUrl(apt);
+                return `
+                <th style="min-width:190px;">
                   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
                     <div>
-                      <div style="font-size:14px;font-weight:800;">${escHtml(apt.name)}</div>
-                      <div style="font-size:11.5px;font-weight:500;color:var(--text-muted);">${escHtml(apt.dong)}</div>
+                      <div style="font-size:14px;font-weight:600;">${escHtml(apt.name)}</div>
+                      <div style="font-size:11.5px;font-weight:400;color:var(--text-muted);">${escHtml(apt.dong)}</div>
                     </div>
-                    <button type="button" class="icon-btn" style="width:24px;height:24px;" data-compare-remove="${escHtml(apt.id)}" aria-label="제거">×</button>
+                    <button type="button" class="icon-btn" style="width:24px;height:24px;" data-compare-remove="${escHtml(apt.id)}" aria-label="제거">${SVG_CLOSE_XS}</button>
                   </div>
-                  <div style="margin-top:8px;display:flex;gap:6px;">
+                  <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
                     <button type="button" class="btn-secondary btn-sm" data-compare-focus="${escHtml(apt.id)}">상세·지도</button>
-                    <a href="${escHtml(getNaverLandUrl(apt))}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">네이버 ↗</a>
+                    <a href="${escHtml(getNaverLandUrl(apt))}" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm"><span>네이버</span>${SVG_EXTERNAL_XS}</a>
+                    ${hogangUrl ? `<a href="${escHtml(hogangUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm btn-hogangnono"><span>호갱노노</span>${SVG_EXTERNAL_XS}</a>` : ""}
                   </div>
-                </th>`
-              )
+                </th>`;
+              })
               .join("")}
           </tr>
         </thead>
@@ -206,6 +216,34 @@ function renderCompareModal(apartmentsById, routes, evaluated, state) {
             ${items.map(({ apt }) => `<td class="numeric ${apt.realPriceAvgEok === minAvg && minAvg !== null ? "is-best" : ""}">${apt.realPriceAvgEok !== null ? formatEok(apt.realPriceAvgEok) : "미확인"}<div style="font-size:11px;font-weight:400;color:var(--text-muted);">${escHtml(apt.realPriceRangeText)}</div></td>`).join("")}
           </tr>
           <tr>
+            <th>1년 최고가 / 등락</th>
+            ${items
+              .map(({ apt }) => {
+                const pa = getDisplayPriceAnalytics(apt);
+                if (!pa) return `<td class="numeric">—</td>`;
+                const noYearDeals = apt.totalDealsYear === 0 && pa.dealCount1y === 0;
+                if (noYearDeals) {
+                  return `<td class="numeric" style="color:var(--text-muted);">—<div style="font-size:11px;margin-top:2px;">최근 1년 거래 없음</div></td>`;
+                }
+                if (!pa.comparable || pa.peak1yEok === null) {
+                  return `<td class="numeric" style="color:var(--text-muted);">비교 불가<div style="font-size:11px;margin-top:2px;">연간 ${apt.totalDealsYear}건 · ${!pa.areaComparable ? "면적 혼재" : "조회 미완료"}</div></td>`;
+                }
+                const subParts = [];
+                if (pa.showNewHighBadge) {
+                  const hLbl = pa.areaM2 ? `전용 ${Math.round(pa.areaM2)}㎡ 1년 신고가` : "1년 신고가";
+                  subParts.push(`<span class="row-high-pill">${escHtml(hLbl)}</span>`);
+                } else if (pa.displayVsPeakPct !== null) {
+                  subParts.push(`전고가 대비 ${pa.displayVsPeakPct > 0 ? "+" : ""}${pa.displayVsPeakPct.toFixed(1)}%`);
+                }
+                if (pa.displayLatestDeltaEok !== null) {
+                  subParts.push(`직전 ${formatSpread(pa.displayLatestDeltaEok)}`);
+                }
+                const areaHint = pa.areaM2 ? `전용 ${pa.areaM2}㎡ 기준` : `1년 ${pa.dealCount1y}건`;
+                return `<td class="numeric">${formatEok(pa.peak1yEok)}<div style="font-size:11px;font-weight:500;color:var(--text-secondary);margin-top:2px;">${subParts.length ? subParts.join(" · ") : escHtml(areaHint)}</div>${subParts.length && pa.areaM2 ? `<div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${escHtml(areaHint)}</div>` : ""}</td>`;
+              })
+              .join("")}
+          </tr>
+          <tr>
             <th>직전 실거래</th>
             ${items.map(({ apt }) => `<td class="numeric">${escHtml(apt.realPriceLatestText)}</td>`).join("")}
           </tr>
@@ -218,8 +256,36 @@ function renderCompareModal(apartmentsById, routes, evaluated, state) {
             ${items.map(({ fin }) => `<td class="numeric">${fin.spreadEok !== null ? `${formatSpread(fin.spreadEok)} (${fin.spreadPct > 0 ? "+" : ""}${fin.spreadPct}%)` : "—"}</td>`).join("")}
           </tr>
           <tr>
-            <th>전세 / 단순 차액</th>
-            ${items.map(({ apt, fin }) => `<td class="numeric ${fin.jeonseGapEok === minGap && minGap !== null ? "is-best" : ""}">전세 ${escHtml(apt.leaseMinText)} (${apt.leaseArticleCount}건)<div style="font-size:11px;font-weight:500;">차액 ${fin.jeonseGapEok !== null ? formatEok(fin.jeonseGapEok) : "—"}</div></td>`).join("")}
+            <th>국토부 전세 실거래 / 전세가율</th>
+            ${items
+              .map(({ apt }) => {
+                const jr = getJeonseRatioDisplay(apt);
+                const isBest =
+                  allRatiosMolit &&
+                  maxMolitJeonseRatio !== null &&
+                  apt.jeonseRatioSource === "molit_rent" &&
+                  apt.jeonseRatioPct === maxMolitJeonseRatio;
+                const avgTxt =
+                  apt.realJeonseCount > 0 && apt.realJeonseAvgEok !== null
+                    ? `${formatEok(apt.realJeonseAvgEok)} (${apt.realJeonseCount}건)`
+                    : apt.priceMeta?.rentWindowComplete === false
+                    ? "조회 미완료"
+                    : "1년 실거래 없음";
+                const ratioTxt =
+                  jr.ratioPct !== null
+                    ? `전세가율 ${jr.ratioPct.toFixed(1)}% (${jr.isRealTrade ? "국토부 실거래" : "네이버 호가 참고"})`
+                    : "전세가율 산출 불가";
+                const jNotes = [];
+                if (apt.priceMeta?.jeonseAreaMatched === false) jNotes.push("면적 혼재 참고");
+                if (apt.priceMeta?.usedPreviousJeonse) jNotes.push("이전 수집값 유지");
+                const jNoteHtml = jNotes.length > 0 ? `<div style="font-size:11px;color:var(--warn-text);margin-top:2px;">${escHtml(jNotes.join(" · "))}</div>` : "";
+                return `<td class="numeric ${isBest ? "is-best" : ""}">${escHtml(avgTxt)}<div style="font-size:11px;font-weight:500;color:var(--text-secondary);margin-top:2px;">${escHtml(ratioTxt)}</div>${jNoteHtml}</td>`;
+              })
+              .join("")}
+          </tr>
+          <tr>
+            <th>네이버 전세 호가 / 차액 (참고)</th>
+            ${items.map(({ apt, fin }) => `<td class="numeric ${fin.jeonseGapEok === minGap && minGap !== null ? "is-best" : ""}">전세 ${escHtml(apt.leaseMinText)} (${apt.leaseArticleCount}건)<div style="font-size:11px;font-weight:500;">단순 차액 ${fin.jeonseGapEok !== null ? formatEok(fin.jeonseGapEok) : "—"}</div></td>`).join("")}
           </tr>
           <tr>
             <th>추가 필요자금 (현금 ${state.cashEok}억)</th>
@@ -244,10 +310,85 @@ function renderCompareModal(apartmentsById, routes, evaluated, state) {
             <th>세대당 주차</th>
             ${items.map(({ apt }) => `<td class="numeric ${apt.parking === maxPark && maxPark !== null ? "is-best" : ""}">${apt.parking != null ? `${apt.parking.toFixed(2)}대` : "—"}</td>`).join("")}
           </tr>
+          <tr>
+            <th>내 메모 · 태그</th>
+            ${items
+              .map(({ apt }) => {
+                const m = state.memos && Object.prototype.hasOwnProperty.call(state.memos, apt.id) ? state.memos[apt.id] : null;
+                if (!hasAptMemo(m)) return `<td style="color:var(--text-muted);">—</td>`;
+                const tagsHtml = (m.tags || [])
+                  .map((tg) => `<span class="compare-memo-tag">${escHtml(tg)}</span>`)
+                  .join("");
+                const rawTxt = String(m.text || "").trim();
+                // Truncate raw string FIRST, then escape to prevent broken HTML entities!
+                const clipped = rawTxt.length > 72 ? `${rawTxt.slice(0, 72)}…` : rawTxt;
+                return `<td>
+                  ${tagsHtml ? `<div class="compare-memo-tags">${tagsHtml}</div>` : ""}
+                  ${clipped ? `<div class="compare-memo-text">${escHtml(clipped)}</div>` : ""}
+                </td>`;
+              })
+              .join("")}
+          </tr>
         </tbody>
       </table>
     </div>
   `;
+}
+
+function renderMemoBackupSection(state, pendingImport = null, importError = "") {
+  const countEl = document.getElementById("memoBackupCountText");
+  const errBanner = document.getElementById("memoStorageErrorBanner");
+  const previewBox = document.getElementById("memoImportPreviewBox");
+  const summaryEl = document.getElementById("memoImportSummaryText");
+  const importErrBox = document.getElementById("memoImportErrorBox");
+
+  const memoCount = Object.keys(state.memos || {}).filter((k) => hasAptMemo(state.memos[k])).length;
+  if (countEl) {
+    countEl.textContent = `저장된 단지 메모 ${memoCount}개 · 현재 브라우저 로컬 저장`;
+  }
+  if (errBanner) {
+    if (state.memoStorageError) {
+      const reasonTxt =
+        state.memoStorageError === "quota"
+          ? "브라우저 저장 공간이 부족합니다."
+          : state.memoStorageError === "blocked"
+          ? "브라우저 설정(또는 iframe 제한)으로 로컬 저장이 차단되었습니다."
+          : state.memoStorageError === "unavailable"
+          ? "현재 환경에서 브라우저 로컬 저장소를 사용할 수 없습니다."
+          : "브라우저 로컬 저장에 실패했습니다.";
+      errBanner.textContent = `${reasonTxt} 현재 세션 메모는 유지 중이며, JSON 내보내기로 백업할 수 있습니다.`;
+      errBanner.classList.remove("hidden");
+    } else {
+      errBanner.textContent = "";
+      errBanner.classList.add("hidden");
+    }
+  }
+  // Always reset import merge radio back to safe default (keep_existing) on modal open / file selection!
+  const defaultModeRadio = document.querySelector('input[name="memoImportMode"][value="keep_existing"]');
+  if (defaultModeRadio) defaultModeRadio.checked = true;
+  if (importErrBox) {
+    if (importError) {
+      importErrBox.textContent = importError;
+      importErrBox.classList.remove("hidden");
+    } else {
+      importErrBox.textContent = "";
+      importErrBox.classList.add("hidden");
+    }
+  }
+  if (previewBox && summaryEl) {
+    if (pendingImport && pendingImport.ok) {
+      const st = pendingImport.stats;
+      const parts = [
+        `파일: ${pendingImport.fileName || "backup.json"}`,
+        `유효 ${st.totalValid}건 (신규 ${st.newCount}건 · 충돌 ${st.conflictCount}건${st.unknownCount > 0 ? ` · 미등록 ID ${st.unknownCount}건 제외` : ""})`,
+      ];
+      summaryEl.textContent = parts.join(" — ");
+      previewBox.classList.remove("hidden");
+    } else {
+      summaryEl.textContent = "";
+      previewBox.classList.add("hidden");
+    }
+  }
 }
 
 function renderSyncModalInfo(state) {

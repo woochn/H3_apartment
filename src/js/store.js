@@ -12,6 +12,11 @@ function createInitialState(routes) {
   const savedFavs = safeStorage.getJson("H3_FAV_APTS", []);
   const savedComp = safeStorage.getJson("H3_COMPARE_APTS", []);
   const savedRecent = safeStorage.getJson("H3_RECENT_SEARCHES", []);
+  const validAptIdSet =
+    typeof STATIC_APARTMENTS !== "undefined" && Array.isArray(STATIC_APARTMENTS)
+      ? new Set(STATIC_APARTMENTS.map((a) => a.id))
+      : null;
+  const savedMemos = typeof loadMemos === "function" ? loadMemos(validAptIdSet) : Object.create(null);
 
   return {
     query: "",
@@ -45,6 +50,7 @@ function createInitialState(routes) {
       onlyHasJeonse: false,
       onlyAreaMatched: false,
       onlyAskBelowReal: false,
+      onlyHasMemo: false,
       includedRouteIds,
       routeTypeQuick: "ALL", // UI tab in route panel: "ALL" | "LOCAL" | "COMMUTE"
       bounds: null, // { south, west, north, east } | null
@@ -78,6 +84,8 @@ function createInitialState(routes) {
     favorites: new Set(Array.isArray(savedFavs) ? savedFavs : []),
     compareIds: Array.isArray(savedComp) ? savedComp.slice(0, 4) : [],
     recentSearches: Array.isArray(savedRecent) ? savedRecent.slice(0, 10) : [],
+    memos: savedMemos,
+    memoStorageError: null,
     cashEok: 1.5,
     walkBufferMin: 3, // boarding buffer minutes for door-to-door timeline
 

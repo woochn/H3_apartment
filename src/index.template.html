@@ -24,8 +24,8 @@
 
         <div class="search-shell" id="searchShell">
           <svg class="icon search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
-            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.5" />
+            <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <input
             type="text"
@@ -33,13 +33,13 @@
             class="search-input"
             autocomplete="off"
             spellcheck="false"
-            placeholder="단지명·초성(ㅁㅍㅆㅇ)·생활권(광교)·노선(R1)·조건(7억 이하)"
+            placeholder="단지명, 생활권, 노선(R1), 조건(7억 이하)"
             aria-label="단지, 생활권, 정류장, 노선, 조건 통합 검색"
             aria-expanded="false"
             aria-controls="searchAutocomplete"
           />
           <button type="button" id="searchClearBtn" class="icon-btn search-clear hidden" aria-label="검색어 지우기">
-            <svg class="icon" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg class="icon" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
           <div id="searchAutocomplete" class="autocomplete-panel hidden" role="listbox" aria-label="검색 제안"></div>
@@ -52,18 +52,18 @@
           </div>
 
           <button type="button" class="header-btn" id="openTimetableBtn" title="노선별 출근 시간표">
-            <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.7"/><path d="M10 6v4.2l2.8 1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4.2l2.8 1.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="btn-label">시간표</span>
           </button>
 
           <button type="button" class="header-btn" id="favOnlyBtn" title="찜한 단지만 보기" aria-pressed="false">
-            <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16.5s-6.2-3.9-6.2-8.4A3.6 3.6 0 0 1 10 5.5a3.6 3.6 0 0 1 6.2 2.6c0 4.5-6.2 8.4-6.2 8.4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16.5s-6.2-3.9-6.2-8.4A3.6 3.6 0 0 1 10 5.5a3.6 3.6 0 0 1 6.2 2.6c0 4.5-6.2 8.4-6.2 8.4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="btn-label">찜</span>
             <span class="pill-count" id="favCountBadge">0</span>
           </button>
 
           <button type="button" class="header-btn" id="openCompareBtn" title="관심 단지 스펙 비교함">
-            <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 5h12M7 5v10M13 5v10M4 15h6M10 15h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 5h12M7 5v10M13 5v10M4 15h6M10 15h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="btn-label">비교</span>
             <span class="pill-count" id="compareCountBadge">0/4</span>
           </button>
@@ -134,6 +134,9 @@
 
     <!-- Main Content Area: 2-Pane Split Workspace OR Full-Width Comparison Table -->
     <main class="workspace" id="workspace">
+      <!-- Mobile Bottom-Sheet Backdrop Scrim -->
+      <div class="mobile-sheet-scrim" id="mobileSheetScrim" aria-hidden="true"></div>
+
       <!-- Left Panel: Living Areas + Active Chips + Compact List OR Slide-Over Detail -->
       <aside class="left-panel" id="leftPanel" aria-label="단지 검색 결과 및 상세">
         <!-- Mobile Sheet Handle / Explicit Mode Switcher -->
@@ -198,12 +201,16 @@
             <button type="button" class="seg-btn" data-metric="ASKING_MIN">호가</button>
             <button type="button" class="seg-btn" data-metric="COMMUTE">출근</button>
             <button type="button" class="seg-btn" data-metric="SPREAD">호가차</button>
+            <button type="button" class="seg-btn" data-metric="ROUTES">노선</button>
           </div>
           <div class="map-focus-banner hidden" id="mapFocusBanner">
             <span id="mapFocusText"></span>
             <button type="button" id="mapFocusClearBtn" class="banner-clear-btn" aria-label="강조 해제">해제</button>
           </div>
         </div>
+
+        <!-- Map Route Quick-Explore Strip (shown in ROUTES mode or route focus) -->
+        <div class="map-route-strip hidden" id="mapRouteStrip" role="group" aria-label="셔틀 노선 빠른 선택"></div>
 
         <!-- Map Top-Center: Manual Bounds Search Button -->
         <div class="map-overlay map-top-center">
@@ -216,8 +223,9 @@
         <!-- Map Top-Right: Unified Layer/Route Trigger + Tile Switcher -->
         <div class="map-overlay map-top-right">
           <button type="button" class="map-control-btn" id="mapOpenRoutesBtn" title="셔틀 노선 및 지도 레이어 설정">
-            <svg class="icon-sm" viewBox="0 0 16 16" fill="none"><path d="M2 5.5L8 2.5l6 3-6 3-6-3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2 8.5l6 3 6-3M2 11.5l6 3 6-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>노선·레이어</span>
+            <svg class="icon-sm" viewBox="0 0 16 16" fill="none"><path d="M2 5.5L8 2.5l6 3-6 3-6-3Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 8.5l6 3 6-3M2 11.5l6 3 6-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="map-btn-text-full">노선·레이어</span>
+            <span class="map-btn-text-short">레이어</span>
             <span class="mini-badge" id="mapRoutesBadge">18</span>
           </button>
 
@@ -236,6 +244,9 @@
         <div class="map-overlay map-bottom-right">
           <div class="map-legend" id="mapLegend"></div>
         </div>
+
+        <!-- Focused Route Spotlight Card (Desktop & Mobile Map Mode) -->
+        <div class="map-route-card hidden" id="mapRouteCard" aria-label="선택 노선 경유지 안내"></div>
 
         <!-- Mobile Map-Only Selected Complex Summary Card -->
         <div class="mobile-map-card hidden" id="mobileMapCard"></div>
@@ -271,7 +282,7 @@
           <p class="modal-subtitle">1번(시점) 출발 시각과 정류장별 예상 경유 시각(+분), H3 도착 예정 시각을 확인합니다.</p>
         </div>
         <button type="button" class="icon-btn" data-close-modal="timetableModal" aria-label="닫기">
-          <svg class="icon" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="icon" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
       <div class="modal-toolbar" id="timetableToolbar">
@@ -310,7 +321,7 @@
         <div class="modal-header-actions">
           <button type="button" class="btn-ghost-danger btn-sm" id="clearCompareModalBtn">전체 비우기</button>
           <button type="button" class="icon-btn" data-close-modal="compareModal" aria-label="닫기">
-            <svg class="icon" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg class="icon" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
       </div>
@@ -324,7 +335,7 @@
       <div class="modal-header">
         <h2 id="syncModalTitle" class="modal-title">데이터 소스 및 갱신 정보</h2>
         <button type="button" class="icon-btn" data-close-modal="syncModal" aria-label="닫기">
-          <svg class="icon" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="icon" viewBox="0 0 20 20" fill="none"><path d="M6 6l8 8M14 6l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
       <div class="modal-body stack-md">
@@ -337,6 +348,39 @@
         <div class="modal-footer-row">
           <button type="button" class="btn-secondary" id="resetJsonUrlBtn">내장 스냅샷만 사용</button>
           <button type="button" class="btn-primary" id="saveJsonUrlBtn">저장 및 다시 불러오기</button>
+        </div>
+
+        <div class="memo-backup-section" id="memoBackupSection">
+          <div class="memo-backup-head">
+            <div>
+              <strong class="field-label">개인 메모 백업 · 복원 (JSON)</strong>
+              <div class="field-help" id="memoBackupCountText">저장된 단지 메모 0개 · 현재 브라우저 로컬 저장</div>
+            </div>
+          </div>
+          <div id="memoStorageErrorBanner" class="notice-box hidden"></div>
+          <div class="memo-backup-actions">
+            <button type="button" class="btn-secondary btn-sm" id="exportMemosBtn">JSON 내보내기</button>
+            <button type="button" class="btn-secondary btn-sm" id="importMemosTriggerBtn">JSON 가져오기</button>
+            <input type="file" id="importMemosFileInput" accept="application/json,.json" class="hidden" aria-label="메모 백업 JSON 파일 선택" />
+          </div>
+          <div id="memoImportPreviewBox" class="memo-import-preview hidden">
+            <div class="memo-import-summary" id="memoImportSummaryText"></div>
+            <div class="memo-import-modes">
+              <label class="memo-radio-label">
+                <input type="radio" name="memoImportMode" value="keep_existing" checked />
+                <span>기존 메모 유지 (신규만 병합)</span>
+              </label>
+              <label class="memo-radio-label">
+                <input type="radio" name="memoImportMode" value="overwrite_conflicts" />
+                <span>충돌 항목 덮어쓰기</span>
+              </label>
+            </div>
+            <div class="memo-backup-actions">
+              <button type="button" class="btn-secondary btn-sm" id="cancelImportMemosBtn">취소</button>
+              <button type="button" class="btn-primary btn-sm" id="applyImportMemosBtn">가져오기 적용</button>
+            </div>
+          </div>
+          <div id="memoImportErrorBox" class="notice-box hidden"></div>
         </div>
       </div>
     </div>

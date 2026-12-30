@@ -23,6 +23,8 @@
   let searchIndex = buildSearchIndex(apartments, SHUTTLE_ROUTES, LIVING_AREAS);
 
   const store = createStore(createInitialState(SHUTTLE_ROUTES));
+  const validAptIdSet = new Set(STATIC_APARTMENTS.map((a) => a.id));
+  let memoIndex = buildMemoSearchIndex(store.getState().memos);
   store.getState().dataStatus = {
     source: "embedded",
     updatedAt: (EMBEDDED_PRICES_DATA && EMBEDDED_PRICES_DATA.updatedAt) || "",
@@ -37,6 +39,197 @@
   let isComposing = false;
   let searchDebounce = null;
   let toastTimer = null;
+  let listDirty = false;
+  let pendingMemoImport = null;
+  let importReadSeq = 0;
+  let lastRenderedMapSelectedKey = "";
+
+  // Per-apartment isolated memo editing state (prevents IME/focus loss, multi-tab clobber, & closed-textarea overwrite!)
+  const memoDrafts = new Map(); // aptId -> string
+  const memoTimers = new Map(); // aptId -> timeoutId
+  const memoComposing = new Map(); // aptId -> boolean
+  const memoRevisions = new Map(); // aptId -> number
+  const dirtyMemoIds = new Set(); // aptIds actually edited locally (or awaiting retry after storage error)
+
+  function getLiveMemoText(aptId) {
+    const st = store.getState();
+    const hasLocalEdit = dirtyMemoIds.has(aptId) || memoDrafts.has(aptId) || Boolean(memoComposing.get(aptId));
+    const ta = document.getElementById("detailMemoTextarea");
+    if (hasLocalEdit && ta && ta.dataset.memoAptId === aptId && st.selection.apartmentId === aptId) {
+      return ta.value;
+    }
+    if (memoDrafts.has(aptId)) return memoDrafts.get(aptId);
+    const cur = st.memos[aptId];
+    return cur && typeof cur.text === "string" ? cur.text : "";
+  }
+
+  function renderMapWithTracking(state) {
+    lastRenderedMapSelectedKey = `${state.selection.apartmentId || ""}|${state.selection.previewApartmentId || ""}`;
+    mapCtrl.render({
+      state,
+      routes: SHUTTLE_ROUTES,
+      uniqueStops,
+      apartmentsById,
+      evaluated: lastEvaluated,
+    });
+  }
+
+  function commitMemo(aptId, rawText, nextTags) {
+    if (!aptId || !validAptIdSet.has(aptId)) return;
+    const prevTimer = memoTimers.get(aptId);
+    if (prevTimer) {
+      clearTimeout(prevTimer);
+      memoTimers.delete(aptId);
+    }
+    const rev = (memoRevisions.get(aptId) || 0) + 1;
+    memoRevisions.set(aptId, rev);
+
+    const state = store.getState();
+    const prevMemo = Object.prototype.hasOwnProperty.call(state.memos, aptId) ? state.memos[aptId] : null;
+    const prevHasMemo = hasAptMemo(prevMemo);
+    const sanitized = sanitizeMemoEntry(
+      { text: rawText, tags: nextTags, updatedAt: new Date().toISOString() },
+      false
+    );
+    const nextHasMemo = hasAptMemo(sanitized);
+
+    // Stage local edit into session map & mark dirty before merging with latest disk state!
+    const prevMemos = state.memos;
+    const sessionDraftMap = cloneMemoMap(prevMemos);
+    if (sanitized) sessionDraftMap[aptId] = sanitized;
+    else delete sessionDraftMap[aptId];
+    dirtyMemoIds.add(aptId);
+
+    // Multi-tab & error-recovery safe commit: ALWAYS reads latest disk state and applies ONLY dirtyMemoIds!
+    const res = persistDirtyMemos(Array.from(dirtyMemoIds), sessionDraftMap, validAptIdSet);
+    state.memos = res.memos;
+    state.memoStorageError = res.ok ? null : res.reason;
+    memoDrafts.delete(aptId);
+    if (res.ok) {
+      dirtyMemoIds.clear();
+    }
+
+    // Update incremental search index for aptId + any other IDs merged from another tab
+    updateMemoSearchIndexEntry(memoIndex, aptId, sanitized);
+    const mergedKeys = new Set([...Object.keys(prevMemos || {}), ...Object.keys(state.memos || {})]);
+    let otherTabChanged = false;
+    for (const k of mergedKeys) {
+      if (k === aptId) continue;
+      const before = prevMemos[k] || null;
+      const after = state.memos[k] || null;
+      if (JSON.stringify(before) !== JSON.stringify(after)) {
+        otherTabChanged = true;
+        updateMemoSearchIndexEntry(memoIndex, k, after);
+        const otherApt = apartmentsById.get(k);
+        if (otherApt && lastEvaluated) {
+          patchSingleRow(
+            otherApt,
+            lastEvaluated.commuteById.get(k),
+            lastEvaluated.financeById.get(k),
+            state,
+            lastEvaluated.effectiveFilters.priceBasis
+          );
+        }
+      }
+    }
+
+    const statusText = !res.ok
+      ? "기기에 저장 실패 (용량·권한 확인 · JSON 백업 권장)"
+      : nextHasMemo
+      ? "저장됨"
+      : "메모 삭제됨";
+    updateDetailMemoSummaryUi(
+      document.getElementById("detailPane"),
+      aptId,
+      sanitized,
+      statusText,
+      state.memoStorageError
+    );
+
+    if (prevHasMemo !== nextHasMemo || otherTabChanged) {
+      listDirty = true;
+      const apt = apartmentsById.get(aptId);
+      if (apt && lastEvaluated) {
+        patchSingleRow(
+          apt,
+          lastEvaluated.commuteById.get(aptId),
+          lastEvaluated.financeById.get(aptId),
+          state,
+          lastEvaluated.effectiveFilters.priceBasis
+        );
+      }
+    }
+
+    // Re-evaluate quietly ONLY when memo filter/query/table depends on memo content (keeps textarea DOM intact!)
+    if (state.filters.onlyHasMemo || (state.query && state.query.trim()) || state.viewMode === "table") {
+      listDirty = true;
+      renderAll(state, "memoSync");
+    }
+  }
+
+  function scheduleMemoSave(aptId) {
+    if (!aptId) return;
+    const prevTimer = memoTimers.get(aptId);
+    if (prevTimer) clearTimeout(prevTimer);
+    const state = store.getState();
+    const curMemo = Object.prototype.hasOwnProperty.call(state.memos, aptId) ? state.memos[aptId] : null;
+    updateDetailMemoSummaryUi(
+      document.getElementById("detailPane"),
+      aptId,
+      curMemo,
+      "저장 중...",
+      state.memoStorageError
+    );
+    const expectedRev = memoRevisions.get(aptId) || 0;
+    const tid = setTimeout(() => {
+      memoTimers.delete(aptId);
+      if (memoComposing.get(aptId)) return;
+      if ((memoRevisions.get(aptId) || 0) !== expectedRev) return;
+      const st = store.getState();
+      const latestMemo = Object.prototype.hasOwnProperty.call(st.memos, aptId) ? st.memos[aptId] : null;
+      const tags = latestMemo && Array.isArray(latestMemo.tags) ? latestMemo.tags.slice() : [];
+      const text = getLiveMemoText(aptId);
+      commitMemo(aptId, text, tags);
+    }, 350);
+    memoTimers.set(aptId, tid);
+  }
+
+  function flushMemoDraft(targetAptId = null, force = false) {
+    // Capture live textarea ONLY when detail pane is actively showing that aptId AND user actually edited/composed it!
+    const stNow = store.getState();
+    const activeTa = document.getElementById("detailMemoTextarea");
+    if (
+      activeTa &&
+      activeTa.dataset.memoAptId &&
+      stNow.selection.apartmentId === activeTa.dataset.memoAptId
+    ) {
+      const taAptId = activeTa.dataset.memoAptId;
+      if (
+        (!targetAptId || targetAptId === taAptId) &&
+        (dirtyMemoIds.has(taAptId) || memoDrafts.has(taAptId) || memoTimers.has(taAptId) || memoComposing.get(taAptId))
+      ) {
+        memoDrafts.set(taAptId, activeTa.value);
+      }
+    }
+
+    const ids = targetAptId
+      ? [targetAptId]
+      : Array.from(new Set([...memoTimers.keys(), ...memoDrafts.keys(), ...memoComposing.keys()]));
+    for (const aptId of ids) {
+      if (force) {
+        memoComposing.set(aptId, false);
+      } else if (memoComposing.get(aptId)) {
+        continue;
+      }
+      const hasPending = memoTimers.has(aptId) || memoDrafts.has(aptId);
+      if (!hasPending) continue;
+      const st = store.getState();
+      const latestMemo = Object.prototype.hasOwnProperty.call(st.memos, aptId) ? st.memos[aptId] : null;
+      const tags = latestMemo && Array.isArray(latestMemo.tags) ? latestMemo.tags.slice() : [];
+      const text = memoDrafts.has(aptId) ? memoDrafts.get(aptId) : getLiveMemoText(aptId);
+      commitMemo(aptId, text, tags);
+    }
+  }
 
   function showToast(msg) {
     const host = document.getElementById("toastHost");
@@ -96,6 +289,7 @@
       areas: LIVING_AREAS,
       landmarks: { h3Campus: H3_CAMPUS, h1Campus: H1_CAMPUS, subwayStations: SUBWAY_STATIONS },
       searchIndex,
+      memoIndex,
       visibleIdSet: lastEvaluated ? lastEvaluated.visibleIdSet : null,
       commuteById: lastEvaluated ? lastEvaluated.commuteById : null,
       recentSearches: state.recentSearches,
@@ -105,7 +299,68 @@
   }
 
   // 3. Map Controller
+  let mobileSheet = null;
+
+  function focusRouteOnMap(routeId, opts = {}) {
+    const { toggle = false, fit = true, solo = false, openMobileMap = true } = opts;
+    const isMobile = window.innerWidth <= 960;
+    const curState = store.getState();
+    const curFocused = curState.selection.focusedRouteId;
+    const nextId = toggle && curFocused === routeId ? null : routeId;
+
+    if (nextId && isMobile && openMobileMap && curState.selection.apartmentId) {
+      flushMemoDraft(curState.selection.apartmentId, true);
+    }
+
+    renderMobileMapCard(null);
+    store.update((s) => {
+      s.selection.previewApartmentId = null;
+      s.selection.focusedStopKey = null;
+      s.selection.focusedRouteId = nextId;
+      if (nextId) {
+        if (solo) {
+          s.filters.includedRouteIds = new Set([nextId]);
+        } else {
+          s.filters.includedRouteIds.add(nextId);
+        }
+        store.persistUserPrefs();
+        if (isMobile && openMobileMap) {
+          s.selection.apartmentId = null;
+          s.mobileMode = "map";
+        }
+      }
+    }, solo ? "routeSolo" : "routeFocus");
+
+    if (nextId && fit) {
+      const r = SHUTTLE_ROUTES.find((x) => x.id === nextId);
+      if (r) {
+        mapCtrl.fitPoints(getRoutePathLatLngs(r), [44, 54], 15);
+      }
+    }
+  }
+
+  function stepFocusedRoute(delta) {
+    const s = store.getState();
+    const list = SHUTTLE_ROUTES.filter((r) => s.filters.includedRouteIds.has(r.id));
+    const pool = list.length > 0 ? list : SHUTTLE_ROUTES;
+    if (pool.length === 0) return;
+    const curIdx = pool.findIndex((r) => r.id === s.selection.focusedRouteId);
+    const nextIdx = curIdx < 0 ? 0 : (curIdx + delta + pool.length) % pool.length;
+    focusRouteOnMap(pool[nextIdx].id, { toggle: false, fit: true, openMobileMap: true });
+  }
+
   const mapCtrl = createMapController("map", {
+    getMapBottomInsetPx() {
+      const s = store.getState();
+      const isMobile = window.innerWidth <= 960;
+      if (!isMobile) {
+        return s.selection.focusedRouteId ? 115 : 0;
+      }
+      if (mobileSheet) {
+        return mobileSheet.getMapBottomInsetPx(s);
+      }
+      return 64;
+    },
     onAptClick(aptId) {
       selectApartment(aptId, true);
     },
@@ -129,13 +384,7 @@
       });
     },
     onRouteClick(routeId) {
-      store.update((s) => {
-        s.selection.focusedRouteId = s.selection.focusedRouteId === routeId ? null : routeId;
-      }, "routeFocus");
-      const r = SHUTTLE_ROUTES.find((x) => x.id === routeId);
-      if (r && store.getState().selection.focusedRouteId) {
-        mapCtrl.fitPoints((r.stops || []).map((st) => [st.lat, st.lng]), [50, 50], 15);
-      }
+      focusRouteOnMap(routeId, { toggle: true, fit: true, openMobileMap: true });
     },
     onUserMoveEnd() {
       const s = store.getState();
@@ -148,6 +397,9 @@
       const s = store.getState();
       if (s.openPopover) {
         store.update((st) => { st.openPopover = null; }, "popover");
+      } else if (s.selection.previewApartmentId) {
+        renderMobileMapCard(null);
+        store.update((st) => { st.selection.previewApartmentId = null; }, "mobilePreview");
       }
     },
   });
@@ -157,6 +409,11 @@
     if (!apt) return;
     const isMobile = window.innerWidth <= 960;
     const s = store.getState();
+
+    // Flush any pending memo edits (including active IME draft) before switching away from another complex!
+    if (s.selection.apartmentId && s.selection.apartmentId !== aptId) {
+      flushMemoDraft(s.selection.apartmentId, true);
+    }
 
     // On mobile map-only mode, tapping a marker opens compact bottom summary card using separate previewApartmentId!
     if (isMobile && fromMap && s.mobileMode === "map") {
@@ -191,15 +448,15 @@
     const com = lastEvaluated?.commuteById.get(apt.id);
     const fin = lastEvaluated?.financeById.get(apt.id);
     card.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
         <div style="min-width:0;">
-          <div style="font-size:15px;font-weight:800;">${escHtml(apt.name)}</div>
+          <div style="font-size:15px;font-weight:600;">${escHtml(apt.name)}</div>
           <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">
             ${escHtml(getShortAreaLabel(apt.primaryArea))} · ${escHtml(apt.sizeText)} · ${com?.totalCommuteMin != null ? `출근 ${com.totalCommuteMin}분` : "정규 없음"}
           </div>
         </div>
         <div class="numeric" style="text-align:right;flex-shrink:0;">
-          <div style="font-size:16px;font-weight:800;">${fin?.activePrice != null ? formatEok(fin.activePrice) : "미확인"}</div>
+          <div style="font-size:16px;font-weight:600;">${fin?.activePrice != null ? formatEok(fin.activePrice) : "미확인"}</div>
           <button type="button" class="btn-primary btn-sm" style="margin-top:6px;" id="mobileCardOpenDetail" data-apt-id="${escHtml(apt.id)}">상세 보기</button>
         </div>
       </div>
@@ -228,6 +485,45 @@
       renderMobileMapCard(null);
     }
 
+    // Fast path: 60fps GPU mobile sheet transition (zero dataset re-eval / zero map rebuild unless selection cleared!)
+    if (reason === "mobileMode" && lastEvaluated) {
+      const listPane = document.getElementById("listPane");
+      const detailPane = document.getElementById("detailPane");
+      if (!state.selection.apartmentId) {
+        if (detailPane) {
+          detailPane.classList.add("hidden");
+          detailPane.innerHTML = "";
+          delete detailPane.dataset.renderedAptId;
+        }
+        listPane?.classList.remove("hidden");
+        const aptListEl = document.getElementById("aptList");
+        if (aptListEl && (listDirty || aptListEl.children.length === 0)) {
+          const relax =
+            lastEvaluated.filtered.length === 0
+              ? computeRelaxationSuggestions(apartments, SHUTTLE_ROUTES, LIVING_AREAS, state, searchIndex, memoIndex)
+              : [];
+          renderCompactList(aptListEl, lastEvaluated, state, relax);
+          listDirty = false;
+        }
+      }
+      const routeCardEl = document.getElementById("mapRouteCard");
+      renderMapRouteCard(routeCardEl, SHUTTLE_ROUTES, state);
+      const mapPaneEl = document.getElementById("mapPane");
+      if (mapPaneEl) {
+        mapPaneEl.classList.toggle(
+          "has-bottom-card",
+          Boolean(routeCardEl && !routeCardEl.classList.contains("hidden")) || Boolean(state.selection.previewApartmentId)
+        );
+      }
+      if (mobileSheet) mobileSheet.sync(state);
+      // Sync map layers if mobile mode switch cleared apartmentId OR previewApartmentId!
+      const curSelKey = `${state.selection.apartmentId || ""}|${state.selection.previewApartmentId || ""}`;
+      if (curSelKey !== lastRenderedMapSelectedKey) {
+        renderMapWithTracking(state);
+      }
+      return;
+    }
+
     const favBadge = document.getElementById("favCountBadge");
     if (favBadge) favBadge.textContent = String(state.favorites.size);
     const favBtn = document.getElementById("favOnlyBtn");
@@ -240,17 +536,20 @@
 
     // Fast path: mobile map preview pin only
     if (reason === "mobilePreview" && lastEvaluated) {
-      mapCtrl.render({
-        state,
-        routes: SHUTTLE_ROUTES,
-        uniqueStops,
-        apartmentsById,
-        evaluated: lastEvaluated,
-      });
+      const routeCardEl = document.getElementById("mapRouteCard");
+      renderMapRouteCard(routeCardEl, SHUTTLE_ROUTES, state);
+      const mapPaneEl = document.getElementById("mapPane");
+      if (mapPaneEl) {
+        mapPaneEl.classList.toggle(
+          "has-bottom-card",
+          Boolean(routeCardEl && !routeCardEl.classList.contains("hidden")) || Boolean(state.selection.previewApartmentId)
+        );
+      }
+      renderMapWithTracking(state);
       return;
     }
 
-    // Fast path: favorite/compare toggle when NOT filtering by favoritesOnly -> patch only single row + marker!
+    // Fast path: favorite/compare toggle when NOT filtering by favoritesOnly -> patch only single row + detail buttons + marker!
     if (reason.startsWith("singleRow:") && !state.filters.favoritesOnly && lastEvaluated) {
       const targetId = reason.split(":")[1];
       const apt = apartmentsById.get(targetId);
@@ -263,16 +562,10 @@
           lastEvaluated.effectiveFilters.priceBasis
         );
         if (state.selection.apartmentId === targetId) {
-          renderDetailPane(document.getElementById("detailPane"), apt, lastEvaluated, state);
+          patchDetailHeaderActions(document.getElementById("detailPane"), apt, state);
         }
         renderCompareTray(document.getElementById("compareTray"), apartmentsById, state);
-        mapCtrl.render({
-          state,
-          routes: SHUTTLE_ROUTES,
-          uniqueStops,
-          apartmentsById,
-          evaluated: lastEvaluated,
-        });
+        renderMapWithTracking(state);
         return;
       }
     }
@@ -292,7 +585,7 @@
     }
 
     // Full or filter evaluation
-    lastEvaluated = evaluateDataset(apartments, SHUTTLE_ROUTES, LIVING_AREAS, state, searchIndex);
+    lastEvaluated = evaluateDataset(apartments, SHUTTLE_ROUTES, LIVING_AREAS, state, searchIndex, null, memoIndex);
     const activeChips = buildActiveFilterChips(state, SHUTTLE_ROUTES, lastEvaluated.parsedQuery);
 
     updateSyncBadges(state);
@@ -325,35 +618,33 @@
       if (hasOpt) sortSel.value = state.sortKey;
     }
 
-    // List vs Detail left pane toggle (skip re-rendering detailPane when typing inside detailCashInput!)
+    // List vs Detail left pane toggle (persistent detail shell preserves memo textarea & IME across updates!)
     const listPane = document.getElementById("listPane");
     const detailPane = document.getElementById("detailPane");
     if (state.selection.apartmentId && apartmentsById.has(state.selection.apartmentId)) {
       listPane?.classList.add("hidden");
       detailPane?.classList.remove("hidden");
-      if (reason === "detailCashInput") {
-        const kv = document.getElementById("detailFinanceKv");
-        const apt = apartmentsById.get(state.selection.apartmentId);
-        const fin = lastEvaluated.financeById.get(apt.id);
-        const eb = lastEvaluated.effectiveFilters.priceBasis;
-        if (kv && fin) {
-          kv.innerHTML = `
-            <div class="kv-row"><span class="kv-key">기준 가격 (${escHtml(getPriceBasisLabel(eb))})</span><span class="kv-val numeric">${fin.activePrice !== null ? formatKoreanWonDetail(fin.activePrice) : "가격 미확인"}</span></div>
-            <div class="kv-row"><span class="kv-key">보유 현금</span><span class="kv-val numeric">${formatKoreanWonDetail(state.cashEok)}</span></div>
-            <div class="kv-row"><span class="kv-key">예상 추가 필요자금</span><span class="kv-val numeric" style="color:var(--accent-hover)">${fin.neededFund !== null ? (fin.neededFund <= 0 ? "보유 현금 범위 내" : formatKoreanWonDetail(fin.neededFund)) : "계산 불가"}</span></div>
-          `;
-        }
-      } else {
-        renderDetailPane(detailPane, apartmentsById.get(state.selection.apartmentId), lastEvaluated, state);
-      }
+      // Dataset was re-evaluated while listPane was hidden -> mark listDirty so returning to list refreshes rows!
+      listDirty = true;
+      const selId = state.selection.apartmentId;
+      renderDetailPane(detailPane, apartmentsById.get(selId), lastEvaluated, state, {
+        reason,
+        forceRebuild: reason === "memoImport",
+        initialDraftText: memoDrafts.has(selId) ? memoDrafts.get(selId) : null,
+      });
     } else {
-      detailPane?.classList.add("hidden");
+      if (detailPane) {
+        detailPane.classList.add("hidden");
+        detailPane.innerHTML = "";
+        delete detailPane.dataset.renderedAptId;
+      }
       listPane?.classList.remove("hidden");
       const relax =
         lastEvaluated.filtered.length === 0
-          ? computeRelaxationSuggestions(apartments, SHUTTLE_ROUTES, LIVING_AREAS, state, searchIndex)
+          ? computeRelaxationSuggestions(apartments, SHUTTLE_ROUTES, LIVING_AREAS, state, searchIndex, memoIndex)
           : [];
       renderCompactList(document.getElementById("aptList"), lastEvaluated, state, relax);
+      listDirty = false;
     }
 
     // Comparison table if active
@@ -383,7 +674,7 @@
     // Compare tray
     renderCompareTray(document.getElementById("compareTray"), apartmentsById, state);
 
-    // Map metric buttons, focus banner & map layers
+    // Map metric buttons, route strip, route spotlight card & map layers
     document.querySelectorAll("#mapMetricSwitch .seg-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.metric === state.map.metric);
     });
@@ -391,34 +682,39 @@
       b.classList.toggle("active", b.dataset.tile === state.map.tile);
     });
 
+    const stripEl = document.getElementById("mapRouteStrip");
+    const routeCardEl = document.getElementById("mapRouteCard");
+    renderMapRouteStrip(stripEl, SHUTTLE_ROUTES, state);
+    renderMapRouteCard(routeCardEl, SHUTTLE_ROUTES, state);
+    const mapPaneEl = document.getElementById("mapPane");
+    if (mapPaneEl) {
+      mapPaneEl.classList.toggle("has-route-strip", Boolean(stripEl && !stripEl.classList.contains("hidden")));
+      const hasBottomCard =
+        Boolean(routeCardEl && !routeCardEl.classList.contains("hidden")) ||
+        Boolean(state.selection.previewApartmentId);
+      mapPaneEl.classList.toggle("has-bottom-card", hasBottomCard);
+    }
+
     const focusBanner = document.getElementById("mapFocusBanner");
-    const focusText = document.getElementById("mapFocusText");
-    if (state.selection.focusedRouteId) {
-      const r = SHUTTLE_ROUTES.find((x) => x.id === state.selection.focusedRouteId);
-      if (focusBanner && focusText && r) {
-        focusText.textContent = `${r.id} ${r.name.replace(/^\([^)]+\)\s*/, "")} 강조 중`;
-        focusBanner.classList.remove("hidden");
-      }
-    } else if (focusBanner) {
+    if (focusBanner) {
+      // Replaced cleanly by #mapRouteStrip + #mapRouteCard
       focusBanner.classList.add("hidden");
     }
 
     document.getElementById("searchThisAreaBtn")?.classList.toggle("hidden", !state.map.boundsDirty);
 
+    if (mobileSheet) mobileSheet.sync(state);
+
     mapCtrl.updateLegend(state.map.metric);
-    mapCtrl.render({
-      state,
-      routes: SHUTTLE_ROUTES,
-      uniqueStops,
-      apartmentsById,
-      evaluated: lastEvaluated,
-    });
+    renderMapWithTracking(state);
   }
 
   store.subscribe(renderAll);
 
   // 5. Helper actions
   function resetAllFilters(keepMapView = false) {
+    flushMemoDraft(null, true);
+    clearTimeout(searchDebounce);
     const searchInput = document.getElementById("globalSearchInput");
     if (searchInput) searchInput.value = "";
     store.update((s) => {
@@ -446,14 +742,17 @@
       s.filters.onlyHasJeonse = false;
       s.filters.onlyAreaMatched = false;
       s.filters.onlyAskBelowReal = false;
+      s.filters.onlyHasMemo = false;
       s.filters.includedRouteIds = new Set(SHUTTLE_ROUTES.map((r) => r.id));
       s.filters.bounds = null;
       s.filters.favoritesOnly = false;
       s.filters.explicitAptIds = null;
       s.filters.explicitAptLabel = "";
       s.selection.focusedRouteId = null;
+      s.selection.focusedStopKey = null;
       s.selection.apartmentId = null;
       s.selection.previewApartmentId = null;
+      if (!keepMapView) s.map.metric = "REAL_AVG";
       s.map.boundsDirty = false;
       s.openPopover = null;
       store.persistUserPrefs();
@@ -532,11 +831,16 @@
   }
 
   function openModal(id) {
+    flushMemoDraft(null, true);
     document.getElementById(id)?.classList.remove("hidden");
   }
 
   function closeModal(id) {
     document.getElementById(id)?.classList.add("hidden");
+    if (id === "syncModal") {
+      importReadSeq++;
+      pendingMemoImport = null;
+    }
   }
 
   function openTimetable(focusRouteId = null) {
@@ -551,8 +855,20 @@
     }
   }
 
+  function _isNullOrFiniteNum(v) {
+    return v === null || v === undefined || (typeof v === "number" && Number.isFinite(v));
+  }
+
+  function _isOptionalBool(v) {
+    return v === undefined || v === null || typeof v === "boolean";
+  }
+
+  function _isOptionalYmdDate(v) {
+    return v === undefined || v === null || (typeof v === "string" && /^\d{4}\.\d{2}\.\d{2}$/.test(v.trim()));
+  }
+
   function validateRemotePricesPayload(data) {
-    if (!data || typeof data !== "object" || typeof data.apartments !== "object" || !data.apartments) {
+    if (!data || typeof data !== "object" || typeof data.apartments !== "object" || !data.apartments || Array.isArray(data.apartments)) {
       return false;
     }
     if (typeof data.updatedAt !== "string" || !/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}$/.test(data.updatedAt.trim())) {
@@ -562,10 +878,114 @@
     if (keys.length !== STATIC_APARTMENTS.length) return false;
     for (const base of STATIC_APARTMENTS) {
       const p = data.apartments[base.id];
-      if (!p || typeof p !== "object") return false;
-      if (p.recentDeals !== undefined && !Array.isArray(p.recentDeals)) return false;
-      if (p.realPriceAvgEok !== null && p.realPriceAvgEok !== undefined && !Number.isFinite(Number(p.realPriceAvgEok))) return false;
-      if (p.askingMinEok !== null && p.askingMinEok !== undefined && !Number.isFinite(Number(p.askingMinEok))) return false;
+      if (!p || typeof p !== "object" || Array.isArray(p)) return false;
+      // Reject empty `{}` or `{name}`-only stubs — real payloads always contain core price fields!
+      const hasCorePriceShape =
+        "realPriceAvgEok" in p ||
+        "askingMinEok" in p ||
+        typeof p.realPriceLatestText === "string" ||
+        typeof p.askingPriceText === "string";
+      if (!hasCorePriceShape) return false;
+
+      if (!_isNullOrFiniteNum(p.realPriceAvgEok)) return false;
+      if (!_isNullOrFiniteNum(p.realPriceLatestEok)) return false;
+      if (!_isNullOrFiniteNum(p.askingMinEok)) return false;
+      if (!_isNullOrFiniteNum(p.leaseMinEok)) return false;
+      if (!_isNullOrFiniteNum(p.realJeonseLatestEok)) return false;
+      if (!_isNullOrFiniteNum(p.realJeonseAvgEok)) return false;
+      if (!_isNullOrFiniteNum(p.jeonseRatioPct)) return false;
+      if (
+        p.jeonseRatioSource !== undefined &&
+        p.jeonseRatioSource !== null &&
+        p.jeonseRatioSource !== "molit_rent" &&
+        p.jeonseRatioSource !== "naver_asking"
+      ) {
+        return false;
+      }
+      if (p.recentDeals !== undefined) {
+        if (!Array.isArray(p.recentDeals)) return false;
+        for (const d of p.recentDeals) {
+          if (!d || typeof d !== "object" || typeof d.date !== "string" || typeof d.priceEok !== "number" || !Number.isFinite(d.priceEok)) {
+            return false;
+          }
+        }
+      }
+      if (p.recentJeonseDeals !== undefined && p.recentJeonseDeals !== null) {
+        if (!Array.isArray(p.recentJeonseDeals)) return false;
+        for (const d of p.recentJeonseDeals) {
+          if (!d || typeof d !== "object" || typeof d.priceEok !== "number" || !Number.isFinite(d.priceEok)) {
+            return false;
+          }
+        }
+      }
+      if (p.priceAnalytics !== undefined && p.priceAnalytics !== null) {
+        const pa = p.priceAnalytics;
+        if (typeof pa !== "object" || Array.isArray(pa)) return false;
+        if (!_isOptionalBool(pa.isNewHigh1y) || !_isOptionalBool(pa.analyticsComparable)) return false;
+        if (
+          !_isNullOrFiniteNum(pa.peak1yEok) ||
+          !_isNullOrFiniteNum(pa.avg1yEok) ||
+          !_isNullOrFiniteNum(pa.min1yEok) ||
+          !_isNullOrFiniteNum(pa.vsPeakPct) ||
+          !_isNullOrFiniteNum(pa.latestDeltaEok) ||
+          !_isNullOrFiniteNum(pa.latest1yEok) ||
+          !_isNullOrFiniteNum(pa.latest1yAreaM2) ||
+          !_isNullOrFiniteNum(pa.analyticsAreaM2)
+        ) {
+          return false;
+        }
+        if (
+          !_isOptionalYmdDate(pa.min1yDate) ||
+          !_isOptionalYmdDate(pa.peak1yDate) ||
+          !_isOptionalYmdDate(pa.latest1yDate) ||
+          !_isOptionalYmdDate(pa.priorDealDate)
+        ) {
+          return false;
+        }
+        if (pa.monthlyTrend !== undefined) {
+          if (!Array.isArray(pa.monthlyTrend)) return false;
+          for (const pt of pa.monthlyTrend) {
+            if (
+              !pt ||
+              typeof pt !== "object" ||
+              typeof pt.ym !== "string" ||
+              !/^\d{4}[.-](?:0[1-9]|1[0-2])$/.test(pt.ym.trim()) ||
+              typeof pt.count !== "number" ||
+              !Number.isFinite(pt.count) ||
+              pt.count < 0 ||
+              !_isNullOrFiniteNum(pt.avgEok) ||
+              (pt.count > 0 && (typeof pt.avgEok !== "number" || pt.avgEok <= 0)) ||
+              (pt.count === 0 && pt.avgEok !== null && pt.avgEok !== undefined)
+            ) {
+              return false;
+            }
+          }
+        }
+      }
+      if (p.priceMeta !== undefined && p.priceMeta !== null) {
+        const pm = p.priceMeta;
+        if (typeof pm !== "object" || Array.isArray(pm)) return false;
+        if (
+          !_isOptionalBool(pm.dealAreaMatched) ||
+          !_isOptionalBool(pm.analyticsComparable) ||
+          !_isOptionalBool(pm.tradeWindowComplete) ||
+          !_isOptionalBool(pm.rentWindowComplete) ||
+          !_isOptionalBool(pm.jeonseAreaMatched) ||
+          !_isOptionalBool(pm.askingAdjusted) ||
+          !_isOptionalBool(pm.askingAreaVerified) ||
+          !_isOptionalBool(pm.jeonseRatioComparable) ||
+          !_isOptionalBool(pm.molitCodeResolved) ||
+          !_isOptionalBool(pm.usedPreviousReal) ||
+          !_isOptionalBool(pm.usedPreviousAsking) ||
+          !_isOptionalBool(pm.usedPreviousJeonse) ||
+          !_isNullOrFiniteNum(pm.analyticsAreaM2) ||
+          !_isNullOrFiniteNum(pm.jeonseAreaM2) ||
+          !_isNullOrFiniteNum(pm.askingRawMinEok) ||
+          !_isNullOrFiniteNum(pm.askingRawMaxEok)
+        ) {
+          return false;
+        }
+      }
     }
     return true;
   }
@@ -657,6 +1077,7 @@
       openAutocomplete();
     });
     searchInput.addEventListener("keydown", (e) => {
+      if (e.isComposing || e.keyCode === 229 || isComposing) return;
       const acPanel = document.getElementById("searchAutocomplete");
       const items = acPanel ? Array.from(acPanel.querySelectorAll(".ac-item")) : [];
       if (e.key === "ArrowDown" && items.length > 0) {
@@ -669,9 +1090,11 @@
         renderAutocomplete(acPanel, lastAcData, acHighlightIdx);
       } else if (e.key === "Enter") {
         e.preventDefault();
+        clearTimeout(searchDebounce);
         if (acHighlightIdx >= 0 && items[acHighlightIdx]) {
           items[acHighlightIdx].click();
         } else {
+          flushMemoDraft(store.getState().selection.apartmentId, true);
           saveRecentSearch(searchInput.value);
           store.update((s) => {
             s.query = searchInput.value.trim();
@@ -680,6 +1103,7 @@
           closeAutocomplete();
         }
       } else if (e.key === "Escape") {
+        e.stopPropagation();
         closeAutocomplete();
         searchInput.blur();
       }
@@ -700,6 +1124,7 @@
   }
 
   document.getElementById("searchClearBtn")?.addEventListener("click", () => {
+    clearTimeout(searchDebounce);
     if (searchInput) searchInput.value = "";
     store.update((s) => { s.query = ""; }, "search");
     openAutocomplete();
@@ -722,6 +1147,8 @@
     // Autocomplete interactions
     const acQueryBtn = t.closest("[data-ac-query]");
     if (acQueryBtn) {
+      clearTimeout(searchDebounce);
+      flushMemoDraft(store.getState().selection.apartmentId, true);
       const q = acQueryBtn.dataset.acQuery;
       if (searchInput) searchInput.value = q;
       saveRecentSearch(q);
@@ -731,6 +1158,7 @@
     }
     const acAmbBtn = t.closest("[data-ac-ambiguous]");
     if (acAmbBtn && lastAcData && lastAcData.ambiguousSuggestions) {
+      clearTimeout(searchDebounce);
       const sug = lastAcData.ambiguousSuggestions[Number(acAmbBtn.dataset.acAmbiguous)];
       if (sug) {
         if (searchInput) searchInput.value = "";
@@ -744,8 +1172,10 @@
     }
     const acItem = t.closest(".ac-item");
     if (acItem) {
+      clearTimeout(searchDebounce);
       const type = acItem.dataset.acType;
       if (type === "area") {
+        flushMemoDraft(store.getState().selection.apartmentId, true);
         const aid = acItem.dataset.acId;
         if (searchInput) searchInput.value = "";
         saveRecentSearch(getShortAreaLabel(aid));
@@ -757,6 +1187,7 @@
         const pts = apartments.filter((a) => a.primaryArea === aid || a.secondaryAreas.includes(aid)).map((a) => [a.lat, a.lng]);
         mapCtrl.fitPoints(pts);
       } else if (type === "adjacent") {
+        flushMemoDraft(store.getState().selection.apartmentId, true);
         const lbl = acItem.dataset.acLabel;
         const ids = (acItem.dataset.acAptIds || "").split(",").filter(Boolean);
         if (searchInput) searchInput.value = "";
@@ -778,23 +1209,22 @@
         const rid = acItem.dataset.acId;
         if (searchInput) searchInput.value = "";
         saveRecentSearch(rid);
-        store.update((s) => {
-          s.query = "";
-          s.filters.includedRouteIds.add(rid);
-          s.selection.focusedRouteId = rid;
-          s.selection.apartmentId = null;
-          store.persistUserPrefs();
-        }, "routeJump");
-        const r = SHUTTLE_ROUTES.find((x) => x.id === rid);
-        if (r) mapCtrl.fitPoints((r.stops || []).map((st) => [st.lat, st.lng]), [50, 50], 15);
+        store.update((s) => { s.query = ""; }, "queryClear");
+        focusRouteOnMap(rid, { toggle: false, fit: true, openMobileMap: true });
       } else if (type === "stop") {
         const rid = acItem.dataset.acId;
         const lat = parseFloat(acItem.dataset.lat);
         const lng = parseFloat(acItem.dataset.lng);
+        const isMobile = window.innerWidth <= 960;
+        if (isMobile) flushMemoDraft(store.getState().selection.apartmentId, true);
         store.update((s) => {
           s.filters.includedRouteIds.add(rid);
           s.selection.focusedRouteId = rid;
           s.selection.focusedStopKey = acItem.dataset.acStop;
+          if (isMobile) {
+            s.selection.apartmentId = null;
+            s.mobileMode = "map";
+          }
         }, "stopJump");
         mapCtrl.setViewProgrammatic(lat, lng, 16);
       } else if (type === "subway") {
@@ -842,10 +1272,12 @@
       p?.classList.toggle("hidden");
       return;
     }
-    if (t.closest("#menuSyncBtn")) {
+    if (t.closest("#menuSyncBtn") || t.closest("#detailMemoBackupBtn")) {
       document.getElementById("moreMenuPanel")?.classList.add("hidden");
+      pendingMemoImport = null;
       openModal("syncModal");
       renderSyncModalInfo(store.getState());
+      renderMemoBackupSection(store.getState(), null, "");
       return;
     }
 
@@ -907,6 +1339,7 @@
           s.filters.maxWalkMinutes = null;
           s.filters.maxJeonseGap = null;
           s.filters.maxNeededFund = null;
+          s.filters.onlyHasMemo = false;
           s.filters.onlyHasRealPrice = false;
           s.filters.onlyHasAsking = false;
           s.filters.onlyHasJeonse = false;
@@ -987,25 +1420,15 @@
     const rFocus = t.closest("[data-route-focus]");
     if (rFocus) {
       const rid = rFocus.dataset.routeFocus;
-      store.update((s) => {
-        s.selection.focusedRouteId = s.selection.focusedRouteId === rid ? null : rid;
-      }, "routeFocus");
-      const r = SHUTTLE_ROUTES.find((x) => x.id === rid);
-      if (r && store.getState().selection.focusedRouteId) {
-        mapCtrl.fitPoints((r.stops || []).map((st) => [st.lat, st.lng]), [50, 50], 15);
-      }
+      store.update((s) => { s.openPopover = null; }, "popover");
+      focusRouteOnMap(rid, { toggle: true, fit: true, openMobileMap: true });
       return;
     }
     const rSolo = t.closest("[data-route-solo]");
     if (rSolo) {
       const rid = rSolo.dataset.routeSolo;
-      store.update((s) => {
-        s.filters.includedRouteIds = new Set([rid]);
-        s.selection.focusedRouteId = rid;
-        store.persistUserPrefs();
-      }, "routeSolo");
-      const r = SHUTTLE_ROUTES.find((x) => x.id === rid);
-      if (r) mapCtrl.fitPoints((r.stops || []).map((st) => [st.lat, st.lng]), [50, 50], 15);
+      store.update((s) => { s.openPopover = null; }, "popover");
+      focusRouteOnMap(rid, { toggle: false, fit: true, solo: true, openMobileMap: true });
       return;
     }
     const qPreset = t.closest("[data-quick-preset]");
@@ -1093,8 +1516,48 @@
       return;
     }
 
-    // Detail navigation & tabs
+    // Detail navigation, memo tags & tabs
+    const memoTagBtn = t.closest("[data-memo-tag]");
+    if (memoTagBtn) {
+      const aptId = memoTagBtn.dataset.memoAptId;
+      const tag = memoTagBtn.dataset.memoTag;
+      if (aptId && tag) {
+        const st = store.getState();
+        const hasLocalEdit = dirtyMemoIds.has(aptId) || memoDrafts.has(aptId) || Boolean(memoComposing.get(aptId));
+        // If user has NOT edited text locally, refresh latest disk text/tags first so another tab's text is never clobbered!
+        let curMemo = Object.prototype.hasOwnProperty.call(st.memos, aptId) ? st.memos[aptId] : null;
+        if (!hasLocalEdit && !st.memoStorageError) {
+          const disk = readMemosFromDisk(validAptIdSet);
+          if (disk.ok && disk.memos && Object.prototype.hasOwnProperty.call(disk.memos, aptId)) {
+            curMemo = disk.memos[aptId];
+            st.memos[aptId] = curMemo;
+          }
+        }
+        const curTags = curMemo && Array.isArray(curMemo.tags) ? curMemo.tags.slice() : [];
+        const exists = curTags.includes(tag);
+        const nextTags = exists ? curTags.filter((x) => x !== tag) : [...curTags, tag];
+        const liveText = hasLocalEdit
+          ? getLiveMemoText(aptId)
+          : curMemo && typeof curMemo.text === "string"
+          ? curMemo.text
+          : "";
+        const ta = document.getElementById("detailMemoTextarea");
+        if (!hasLocalEdit && ta && ta.dataset.memoAptId === aptId && ta.value !== liveText) {
+          ta.value = liveText;
+        }
+        const detailPane = document.getElementById("detailPane");
+        const nextTagSet = new Set(nextTags);
+        detailPane?.querySelectorAll(`[data-memo-tag][data-memo-apt-id="${aptId}"]`).forEach((btn) => {
+          const active = nextTagSet.has(btn.dataset.memoTag);
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+        commitMemo(aptId, liveText, nextTags);
+      }
+      return;
+    }
     if (t.closest("#detailBackBtn")) {
+      flushMemoDraft(store.getState().selection.apartmentId, true);
       store.update((s) => { s.selection.apartmentId = null; }, "selection");
       return;
     }
@@ -1108,15 +1571,14 @@
     }
     const tabBtn = t.closest("[data-detail-tab]");
     if (tabBtn) {
+      flushMemoDraft(store.getState().selection.apartmentId, true);
       store.update((s) => { s.activeDetailTab = tabBtn.dataset.detailTab; }, "detailTab");
       return;
     }
     const dRouteFocus = t.closest("[data-detail-route-focus]");
     if (dRouteFocus) {
       const rid = dRouteFocus.dataset.detailRouteFocus;
-      store.update((s) => { s.selection.focusedRouteId = rid; }, "routeFocus");
-      const r = SHUTTLE_ROUTES.find((x) => x.id === rid);
-      if (r) mapCtrl.fitPoints((r.stops || []).map((st) => [st.lat, st.lng]), [50, 50], 15);
+      focusRouteOnMap(rid, { toggle: false, fit: true, openMobileMap: true });
       return;
     }
     const dRouteTt = t.closest("[data-detail-route-tt], [data-open-tt], [data-map-route-tt]");
@@ -1128,7 +1590,7 @@
     const mapRouteFocus = t.closest("[data-map-route-focus]");
     if (mapRouteFocus) {
       const rid = mapRouteFocus.dataset.mapRouteFocus;
-      store.update((s) => { s.selection.focusedRouteId = rid; }, "routeFocus");
+      focusRouteOnMap(rid, { toggle: false, fit: true, openMobileMap: true });
       return;
     }
     const copyBtn = t.closest("#detailCopyUrlBtn");
@@ -1171,19 +1633,92 @@
       return;
     }
 
-    // Map overlays
+    // Map overlays & Route Quick-Explore Strip / Spotlight Card
     const metBtn = t.closest("#mapMetricSwitch .seg-btn");
     if (metBtn) {
-      store.update((s) => { s.map.metric = metBtn.dataset.metric; }, "mapMetric");
+      const nextMetric = metBtn.dataset.metric;
+      const isMobile = window.innerWidth <= 960;
+      if (nextMetric === "ROUTES" && isMobile) {
+        flushMemoDraft(store.getState().selection.apartmentId, true);
+      }
+      store.update((s) => {
+        s.map.metric = nextMetric;
+        if (nextMetric === "ROUTES") {
+          s.map.showNetwork = true;
+          if (isMobile) {
+            s.selection.apartmentId = null;
+            s.mobileMode = "map";
+          }
+        }
+      }, "mapMetric");
+      if (nextMetric === "ROUTES" && !store.getState().selection.focusedRouteId && mapCtrl.getZoom() > 13) {
+        const activeRoutes = SHUTTLE_ROUTES.filter((r) => store.getState().filters.includedRouteIds.has(r.id));
+        const pts = activeRoutes.flatMap((r) => (r.stops || []).map((st) => [st.lat, st.lng]));
+        if (pts.length > 0) mapCtrl.fitPoints(pts, [36, 48], 13);
+      }
+      return;
+    }
+    const stripChip = t.closest("[data-route-strip-id]");
+    if (stripChip) {
+      const rid = stripChip.dataset.routeStripId;
+      if (rid === "ALL") {
+        store.update((s) => {
+          s.selection.focusedRouteId = null;
+          s.selection.focusedStopKey = null;
+        }, "routeFocus");
+        const activeRoutes = SHUTTLE_ROUTES.filter((r) => store.getState().filters.includedRouteIds.has(r.id));
+        const pts = activeRoutes.flatMap((r) => (r.stops || []).map((st) => [st.lat, st.lng]));
+        if (pts.length > 0) mapCtrl.fitPoints(pts, [36, 48], 13);
+      } else {
+        focusRouteOnMap(rid, { toggle: false, fit: true, openMobileMap: true });
+      }
+      return;
+    }
+    const stepRouteBtn = t.closest("[data-route-step]");
+    if (stepRouteBtn) {
+      stepFocusedRoute(Number(stepRouteBtn.dataset.routeStep));
+      return;
+    }
+    const routeCardSolo = t.closest("[data-route-card-solo]");
+    if (routeCardSolo) {
+      const rid = routeCardSolo.dataset.routeCardSolo;
+      const s = store.getState();
+      const isSolo = s.filters.includedRouteIds.size === 1 && s.filters.includedRouteIds.has(rid);
+      if (isSolo) {
+        store.update((st) => {
+          st.filters.includedRouteIds = new Set(SHUTTLE_ROUTES.map((r) => r.id));
+          store.persistUserPrefs();
+        }, "routeBatch");
+        showToast("전체 18개 노선 표시로 복원했습니다.");
+      } else {
+        focusRouteOnMap(rid, { toggle: false, fit: true, solo: true, openMobileMap: true });
+        showToast(`${rid} 노선 주변 단지만 표시합니다.`);
+      }
+      return;
+    }
+    if (t.closest("#routeCardCloseBtn") || t.closest("#mapFocusClearBtn")) {
+      store.update((s) => {
+        s.selection.focusedRouteId = null;
+        s.selection.focusedStopKey = null;
+      }, "routeFocus");
+      return;
+    }
+    const stopChip = t.closest("[data-route-stop-key]");
+    if (stopChip) {
+      const stopKey = stopChip.dataset.routeStopKey;
+      const lat = parseFloat(stopChip.dataset.lat);
+      const lng = parseFloat(stopChip.dataset.lng);
+      store.update((s) => {
+        s.selection.focusedStopKey = stopKey;
+      }, "stopJump");
+      if (Number.isFinite(lat) && Number.isFinite(lng)) {
+        mapCtrl.setViewProgrammatic(lat, lng, 16);
+      }
       return;
     }
     const tileBtn = t.closest(".map-tile-switch .seg-btn");
     if (tileBtn) {
       store.update((s) => { s.map.tile = tileBtn.dataset.tile; }, "mapTile");
-      return;
-    }
-    if (t.closest("#mapFocusClearBtn")) {
-      store.update((s) => { s.selection.focusedRouteId = null; }, "routeFocus");
       return;
     }
     if (t.closest("#searchThisAreaBtn")) {
@@ -1201,16 +1736,16 @@
       return;
     }
 
-    // Mobile mode switch & mobile map card
+    // Mobile mode switch & mobile map card (60fps GPU slide without map resize flicker!)
     const mobBtn = t.closest(".mobile-mode-switch .seg-btn");
     if (mobBtn) {
+      flushMemoDraft(store.getState().selection.apartmentId, true);
       renderMobileMapCard(null);
       store.update((s) => {
         s.mobileMode = mobBtn.dataset.mobileMode;
         s.selection.previewApartmentId = null;
         if (s.mobileMode !== "list") s.selection.apartmentId = null;
       }, "mobileMode");
-      setTimeout(() => mapCtrl.invalidate(), 100);
       return;
     }
     const mobDetail = t.closest("#mobileCardOpenDetail");
@@ -1272,17 +1807,92 @@
     if (ttFocus) {
       const rid = ttFocus.dataset.ttFocusRoute;
       closeModal("timetableModal");
-      store.update((s) => {
-        s.filters.includedRouteIds.add(rid);
-        s.selection.focusedRouteId = rid;
-        store.persistUserPrefs();
-      }, "routeFocus");
-      const r = SHUTTLE_ROUTES.find((x) => x.id === rid);
-      if (r) mapCtrl.fitPoints((r.stops || []).map((st) => [st.lat, st.lng]), [50, 50], 15);
+      focusRouteOnMap(rid, { toggle: false, fit: true, openMobileMap: true });
       return;
     }
 
-    // Sync modal actions
+    // Sync modal & JSON memo backup actions
+    if (t.closest("#exportMemosBtn")) {
+      flushMemoDraft(null, true);
+      const payload = buildMemoExportPayload(store.getState().memos);
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `h3-apartment-memos-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("메모 JSON 백업 파일을 내보냈습니다.");
+      return;
+    }
+    if (t.closest("#importMemosTriggerBtn")) {
+      document.getElementById("importMemosFileInput")?.click();
+      return;
+    }
+    if (t.closest("#cancelImportMemosBtn")) {
+      importReadSeq++;
+      pendingMemoImport = null;
+      renderMemoBackupSection(store.getState(), null, "");
+      return;
+    }
+    if (t.closest("#applyImportMemosBtn")) {
+      if (!pendingMemoImport || !pendingMemoImport.ok) return;
+      importReadSeq++;
+      flushMemoDraft(null, true);
+      const modeInput = document.querySelector('input[name="memoImportMode"]:checked');
+      const mode = modeInput ? modeInput.value : "keep_existing";
+      const st = store.getState();
+      // Merge against latest disk state (preserving any other tab's memos) + apply pending local dirty edits first!
+      const diskCheck = readMemosFromDisk(validAptIdSet);
+      const baseMemos = diskCheck.ok && diskCheck.memos ? diskCheck.memos : cloneMemoMap(st.memos);
+      for (const did of dirtyMemoIds) {
+        if (Object.prototype.hasOwnProperty.call(st.memos, did)) baseMemos[did] = st.memos[did];
+        else delete baseMemos[did];
+      }
+      const nextMemos = mergeImportedMemos(baseMemos, pendingMemoImport.entries, mode);
+
+      // Compute exact count of added/modified complexes
+      let appliedCount = 0;
+      for (const k of Object.keys(nextMemos)) {
+        const before = baseMemos[k] || null;
+        const after = nextMemos[k];
+        if (!before || before.text !== after.text || JSON.stringify(before.tags) !== JSON.stringify(after.tags)) {
+          appliedCount++;
+        }
+      }
+
+      const persistRes = persistMemos(nextMemos, { atomic: true });
+      if (!persistRes.ok) {
+        st.memoStorageError = persistRes.reason;
+        renderMemoBackupSection(
+          st,
+          pendingMemoImport,
+          "브라우저 저장에 실패하여 기존 메모를 유지했습니다. 저장 공간이나 권한을 확인해 주세요."
+        );
+        return;
+      }
+      st.memos = nextMemos;
+      st.memoStorageError = null;
+      dirtyMemoIds.clear();
+      memoDrafts.clear();
+      memoComposing.clear();
+      for (const tid of memoTimers.values()) clearTimeout(tid);
+      memoTimers.clear();
+      memoIndex = buildMemoSearchIndex(nextMemos);
+      pendingMemoImport = null;
+      listDirty = true;
+      renderAll(st, "memoImport");
+      renderMemoBackupSection(st, null, "");
+      showToast(
+        appliedCount > 0
+          ? `메모 백업 ${appliedCount}건을 반영했습니다.`
+          : "기존 메모를 유지해 변경된 항목이 없습니다."
+      );
+      return;
+    }
     if (t.closest("#saveJsonUrlBtn")) {
       const val = (document.getElementById("customJsonUrlInput")?.value || "").trim();
       if (val) safeStorage.set("H3_CUSTOM_PRICES_JSON_URL", val);
@@ -1329,7 +1939,150 @@
       store.update((s) => { s.filters.maxWalkMinutes = t.value ? Number(t.value) : null; }, "adv");
     } else if (t.id === "ttTargetArrival") {
       renderTimetableModal(SHUTTLE_ROUTES);
+    } else if (t.id === "importMemosFileInput") {
+      const seq = ++importReadSeq;
+      const file = t.files && t.files[0];
+      t.value = "";
+      pendingMemoImport = null;
+      renderMemoBackupSection(store.getState(), null, "");
+      if (!file) return;
+      if (file.size > APT_MEMO_MAX_IMPORT_BYTES) {
+        renderMemoBackupSection(store.getState(), null, "파일 크기가 2MB 제한을 초과합니다.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (seq !== importReadSeq) return;
+        try {
+          flushMemoDraft(null, true);
+          const rawText = typeof reader.result === "string" ? reader.result : "";
+          const checked = validateMemoImportPayload(rawText, validAptIdSet, store.getState().memos);
+          if (!checked.ok) {
+            pendingMemoImport = null;
+            renderMemoBackupSection(store.getState(), null, checked.error || "백업 파일 검증에 실패했습니다.");
+            return;
+          }
+          pendingMemoImport = { ...checked, fileName: file.name || "memos.json" };
+          renderMemoBackupSection(store.getState(), pendingMemoImport, "");
+        } catch (_) {
+          pendingMemoImport = null;
+          renderMemoBackupSection(store.getState(), null, "백업 파일 파싱 중 오류가 발생했습니다.");
+        }
+      };
+      reader.onerror = () => {
+        if (seq !== importReadSeq) return;
+        pendingMemoImport = null;
+        renderMemoBackupSection(store.getState(), null, "파일을 읽는 중 오류가 발생했습니다.");
+      };
+      reader.readAsText(file, "utf-8");
     }
+  });
+
+  // Cross-tab memo synchronization (merges other tabs' updates while preserving local dirty/composing drafts!)
+  window.addEventListener("storage", (e) => {
+    if (e.key !== APT_MEMO_STORAGE_KEY) return;
+    const st = store.getState();
+    const disk = readMemosFromDisk(validAptIdSet);
+    if (!disk.ok || !disk.memos) return;
+
+    const merged = disk.memos;
+    // Preserve any locally dirty, buffered, or composing apartments without clobbering them!
+    const protectedIds = new Set([...dirtyMemoIds, ...memoDrafts.keys()]);
+    for (const pid of protectedIds) {
+      if (Object.prototype.hasOwnProperty.call(st.memos, pid)) {
+        merged[pid] = st.memos[pid];
+      } else {
+        delete merged[pid];
+      }
+    }
+    st.memos = merged;
+    memoIndex = buildMemoSearchIndex(merged);
+    listDirty = true;
+
+    const detailPane = document.getElementById("detailPane");
+    const openAptId = st.selection.apartmentId;
+    const activeTa = document.getElementById("detailMemoTextarea");
+    const isEditingOpen = activeTa && document.activeElement === activeTa && activeTa.dataset.memoAptId === openAptId;
+    if (openAptId && !isEditingOpen && !protectedIds.has(openAptId) && !memoComposing.get(openAptId)) {
+      const m = Object.prototype.hasOwnProperty.call(merged, openAptId) ? merged[openAptId] : null;
+      if (activeTa && activeTa.dataset.memoAptId === openAptId) {
+        activeTa.value = m && typeof m.text === "string" ? m.text : "";
+      }
+      const tagSet = new Set(m && Array.isArray(m.tags) ? m.tags : []);
+      detailPane?.querySelectorAll("[data-memo-tag]").forEach((btn) => {
+        const active = tagSet.has(btn.dataset.memoTag);
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      updateDetailMemoSummaryUi(detailPane, openAptId, m, hasAptMemo(m) ? "동기화됨" : "자동 저장", st.memoStorageError);
+    }
+    renderAll(st, "memoSync");
+  });
+
+  // Dedicated IME-safe memo textarea listeners (never triggers full detail re-render!)
+  document.addEventListener("compositionstart", (e) => {
+    const t = e.target;
+    if (!t || t.id !== "detailMemoTextarea") return;
+    const aptId = t.dataset.memoAptId;
+    if (!aptId) return;
+    dirtyMemoIds.add(aptId);
+    memoComposing.set(aptId, true);
+    const prevTimer = memoTimers.get(aptId);
+    if (prevTimer) {
+      clearTimeout(prevTimer);
+      memoTimers.delete(aptId);
+    }
+    const st = store.getState();
+    const curMemo = Object.prototype.hasOwnProperty.call(st.memos, aptId) ? st.memos[aptId] : null;
+    updateDetailMemoSummaryUi(document.getElementById("detailPane"), aptId, curMemo, "입력 중...", st.memoStorageError);
+  });
+
+  document.addEventListener("compositionend", (e) => {
+    const t = e.target;
+    if (!t || t.id !== "detailMemoTextarea") return;
+    const aptId = t.dataset.memoAptId;
+    if (!aptId) return;
+    dirtyMemoIds.add(aptId);
+    memoComposing.set(aptId, false);
+    memoDrafts.set(aptId, t.value);
+    scheduleMemoSave(aptId);
+  });
+
+  document.addEventListener("focusout", (e) => {
+    const t = e.target;
+    if (!t || t.id !== "detailMemoTextarea") return;
+    const aptId = t.dataset.memoAptId;
+    if (!aptId || memoComposing.get(aptId)) return;
+    if (memoTimers.has(aptId) || memoDrafts.has(aptId)) {
+      flushMemoDraft(aptId, false);
+    } else if (!dirtyMemoIds.has(aptId)) {
+      // Sync textarea with any cross-tab update that arrived while the clean textarea held focus!
+      const st = store.getState();
+      const curMemo = Object.prototype.hasOwnProperty.call(st.memos, aptId) ? st.memos[aptId] : null;
+      const latestText = curMemo && typeof curMemo.text === "string" ? curMemo.text : "";
+      if (t.value !== latestText) t.value = latestText;
+      const tagSet = new Set(curMemo && Array.isArray(curMemo.tags) ? curMemo.tags : []);
+      document.getElementById("detailPane")?.querySelectorAll(`[data-memo-tag][data-memo-apt-id="${aptId}"]`).forEach((btn) => {
+        const active = tagSet.has(btn.dataset.memoTag);
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+  });
+
+  document.addEventListener("focusin", (e) => {
+    const t = e.target;
+    if (!t || t.id !== "detailMemoTextarea" || window.innerWidth > 960) return;
+    setTimeout(() => {
+      if (document.activeElement === t && typeof t.scrollIntoView === "function") {
+        t.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }, 220);
+  });
+
+  window.addEventListener("pagehide", () => flushMemoDraft(null, true));
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushMemoDraft(null, true);
   });
 
   document.addEventListener("input", (e) => {
@@ -1376,6 +2129,18 @@
       }
     } else if (t.id === "ttSearchInput") {
       renderTimetableModal(SHUTTLE_ROUTES);
+    } else if (t.id === "detailMemoTextarea") {
+      const aptId = t.dataset.memoAptId;
+      if (!aptId) return;
+      dirtyMemoIds.add(aptId);
+      memoDrafts.set(aptId, t.value);
+      if (e.isComposing || memoComposing.get(aptId)) {
+        const st = store.getState();
+        const curMemo = Object.prototype.hasOwnProperty.call(st.memos, aptId) ? st.memos[aptId] : null;
+        updateDetailMemoSummaryUi(document.getElementById("detailPane"), aptId, curMemo, "입력 중...", st.memoStorageError);
+        return;
+      }
+      scheduleMemoSave(aptId);
     }
   });
 
@@ -1407,32 +2172,339 @@
     });
   }
 
-  // Handle-only lightweight vertical swipe for mobile sheet (never interferes with list scroll or map pan!)
-  const dragHandle = document.getElementById("sheetDragHandle");
-  if (dragHandle) {
-    let startY = null;
-    dragHandle.addEventListener("pointerdown", (e) => {
-      startY = e.clientY;
-    });
-    dragHandle.addEventListener("pointerup", (e) => {
-      if (startY === null) return;
-      const dy = e.clientY - startY;
-      startY = null;
-      if (Math.abs(dy) < 28) return;
-      const order = ["map", "split", "list"];
-      const cur = order.indexOf(store.getState().mobileMode);
-      const next = dy < 0 ? Math.min(2, cur + 1) : Math.max(0, cur - 1);
-      if (next !== cur) {
-        store.update((s) => { s.mobileMode = order[next]; }, "mobileMode");
-        setTimeout(() => mapCtrl.invalidate(), 100);
+  // 60fps GPU-Accelerated Mobile Bottom Sheet Physics Engine (1:1 Finger Tracking, Velocity Fling & Pull-Down)
+  function createMobileSheetController() {
+    const workspaceEl = document.getElementById("workspace");
+    const panelEl = document.getElementById("leftPanel");
+    const sheetBarEl = document.getElementById("mobileSheetBar");
+    const scrimEl = document.getElementById("mobileSheetScrim");
+    const listScrollEl = document.getElementById("aptList");
+    if (!workspaceEl || !panelEl || !sheetBarEl) return null;
+
+    let currentY = 0;
+    let dragActive = false;
+    let dragFromList = false;
+    let dragModeLocked = null; // null | "sheet" | "scroll"
+    let startX = 0;
+    let startY = 0;
+    let startSheetY = 0;
+    let activePointerId = null;
+    let rafId = null;
+    let pendingY = null;
+    let samples = []; // [{ y, t }] for fling velocity calculation
+
+    function isMobileViewport() {
+      return window.innerWidth <= 960;
+    }
+
+    function getMetrics() {
+      const wsH = workspaceEl.clientHeight || Math.max(360, window.innerHeight - 94);
+      const peekH = Math.max(54, sheetBarEl.offsetHeight || 62);
+      const yList = 0;
+      const ySplit = Math.round(wsH * 0.48);
+      const yMap = Math.max(ySplit + 40, wsH - peekH);
+      return { wsH, peekH, yList, ySplit, yMap };
+    }
+
+    function modeToY(mode, hasDetail, m) {
+      if (hasDetail || mode === "list") return m.yList;
+      if (mode === "map") return m.yMap;
+      return m.ySplit;
+    }
+
+    function applyVisualY(yPx, m, isDragging) {
+      currentY = yPx;
+      panelEl.style.setProperty("--sheet-y", `${Math.round(yPx)}px`);
+      panelEl.style.setProperty("--sheet-bottom-pad", `${Math.max(0, Math.round(yPx))}px`);
+      if (m.peekH) {
+        document.documentElement.style.setProperty("--sheet-peek-h", `${Math.round(m.peekH)}px`);
       }
+      // Subtle backdrop scrim as sheet rises from split toward full list
+      const scrimProgress =
+        m.ySplit > 0 ? Math.max(0, Math.min(1, (m.ySplit - yPx) / m.ySplit)) : 0;
+      if (scrimEl) {
+        scrimEl.style.setProperty("--sheet-scrim", (scrimProgress * 0.85).toFixed(3));
+        scrimEl.classList.toggle("is-dragging", Boolean(isDragging));
+      }
+    }
+
+    function sync(state) {
+      if (!isMobileViewport()) {
+        panelEl.style.removeProperty("--sheet-y");
+        panelEl.style.removeProperty("--sheet-bottom-pad");
+        panelEl.classList.remove("is-dragging");
+        if (scrimEl) scrimEl.style.removeProperty("--sheet-scrim");
+        return;
+      }
+      if (dragActive) return;
+      const m = getMetrics();
+      const targetY = modeToY(state.mobileMode, Boolean(state.selection.apartmentId), m);
+      applyVisualY(targetY, m, false);
+    }
+
+    function flushDragFrame() {
+      rafId = null;
+      if (pendingY === null) return;
+      applyVisualY(pendingY, getMetrics(), true);
+      pendingY = null;
+    }
+
+    function rubberBand(val, lo, hi) {
+      if (val < lo) return lo + (val - lo) * 0.22;
+      if (val > hi) return hi + (val - hi) * 0.22;
+      return val;
+    }
+
+    function commitSnap(finalY, vyPxPerMs, totalMovePx, fromHandleTap) {
+      const m = getMetrics();
+      const st = store.getState();
+      const hadDetail = Boolean(st.selection.apartmentId);
+      const curMode = hadDetail ? "list" : st.mobileMode;
+      const snaps = [
+        { mode: "list", y: m.yList },
+        { mode: "split", y: m.ySplit },
+        { mode: "map", y: m.yMap },
+      ];
+
+      let nextMode = curMode;
+
+      if (fromHandleTap && totalMovePx < 6) {
+        // Quick tap on drag handle cycles smoothly: map -> split -> list -> split
+        nextMode = curMode === "map" ? "split" : curMode === "split" ? "list" : "split";
+      } else if (vyPxPerMs < -1.05) {
+        nextMode = "list";
+      } else if (vyPxPerMs > 1.05) {
+        nextMode = "map";
+      } else if (vyPxPerMs < -0.38) {
+        nextMode = curMode === "map" ? "split" : "list";
+      } else if (vyPxPerMs > 0.38) {
+        nextMode = curMode === "list" ? "split" : "map";
+      } else {
+        // Nearest snap point by distance
+        let best = snaps[0];
+        let bestDist = Infinity;
+        for (const sp of snaps) {
+          const d = Math.abs(finalY - sp.y);
+          if (d < bestDist) {
+            bestDist = d;
+            best = sp;
+          }
+        }
+        nextMode = best.mode;
+      }
+
+      const targetY = modeToY(nextMode, hadDetail && nextMode === "list", m);
+      panelEl.classList.remove("is-dragging");
+      if (scrimEl) scrimEl.classList.remove("is-dragging");
+      applyVisualY(targetY, m, false);
+
+      if (nextMode !== st.mobileMode || (hadDetail && nextMode !== "list")) {
+        if (hadDetail && nextMode !== "list") {
+          flushMemoDraft(st.selection.apartmentId, true);
+        }
+        renderMobileMapCard(null);
+        store.update((s) => {
+          s.mobileMode = nextMode;
+          s.selection.previewApartmentId = null;
+          if (nextMode !== "list") s.selection.apartmentId = null;
+        }, "mobileMode");
+      }
+    }
+
+    function beginDrag(clientX, clientY, fromList, pointerId) {
+      if (!isMobileViewport()) return;
+      const m = getMetrics();
+      const st = store.getState();
+      dragActive = true;
+      dragFromList = fromList;
+      dragModeLocked = fromList ? null : "sheet";
+      activePointerId = pointerId;
+      startX = clientX;
+      startY = clientY;
+      startSheetY = modeToY(st.mobileMode, Boolean(st.selection.apartmentId), m);
+      currentY = startSheetY;
+      samples = [{ y: clientY, t: performance.now() }];
+      if (!fromList) {
+        panelEl.classList.add("is-dragging");
+      }
+    }
+
+    function moveDrag(clientX, clientY, preventDefaultFn) {
+      if (!dragActive) return;
+      const dx = clientX - startX;
+      const dy = clientY - startY;
+
+      if (dragFromList && dragModeLocked === null) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        // Only hijack list scroll when pulling DOWN from very top of list
+        if (Math.abs(dy) > Math.abs(dx) && dy > 0 && listScrollEl && listScrollEl.scrollTop <= 0) {
+          dragModeLocked = "sheet";
+          startY = clientY;
+          panelEl.classList.add("is-dragging");
+        } else {
+          dragModeLocked = "scroll";
+          dragActive = false;
+          return;
+        }
+      }
+
+      if (dragModeLocked !== "sheet") return;
+      if (preventDefaultFn) preventDefaultFn();
+
+      const m = getMetrics();
+      const adjDy = clientY - startY;
+      const nextY = rubberBand(startSheetY + adjDy, m.yList, m.yMap);
+      const now = performance.now();
+      samples.push({ y: clientY, t: now });
+      while (samples.length > 2 && now - samples[0].t > 100) samples.shift();
+
+      pendingY = nextY;
+      if (rafId === null) {
+        rafId = requestAnimationFrame(flushDragFrame);
+      }
+    }
+
+    function endDrag(clientY, isHandleTap) {
+      if (!dragActive) return;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        if (pendingY !== null) {
+          applyVisualY(pendingY, getMetrics(), true);
+          pendingY = null;
+        }
+      }
+
+      const wasSheet = dragModeLocked === "sheet";
+      const totalMove = Math.abs(clientY - startY);
+      let vy = 0;
+      if (samples.length >= 2) {
+        const first = samples[0];
+        const last = samples[samples.length - 1];
+        const dt = Math.max(12, last.t - first.t);
+        vy = (last.y - first.y) / dt;
+      }
+
+      dragActive = false;
+      dragFromList = false;
+      dragModeLocked = null;
+      activePointerId = null;
+
+      if (wasSheet) {
+        commitSnap(currentY, vy, totalMove, isHandleTap);
+      } else {
+        panelEl.classList.remove("is-dragging");
+      }
+    }
+
+    // 1. Sheet bar pointer drag (works seamlessly for touch, stylus, and mouse!)
+    sheetBarEl.addEventListener("pointerdown", (e) => {
+      if (!isMobileViewport()) return;
+      if (e.target.closest(".mobile-mode-switch") || e.target.closest("button")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      beginDrag(e.clientX, e.clientY, false, e.pointerId);
+      try { sheetBarEl.setPointerCapture(e.pointerId); } catch (_) {}
     });
+
+    sheetBarEl.addEventListener("pointermove", (e) => {
+      if (!dragActive || e.pointerId !== activePointerId) return;
+      moveDrag(e.clientX, e.clientY, () => e.preventDefault());
+    });
+
+    const finishSheetPointer = (e) => {
+      if (!dragActive || e.pointerId !== activePointerId) return;
+      try { sheetBarEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      const tappedBar = !e.target.closest(".mobile-mode-switch") && !e.target.closest("button");
+      endDrag(e.clientY, tappedBar);
+    };
+    sheetBarEl.addEventListener("pointerup", finishSheetPointer);
+    sheetBarEl.addEventListener("pointercancel", finishSheetPointer);
+
+    // 2. Pull-down to collapse smoothly when #aptList is scrolled to very top
+    if (listScrollEl) {
+      let touchId = null;
+      listScrollEl.addEventListener(
+        "touchstart",
+        (e) => {
+          if (!isMobileViewport() || e.touches.length !== 1) return;
+          if (listScrollEl.scrollTop > 2) return;
+          const touch = e.touches[0];
+          touchId = touch.identifier;
+          beginDrag(touch.clientX, touch.clientY, true, touchId);
+        },
+        { passive: true }
+      );
+      listScrollEl.addEventListener(
+        "touchmove",
+        (e) => {
+          if (!dragActive || !dragFromList) return;
+          const touch = Array.from(e.touches).find((tc) => tc.identifier === touchId);
+          if (!touch) return;
+          moveDrag(touch.clientX, touch.clientY, () => {
+            if (e.cancelable) e.preventDefault();
+          });
+        },
+        { passive: false }
+      );
+      const finishListTouch = (e) => {
+        if (!dragActive || !dragFromList) return;
+        const touch = Array.from(e.changedTouches).find((tc) => tc.identifier === touchId);
+        touchId = null;
+        endDrag(touch ? touch.clientY : startY, false);
+      };
+      listScrollEl.addEventListener("touchend", finishListTouch, { passive: true });
+      listScrollEl.addEventListener("touchcancel", finishListTouch, { passive: true });
+    }
+
+    // Re-sync pixel snap points cleanly on viewport/address-bar/compareTray resize
+    const onViewportResize = () => sync(store.getState());
+    window.addEventListener("resize", onViewportResize);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", onViewportResize);
+    }
+    if (typeof ResizeObserver !== "undefined") {
+      const wsRo = new ResizeObserver(onViewportResize);
+      wsRo.observe(workspaceEl);
+    }
+
+    return {
+      sync,
+      getMapBottomInsetPx(state) {
+        if (!isMobileViewport()) return 0;
+        const m = getMetrics();
+        if (state.mobileMode === "split") {
+          return Math.max(m.peekH, m.wsH - m.ySplit + 12);
+        }
+        if (state.mobileMode === "map") {
+          return state.selection.focusedRouteId ? m.peekH + 124 : m.peekH + 16;
+        }
+        return m.peekH;
+      },
+    };
   }
 
-  // Global keyboard shortcuts (disabled inside text inputs/selects/modals)
+  mobileSheet = createMobileSheetController();
+
+  // Global keyboard shortcuts (strictly guarded against IME composition & all text inputs/textareas!)
   document.addEventListener("keydown", (e) => {
-    const tag = (e.target && e.target.tagName) || "";
-    const inField = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+    const targetEl = e.target;
+    const isTargetComposing =
+      Boolean(e.isComposing) ||
+      e.keyCode === 229 ||
+      (targetEl === searchInput && isComposing) ||
+      Boolean(
+        targetEl &&
+          targetEl.id === "detailMemoTextarea" &&
+          memoComposing.get(targetEl.dataset.memoAptId)
+      );
+    if (e.defaultPrevented || isTargetComposing) return;
+
+    const inField = Boolean(
+      (targetEl && typeof targetEl.matches === "function" && targetEl.matches("input, textarea, select")) ||
+        (targetEl && targetEl.isContentEditable)
+    );
+    if (inField) return;
+
     const anyModalOpen = Array.from(document.querySelectorAll(".modal-backdrop")).some(
       (m) => !m.classList.contains("hidden")
     );
@@ -1447,6 +2519,7 @@
     if (e.key === "Escape") {
       if (anyModalOpen) {
         document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.add("hidden"));
+        pendingMemoImport = null;
         return;
       }
       if (store.getState().openPopover) {
@@ -1454,6 +2527,7 @@
         return;
       }
       if (store.getState().selection.apartmentId) {
+        flushMemoDraft(store.getState().selection.apartmentId, true);
         store.update((s) => { s.selection.apartmentId = null; }, "selection");
         return;
       }
@@ -1463,7 +2537,14 @@
       }
     }
 
-    if (inField || anyModalOpen) return;
+    if (anyModalOpen) return;
+
+    if ((e.key === "Enter" || e.key === " ") && targetEl && targetEl.matches && targetEl.matches("tr[data-table-apt]")) {
+      e.preventDefault();
+      selectApartment(targetEl.dataset.tableApt, false);
+      setTimeout(() => mapCtrl.invalidate(), 100);
+      return;
+    }
 
     if (e.key === "/") {
       e.preventDefault();
@@ -1495,6 +2576,12 @@
   // 8. Start map & render immediately, then check remote JSON in background
   mapCtrl.init(isEmbedded);
   renderAll(store.getState(), "init");
-  setTimeout(() => mapCtrl.invalidate(), 150);
+  requestAnimationFrame(() => {
+    if (mobileSheet) mobileSheet.sync(store.getState());
+  });
+  setTimeout(() => {
+    mapCtrl.invalidate();
+    if (mobileSheet) mobileSheet.sync(store.getState());
+  }, 150);
   refreshRemotePrices(false);
 })();
